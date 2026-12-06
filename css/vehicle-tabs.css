@@ -1,0 +1,741 @@
+.paint-code-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--p1-accent);
+}
+
+/* Vehicle Split Market Price Card & CTAs */
+.vehicle-rail-price-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 3px;
+  background: var(--topbar-inset);
+  border: 1px solid var(--topbar-border-subtle);
+  border-left: 3px solid var(--win-green);
+}
+
+.rail-price-label {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+.rail-price-value {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.rail-price-value.highlight {
+  color: var(--win-green);
+}
+
+.vehicle-rail-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.vehicle-btn-contender {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 3px;
+  border: 1px solid rgb(0 0 0 / 25%);
+  background: var(--p2-accent);
+  color: var(--p2-badge-text);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    filter 0.14s ease,
+    box-shadow 0.15s ease;
+}
+
+.vehicle-btn-contender:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgb(255 140 0 / 34%);
+}
+
+.vehicle-btn-engines {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 3px;
+  border: 1px solid var(--topbar-border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    color 0.14s ease,
+    background 0.14s ease;
+}
+
+.vehicle-btn-engines:hover {
+  border-color: var(--p1-accent);
+  color: var(--text-main);
+  background: var(--topbar-inset);
+}
+
+/* Same-Model Rival Engine Picker Modal */
+.engine-picker-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.engine-picker-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.engine-picker-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(5 7 10 / 85%);
+  backdrop-filter: blur(10px);
+}
+
+.engine-picker-dialog {
+  width: min(94vw, 660px);
+  max-height: 85vh;
+}
+
+.engine-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--hud-bg);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.engine-picker-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--p1-accent);
+}
+
+.engine-picker-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.engine-picker-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.engine-picker-close-btn:hover {
+  border-color: var(--p1-accent);
+  color: var(--p1-accent);
+}
+
+.engine-picker-list {
+  padding: 14px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.engine-picker-group-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p1-accent);
+  margin-top: 6px;
+}
+
+.engine-picker-group-label.fuel-hybrid {
+  color: #2dd4bf;
+}
+
+.engine-picker-group-label.fuel-petrol {
+  color: #fb923c;
+}
+
+.engine-picker-group-label.fuel-diesel {
+  color: #4ade80;
+}
+
+html[data-theme='light'] .engine-picker-group-label.fuel-hybrid {
+  color: #0f766e;
+}
+
+html[data-theme='light'] .engine-picker-group-label.fuel-petrol {
+  color: #c2410c;
+}
+
+html[data-theme='light'] .engine-picker-group-label.fuel-diesel {
+  color: #15803d;
+}
+
+.engine-picker-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 3px;
+  border: 1px solid var(--topbar-border-subtle);
+  background: var(--topbar-inset);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease;
+}
+
+.engine-picker-row:hover {
+  border-color: var(--p2-accent);
+  background: var(--topbar-hover);
+}
+
+.engine-picker-row.is-current {
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.engine-picker-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--text-main);
+}
+
+.engine-picker-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+@media (width <= 1060px) {
+  .vehicle-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width <= 720px) {
+  .vehicle-stage {
+    padding: 14px 14px 24px;
+  }
+
+  .vehicle-breadcrumb-bar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .vehicle-indepth-title {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   VEHICLE STAGE — 7-TAB IN-DEPTH LOOK (Auris Template + Coming Soon)
+   ============================================================================ */
+.vehicle-indepth-shell {
+  border-radius: 4px;
+  background: var(--catalog-surface);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--catalog-shadow);
+  overflow: hidden;
+}
+
+.vehicle-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--topbar-inset);
+  border-bottom: 1px solid var(--panel-border);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.vehicle-tabs-bar[hidden] {
+  display: none;
+}
+
+.v-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.v-tab-btn:hover {
+  color: var(--text-main);
+  background: var(--topbar-hover);
+}
+
+.v-tab-btn.active {
+  background: var(--topbar-c1);
+  color: var(--topbar-c1-ink);
+}
+
+.vehicle-tab-panel {
+  padding: 20px 22px 24px;
+}
+
+.vehicle-tab-panel[hidden] {
+  display: none;
+}
+
+/* Shared Forza 10-Pip Telemetry Bar */
+.v-pip-bar {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  width: 100%;
+  height: 8px;
+}
+
+.v-pip-bar.compact {
+  height: 6px;
+  gap: 2px;
+}
+
+.v-pip {
+  background: var(--bar-track);
+  border-radius: 1px;
+  overflow: hidden;
+  display: flex;
+}
+
+.v-pip-fill {
+  height: 100%;
+  border-radius: 1px;
+  background: var(--forza-lime);
+}
+
+.v-pip-fill.is-c1 {
+  background: var(--p1-accent);
+}
+
+.v-pip-fill.is-win {
+  background: var(--win-green);
+}
+
+.v-pip-fill.is-warn {
+  background: var(--p2-accent);
+}
+
+.v-pip-fill.is-tier {
+  background: var(--tier-accent, var(--p1-accent));
+}
+
+/* Headings & Cards */
+.v-ed-card {
+  padding: 18px 20px;
+  border-radius: 3px;
+  background: var(--topbar-inset);
+  border: 1px solid var(--panel-border);
+}
+
+.v-ed-card h3,
+.v-section-heading,
+.v-sub-heading {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 18.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.v-sub-heading {
+  font-size: 16px;
+}
+
+.v-card-hint {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.v-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+/* Tab 1: Overview & Verdict */
+.v-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.v-traits-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.v-traits-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.v-mission-box {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--row-divider);
+}
+
+.v-mission-box:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.v-mission-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.v-mission-head h3 {
+  margin: 0;
+}
+
+.v-mission-role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 2px;
+  transform: skewX(-8deg);
+  background: rgb(0 180 255 / 12%);
+  border: 1px solid var(--p1-accent);
+  color: var(--p1-accent);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.v-mission-verdict {
+  margin: 0 0 14px;
+  padding-left: 10px;
+  border-left: 3px solid var(--p1-accent);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.v-mission-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.v-mission-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 40px;
+  align-items: center;
+  gap: 12px;
+}
+
+.v-mission-label {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.v-mission-val {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+.v-overview-buyerfit {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--row-divider);
+}
+
+.v-overview-buyerfit-card .v-overview-buyerfit {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.v-overview-verdict {
+  padding: 16px 18px 18px;
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgb(245 190 46 / 10%) 0%, rgb(245 190 46 / 2%) 48%, transparent 100%),
+    var(--control-bg);
+  border: 1px solid rgb(245 190 46 / 24%);
+  border-top: 3px solid #f5be2e;
+}
+
+.v-overview-verdict .v-sub-heading {
+  font-size: 21px;
+  margin-bottom: 12px;
+  color: #f5be2e;
+  letter-spacing: 0.07em;
+}
+
+html[data-theme='light'] .v-overview-verdict {
+  background:
+    linear-gradient(180deg, rgb(184 130 0 / 9%) 0%, rgb(184 130 0 / 2%) 48%, transparent 100%),
+    var(--control-bg);
+  border-color: rgb(184 130 0 / 26%);
+  border-top-color: #b88200;
+}
+
+html[data-theme='light'] .v-overview-verdict .v-sub-heading {
+  color: #b88200;
+}
+
+.v-verdict-body {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.62;
+  color: var(--text-sub);
+}
+
+.v-verdict-body + .v-verdict-body {
+  margin-top: 1em;
+}
+
+.v-verdict-key {
+  font-weight: 700;
+  color: #f5be2e;
+}
+
+html[data-theme='light'] .v-verdict-key {
+  color: #9a6c00;
+}
+
+.v-overview-verdict + .v-mission-box {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--row-divider);
+}
+
+.v-pillar-overview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.v-pillar-bar-item {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 3px;
+  background: var(--control-bg);
+  border: 1px solid var(--panel-border);
+  color: var(--text-main);
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    transform 0.14s ease;
+}
+
+.v-pillar-bar-item:hover {
+  border-color: var(--p1-accent);
+  transform: translateX(3px);
+}
+
+.v-pillar-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.v-pillar-bar-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.v-pillar-bar-name svg {
+  width: 16px;
+  height: 16px;
+  color: var(--p1-accent);
+}
+
+.v-pillar-num {
+  color: var(--forza-lime);
+}
+
+.v-pillar-bar-score {
+  font-family: var(--font-mono);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--forza-lime);
+}
+
+html[data-theme='light'] .v-pillar-num,
+html[data-theme='light'] .v-pillar-bar-score {
+  color: var(--topbar-lime-brand);
+}
+
+/* Tab 2: 5-Pillar Vertical Accordion */
+.v-ratings-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 880px;
+  margin: 0 auto 12px;
+}
+
+.v-ratings-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.v-pillar-cluster {
+  border-radius: 3px;
+  background: var(--topbar-inset);
+  border: 1px solid var(--panel-border);
+  overflow: hidden;
+}
+
+.v-pillar-header {
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v-pillar-header:hover {
+  background: var(--topbar-hover);
+}
+
+.v-pillar-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.v-pillar-header-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.v-pillar-header-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.v-pillar-header-score {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--forza-lime);
+}

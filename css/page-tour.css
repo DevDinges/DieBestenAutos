@@ -1,0 +1,264 @@
+/* =====================================================
+   FIRST-VISIT 3-STEP SHOWROOM SPOTLIGHT TUTORIAL
+   ===================================================== */
+.showroom-tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.24s ease,
+    visibility 0s linear 0.24s;
+}
+
+.showroom-tour-overlay.is-open {
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.24s ease,
+    visibility 0s linear 0s;
+}
+
+.showroom-tour-dual-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: none;
+}
+
+.showroom-tour-overlay.has-secondary .showroom-tour-dual-backdrop {
+  display: block;
+}
+
+.showroom-tour-spotlight {
+  position: fixed;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 9999px rgb(6 10 16 / 78%),
+    0 0 0 2px var(--forza-lime),
+    0 0 24px color-mix(in srgb, var(--forza-lime) 48%, transparent);
+  pointer-events: none;
+  transition:
+    left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showroom-tour-overlay.has-secondary .showroom-tour-spotlight {
+  box-shadow:
+    0 0 0 2px var(--forza-lime),
+    0 0 24px color-mix(in srgb, var(--forza-lime) 48%, transparent);
+}
+
+.showroom-tour-spotlight-secondary {
+  position: fixed;
+  display: none;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 2px var(--forza-lime),
+    0 0 24px color-mix(in srgb, var(--forza-lime) 48%, transparent);
+  pointer-events: none;
+  transition:
+    left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showroom-tour-overlay.has-secondary .showroom-tour-spotlight-secondary {
+  display: block;
+}
+
+@keyframes tour-arrow-bounce {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-50%, -8px);
+  }
+}
+
+.showroom-tour-arrow {
+  position: fixed;
+  z-index: 202;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--forza-lime);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 80%);
+  pointer-events: none;
+  animation: tour-arrow-bounce 1s ease-in-out infinite;
+}
+
+.showroom-tour-card {
+  position: fixed;
+  z-index: 203;
+  width: min(320px, calc(100vw - 28px));
+  padding: 14px 16px;
+  border-radius: 9px;
+  background: var(--popover-bg);
+  border: 1.5px solid var(--forza-lime);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 65%);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: default;
+  transition:
+    left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showroom-tour-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.showroom-tour-step {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--topbar-lime-brand);
+  text-transform: uppercase;
+}
+
+.showroom-tour-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid var(--panel-border);
+  background: var(--control-bg);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.showroom-tour-close:hover {
+  border-color: var(--forza-lime);
+  color: var(--text-main);
+}
+
+.showroom-tour-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.showroom-tour-body {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-sub);
+}
+
+.showroom-tour-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.showroom-tour-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.showroom-tour-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--panel-border);
+  transition:
+    background 0.18s ease,
+    transform 0.18s ease;
+}
+
+.showroom-tour-dot.active {
+  background: var(--forza-lime);
+  transform: scale(1.2);
+}
+
+.showroom-tour-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.showroom-tour-back {
+  padding: 6px 11px;
+  border-radius: 5px;
+  border: 1px solid var(--panel-border);
+  background: var(--control-bg);
+  color: var(--text-sub);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.showroom-tour-back:hover {
+  border-color: var(--forza-lime);
+  color: var(--text-main);
+}
+
+.showroom-tour-next {
+  padding: 6px 14px;
+  border-radius: 5px;
+  border: 1px solid var(--forza-lime);
+  background: var(--forza-lime);
+  color: var(--forza-lime-text);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    filter 0.16s ease,
+    transform 0.14s ease;
+}
+
+.showroom-tour-next:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showroom-tour-arrow {
+    animation: none;
+  }
+
+  .showroom-tour-spotlight,
+  .showroom-tour-card {
+    transition: none;
+  }
+}

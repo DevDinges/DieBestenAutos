@@ -1,0 +1,700 @@
+/* ============================================================================
+   AUTO DUEL — Modals, Popovers, Lightbox & Unified Engineering Dossiers
+   ============================================================================ */
+
+/* =====================================================
+   CLICKABLE INDEX CLASS MENU
+   ===================================================== */
+
+/* Clickable Index Classes Menu Wrapper & Vertical Hierarchy Popover */
+.class-menu-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease;
+}
+
+.class-menu-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  bottom: auto;
+  right: 0;
+  background: var(--popover-bg);
+  border: 1.5px solid var(--forza-lime);
+  border-radius: 5px;
+  padding: 12px 14px;
+  box-shadow: 0 14px 36px rgb(0 0 0 / 65%);
+  backdrop-filter: blur(12px);
+  z-index: 80;
+  min-width: 240px;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.class-menu-popover.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.class-popover-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding: 0 22px 6px;
+  border-bottom: 1px solid var(--row-divider);
+  text-align: center;
+}
+
+.class-popover-close {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-65%);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.class-popover-close:hover {
+  color: var(--text-main);
+}
+
+/* Vertical Hierarchy Tier List (S+ down to F) */
+.tier-hierarchy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tier-row {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: center;
+  background: var(--badge-pill-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.tier-badge-cell {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.tier-range-cell {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+  padding: 4px 12px;
+  text-align: right;
+  letter-spacing: 0.04em;
+}
+
+.roster-class-pill {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0 5px;
+  border-radius: 2px;
+  line-height: 1.3;
+}
+
+.mini-p-badge {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 2px;
+  text-align: center;
+}
+
+/* =====================================================
+   FULL-PICTURE CAR LIGHTBOX OVERLAY
+   ===================================================== */
+.car-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.car-lightbox.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(6 8 12 / 88%);
+  backdrop-filter: blur(10px);
+}
+
+.lightbox-content {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 1140px);
+  background: var(--popover-bg);
+  border: 2px solid var(--control-border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 85%);
+  transform: scale(0.96);
+  transition: transform 0.22s ease;
+}
+
+.car-lightbox.open .lightbox-content {
+  transform: scale(1);
+}
+
+.lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--hud-bg);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.lightbox-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-badge {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 3px 9px;
+  border-radius: 2px;
+}
+
+.lightbox-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-main);
+}
+
+.lightbox-spec {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  background: var(--badge-pill-bg);
+  padding: 3px 10px;
+  border-radius: 2px;
+}
+
+.lightbox-close-btn,
+.dossier-close-btn {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--control-border);
+  padding: 6px 14px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lightbox-close-btn:hover,
+.dossier-close-btn:hover {
+  border-color: var(--forza-lime);
+  color: var(--forza-lime);
+}
+
+.lightbox-image-frame {
+  position: relative;
+  width: 100%;
+  max-height: 78vh;
+  background: #090b0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lightbox-image-frame img {
+  width: 100%;
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-image-frame img.mirrored-car {
+  transform: scaleX(-1);
+}
+
+.lightbox-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 46px;
+  height: 64px;
+  border-radius: 6px;
+  background: rgb(12 15 20 / 72%);
+  border: 1.5px solid rgb(255 255 255 / 22%);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.lightbox-prev-btn {
+  left: 16px;
+}
+
+.lightbox-next-btn {
+  right: 16px;
+}
+
+.lightbox-nav-btn:hover {
+  background: var(--forza-lime);
+  border-color: var(--forza-lime);
+  color: var(--forza-lime-text);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.lightbox-angle-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgb(12 15 20 / 78%);
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 999px;
+  padding: 6px 14px;
+  backdrop-filter: blur(8px);
+}
+
+.lightbox-angle-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.lightbox-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lightbox-dot-btn {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgb(255 255 255 / 35%);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.lightbox-dot-btn.active {
+  background: var(--forza-lime);
+  transform: scale(1.3);
+}
+
+/* =====================================================
+   INTERACTIVE SUB-STAT DOSSIER TRIGGER BUTTON (Option 1)
+   ===================================================== */
+.stat-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--control-bg);
+  color: var(--forza-lime);
+  border: 1.5px solid rgb(204 246 0 / 45%);
+  cursor: pointer;
+  margin-left: 6px;
+  line-height: 1;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+  vertical-align: middle;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.stat-info-icon {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.stat-info-btn:hover {
+  background: var(--forza-lime);
+  color: var(--forza-lime-text);
+  border-color: var(--forza-lime);
+  box-shadow: 0 0 10px rgb(204 246 0 / 45%);
+  transform: scale(1.15);
+}
+
+.sub-stat-row.has-dossier {
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.sub-stat-row.has-dossier:hover {
+  background: var(--badge-pill-bg);
+  border-left-color: var(--forza-lime);
+}
+
+.sub-stat-row.has-dossier:hover .stat-info-btn {
+  background: var(--forza-lime);
+  color: var(--forza-lime-text);
+  border-color: var(--forza-lime);
+}
+
+/* =====================================================
+   STAT ENGINEERING DOSSIER MODAL OVERLAY (Option 1)
+   ===================================================== */
+.stat-dossier-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  padding: 16px;
+}
+
+.stat-dossier-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stat-dossier-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(5 7 10 / 88%);
+  backdrop-filter: blur(12px);
+}
+
+.stat-dossier-dialog {
+  position: relative;
+  z-index: 2;
+  width: min(95vw, 940px);
+  max-height: 90vh;
+  background: var(--popover-bg);
+  border: 2px solid var(--forza-lime);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow:
+    0 24px 64px rgb(0 0 0 / 85%),
+    0 0 24px rgb(204 246 0 / 20%);
+  transform: scale(0.96);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stat-dossier-modal.open .stat-dossier-dialog {
+  transform: scale(1);
+}
+
+.stat-dossier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--hud-bg);
+  border-bottom: 1.5px solid var(--panel-border);
+  flex-shrink: 0;
+}
+
+.stat-dossier-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-dossier-category {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.stat-dossier-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.dossier-close-btn:hover {
+  background: var(--badge-pill-bg);
+}
+
+.stat-dossier-body {
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stat-dossier-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.stat-dossier-body::-webkit-scrollbar-track {
+  background: var(--bar-track);
+}
+
+.stat-dossier-body::-webkit-scrollbar-thumb {
+  background: var(--forza-lime);
+  border-radius: 3px;
+}
+
+/* Dossier Car Identity Hero Bar */
+.dossier-car-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--dock-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+}
+
+.dossier-car-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dossier-car-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dossier-car-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text-main);
+  text-transform: uppercase;
+}
+
+.dossier-engine-badge {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--forza-lime);
+  letter-spacing: 0.03em;
+}
+
+.dossier-rating-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dossier-score-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 3px;
+  background: var(--control-bg);
+  border: 1.5px solid var(--control-border);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.dossier-score-chip.is-s-plus {
+  border-color: #3db821;
+}
+
+.dossier-score-chip.is-s {
+  border-color: #4b74e0;
+}
+
+/* Headline Banner */
+.dossier-headline-box {
+  background: rgb(204 246 0 / 8%);
+  border-left: 3px solid var(--forza-lime);
+  padding: 8px 14px;
+  border-radius: 0 4px 4px 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-main);
+}
+
+/* Dossier Dual Cards Grid */
+.dossier-sections-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+}
+
+@media (width <= 768px) {
+  .dossier-sections-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dossier-card {
+  background: var(--sub-row-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dossier-card-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dossier-card-title.strengths-title {
+  color: var(--forza-lime);
+}
+
+.dossier-card-title.watchouts-title {
+  color: var(--rarity-legendary);
+}
+
+.dossier-card.critical-flaws-card {
+  border: 1.5px solid rgb(255 100 90 / 48%);
+  border-left: 4px solid var(--loss-red);
+  background: rgb(255 100 90 / 6%);
+}
+
+.dossier-card-title.critical-flaws-title {
+  color: var(--loss-red);
+}
+
+.dossier-card-title.contrast-title {
+  color: var(--text-main);
+}
+
+.dossier-bullets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dossier-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.84rem;
+  line-height: 1.42;
+  color: var(--text-main);
+}
+
+.dossier-bullet-item .bullet-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.dossier-bullet-item.strength .bullet-icon {
+  color: var(--forza-lime);
+}
+
+.dossier-bullet-item.watchout .bullet-icon {
+  color: var(--rarity-legendary);
+}
+
+.dossier-bullet-item.critical-flaw .bullet-icon {
+  color: var(--loss-red);
+}
+
+.dossier-score-denom {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}

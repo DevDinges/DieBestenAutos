@@ -741,19 +741,52 @@ try {
 
   $cssModules = @(
     './css/tokens-base.css',
+    './css/topbar-hud.css',
+    './css/base-components.css',
+    './css/pillar-accordion.css',
+    './css/home-landing.css',
     './css/home-catalog.css',
+    './css/home-cards.css',
+    './css/page-tour.css',
     './css/duel-arena.css',
+    './css/duel-clash.css',
+    './css/duel-console.css',
+    './css/duel-responsive.css',
+    './css/popovers-hud.css',
+    './css/modal-dossier.css',
+    './css/modal-equalizer.css',
     './css/modals-popovers.css',
-    './css/vehicle-indepth.css',
-    './css/top10-ranking.css'
+    './css/vehicle-hero.css',
+    './css/vehicle-tabs.css',
+    './css/vehicle-reliability-costs.css',
+    './css/vehicle-market-ratings.css',
+    './css/vehicle-trims-specs.css',
+    './css/top10-ranking.css',
+    './css/top10-list.css'
   )
   $appJsModules = @(
-    './js/i18n-schema.js',
-    './js/state-and-scoring.js',
+    './js/i18n-en.js',
+    './js/i18n-de.js',
+    './js/i18n-ru.js',
+    './js/schema-pillars.js',
+    './js/schema-enthusiast.js',
+    './js/schema-specs.js',
+    './js/schema-dossier-presets.js',
+    './js/schema-dossier-presets-ext.js',
+    './js/schema-glossary.js',
+    './js/state-hydration.js',
+    './js/scoring-and-format.js',
     './js/home-catalog.js',
+    './js/page-tour.js',
+    './js/duel-dossier-data.js',
     './js/duel-arena.js',
-    './js/vehicle-indepth.js',
+    './js/duel-dossier-modal.js',
+    './js/vehicle-hero.js',
+    './js/vehicle-specs-trims.js',
+    './js/vehicle-tabs.js',
+    './js/top10-data.js',
     './js/top10-ranking.js',
+    './js/hud-popovers.js',
     './js/app.js'
   )
   $templateFile = './data/cars/_template.js'
@@ -1006,8 +1039,16 @@ try {
   $missingPaints = New-Object System.Collections.Generic.List[string]
   $inDepthIds = New-Object System.Collections.Generic.List[string]
 
-  # Dynamically load canonical schema dictionaries from js/i18n-schema.js
-  $schemaRaw = if ($fileCache.ContainsKey('./js/i18n-schema.js')) { $fileCache['./js/i18n-schema.js'] } else { '' }
+  # Dynamically load canonical schema dictionaries from schema modules
+  $schemaFiles = @(
+    './js/schema-pillars.js',
+    './js/schema-enthusiast.js',
+    './js/schema-specs.js',
+    './js/schema-dossier-presets.js',
+    './js/schema-dossier-presets-ext.js',
+    './js/schema-glossary.js'
+  )
+  $schemaRaw = ($schemaFiles | ForEach-Object { if ($fileCache.ContainsKey($_)) { $fileCache[$_] } else { '' } }) -join "`n"
   $spBlock = [regex]::Match($schemaRaw, 'const STAT_PILLARS\s*=\s*\[([\s\S]*?)\n\];').Groups[1].Value
   $subStatKeys = [string[]]@([regex]::Matches($spBlock, "key:\s*'([A-Za-z0-9_]+)'") | ForEach-Object { $_.Groups[1].Value })
   $pillarBlocks = [regex]::Split($spBlock, "(?=\r?\n\s{2}\{\s*\r?\n\s{4}id:\s*')|(?=\A\s*\{\s*\r?\n\s{4}id:\s*')") | Where-Object { $_ -match "id:\s*'" }

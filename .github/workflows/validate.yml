@@ -1,4 +1,4 @@
-name: Validate Roster & Schema
+name: Validate Roster, Quality & Tests
 
 on:
   push:
@@ -12,17 +12,23 @@ permissions:
 
 jobs:
   validate:
-    name: Schema, Asset & JS Syntax Gate
+    name: Lint, Duplication, Tests & Schema Gate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js for JS syntax check
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
 
-      - name: Run AutoDuel validation suite (pwsh)
-        shell: pwsh
-        run: ./validate.ps1
+      - name: Install dev dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run full quality gate
+        run: npm run check

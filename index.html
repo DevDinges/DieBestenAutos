@@ -22,12 +22,29 @@
   <meta name="twitter:title" content="AUTODUEL — Gebrauchtwagen- &amp; Motorenvergleich im Direktduell" />
   <meta name="twitter:description" content="Gebrauchtwagen, Motoren &amp; Getriebe im Direktduell — 5 Kategorien, 19 Bewertungen, Schwachstellen &amp; Reparaturkosten." />
   <meta name="twitter:image" content="https://autoduel.de/og-preview.jpg" />
-  <link rel="stylesheet" href="css/tokens-base.css?v=20261203v3" />
-  <link rel="stylesheet" href="css/home-catalog.css?v=20261205v1" />
-  <link rel="stylesheet" href="css/duel-arena.css?v=20261127v19" />
-  <link rel="stylesheet" href="css/modals-popovers.css?v=20261205v1" />
-  <link rel="stylesheet" href="css/vehicle-indepth.css?v=20261127v19" />
-  <link rel="stylesheet" href="css/top10-ranking.css?v=20261205v1" />
+  <link rel="stylesheet" href="css/tokens-base.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/topbar-hud.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/base-components.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/pillar-accordion.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/home-landing.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/home-catalog.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/home-cards.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/page-tour.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/duel-arena.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/duel-clash.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/duel-console.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/duel-responsive.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/popovers-hud.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/modal-dossier.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/modal-equalizer.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/modals-popovers.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/vehicle-hero.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/vehicle-tabs.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/vehicle-reliability-costs.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/vehicle-market-ratings.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/vehicle-trims-specs.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/top10-ranking.css?v=20261206v1" />
+  <link rel="stylesheet" href="css/top10-list.css?v=20261206v1" />
 </head>
 <body class="is-home-view">
   <!-- Armored Split-Door Intro Overlay (Plays on initial load/refresh) -->
@@ -299,12 +316,12 @@
                   href="https://github.com/DevDinges/AutoDuel"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Early Access Version 1.5.3 — GitHub Repository"
+                  aria-label="Early Access Version 1.6.2 — GitHub Repository"
                 >
                   <span class="home-kicker-dot" aria-hidden="true"></span>
                   <span class="home-kicker-label">EARLY ACCESS</span>
                   <span class="home-kicker-sep" aria-hidden="true">·</span>
-                  <span class="home-kicker-version">V1.6.1</span>
+                  <span class="home-kicker-version">V1.6.2</span>
                   <span class="home-kicker-arrow" aria-hidden="true">↗</span>
                 </a>
                 <div class="home-version-tooltip" id="home-version-tooltip" role="tooltip">
@@ -822,12 +839,28 @@
 
   <script src="data/manifest.js?v=20261205v1"></script>
   <script src="data/enthusiast-manifest.js?v=20261202v1"></script>
-  <script src="js/i18n-schema.js?v=20261205v1"></script>
-  <script src="js/state-and-scoring.js?v=20261204v1"></script>
-  <script src="js/home-catalog.js?v=20261205v1"></script>
-  <script src="js/duel-arena.js?v=20261127v19"></script>
-  <script src="js/vehicle-indepth.js?v=20261127v19"></script>
-  <script src="js/top10-ranking.js?v=20261205v1"></script>
-  <script src="js/app.js?v=20261205v1"></script>
+  <script src="js/i18n-en.js?v=20261206v1"></script>
+  <script src="js/i18n-de.js?v=20261206v1"></script>
+  <script src="js/i18n-ru.js?v=20261206v1"></script>
+  <script src="js/schema-pillars.js?v=20261206v1"></script>
+  <script src="js/schema-enthusiast.js?v=20261206v1"></script>
+  <script src="js/schema-specs.js?v=20261206v1"></script>
+  <script src="js/schema-dossier-presets.js?v=20261206v1"></script>
+  <script src="js/schema-dossier-presets-ext.js?v=20261206v1"></script>
+  <script src="js/schema-glossary.js?v=20261206v1"></script>
+  <script src="js/state-hydration.js?v=20261206v1"></script>
+  <script src="js/scoring-and-format.js?v=20261206v1"></script>
+  <script src="js/home-catalog.js?v=20261206v1"></script>
+  <script src="js/page-tour.js?v=20261206v1"></script>
+  <script src="js/duel-dossier-data.js?v=20261206v1"></script>
+  <script src="js/duel-arena.js?v=20261206v1"></script>
+  <script src="js/duel-dossier-modal.js?v=20261206v1"></script>
+  <script src="js/vehicle-hero.js?v=20261206v1"></script>
+  <script src="js/vehicle-specs-trims.js?v=20261206v1"></script>
+  <script src="js/vehicle-tabs.js?v=20261206v1"></script>
+  <script src="js/top10-data.js?v=20261206v1"></script>
+  <script src="js/top10-ranking.js?v=20261206v1"></script>
+  <script src="js/hud-popovers.js?v=20261206v1"></script>
+  <script src="js/app.js?v=20261206v1"></script>
 </body>
 </html>

@@ -11,3 +11,8 @@ assets/raw/
 Thumbs.db
 desktop.ini
 *.log
+
+# Dev-only tooling & test artifacts (never shipped)
+node_modules/
+playwright-report/
+test-results/

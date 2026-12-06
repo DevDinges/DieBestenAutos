@@ -1,0 +1,751 @@
+.fused-price-car-tag {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fused-price-car-c1 {
+  color: var(--p1-accent);
+  text-align: left;
+}
+
+.fused-price-car-c2 {
+  color: var(--p2-accent);
+  text-align: right;
+}
+
+.fused-price-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fused-price-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.fused-price-row:hover,
+.fused-pm-label {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  transition: color 0.14s ease;
+}
+
+.fused-price-row.is-dep-row-active {
+  background: var(--sub-row-bg);
+}
+
+.fused-price-row.is-dep-row-active .fused-pm-label {
+  color: var(--text-main);
+}
+
+.fused-price-row .price-metric-val {
+  color: var(--text-main);
+  padding: 1px 6px;
+  margin: -1px -6px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.fused-price-row .price-metric-val.is-accent {
+  color: var(--forza-lime);
+}
+
+.fused-price-row .price-metric-val.is-loss {
+  color: var(--loss-red-soft);
+}
+
+.fused-pm-left {
+  text-align: left;
+  justify-self: start;
+}
+
+.fused-pm-right {
+  text-align: right;
+  justify-self: end;
+}
+
+.fused-price-row .price-metric-val.is-win {
+  color: #2ee56b;
+}
+
+html[data-theme='light'] .fused-price-row .price-metric-val.is-win {
+  color: var(--win-green);
+}
+
+.fused-price-row .price-metric-val.is-dep-highlight.is-dep-hl-c1 {
+  background: color-mix(in srgb, var(--p1-accent) 20%, transparent);
+  border-color: var(--p1-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--p1-accent) 28%, transparent);
+}
+
+.fused-price-row .price-metric-val.is-dep-highlight.is-dep-hl-c2 {
+  background: color-mix(in srgb, var(--p2-accent) 20%, transparent);
+  border-color: var(--p2-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--p2-accent) 28%, transparent);
+}
+
+/* Value & Depreciation Mini Curves (Inside Fused € Popover) */
+.fused-dep-section {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--row-divider);
+}
+
+.fused-dep-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.fused-dep-section-title {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.fused-dep-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.fused-dep-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fused-dep-legend-item i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.fused-dep-legend-item.is-c1 i {
+  background: var(--p1-accent);
+}
+
+.fused-dep-legend-item.is-c2 i {
+  background: var(--p2-accent);
+}
+
+.fused-dep-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fused-dep-card {
+  background: var(--sub-row-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 5px;
+  padding: 6px 8px 5px;
+  min-width: 0;
+}
+
+.fused-dep-card.is-c1 {
+  border-top: 2px solid var(--p1-accent);
+}
+
+.fused-dep-card.is-c2 {
+  border-top: 2px solid var(--p2-accent);
+}
+
+.fused-dep-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.fused-dep-card-car {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fused-dep-dot-badge {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.fused-dep-card.is-c1 .fused-dep-dot-badge {
+  background: var(--p1-accent);
+}
+
+.fused-dep-card.is-c2 .fused-dep-dot-badge {
+  background: var(--p2-accent);
+}
+
+.fused-dep-readout {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  min-height: 1.35em;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+  transition: color 0.14s ease;
+}
+
+.fused-dep-readout.is-active {
+  color: var(--forza-lime);
+  font-weight: 700;
+}
+
+html[data-theme='light'] .fused-dep-card.is-c1 .fused-dep-readout.is-active {
+  color: var(--p1-accent);
+}
+
+html[data-theme='light'] .fused-dep-card.is-c2 .fused-dep-readout.is-active {
+  color: var(--p2-accent);
+}
+
+.fused-dep-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.fused-dep-grid-line {
+  stroke: var(--row-divider);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.fused-dep-axis-text {
+  fill: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  transition: fill 0.14s ease;
+}
+
+.fused-dep-area {
+  opacity: 0.34;
+}
+
+.fused-dep-path {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    stroke-width 0.18s ease,
+    filter 0.18s ease;
+}
+
+.fused-dep-card.is-c1 .fused-dep-path {
+  stroke: var(--p1-accent);
+}
+
+.fused-dep-card.is-c2 .fused-dep-path {
+  stroke: var(--p2-accent);
+}
+
+@keyframes fused-dep-breathe-c1 {
+  0%,
+  100% {
+    stroke-width: 2.8;
+    filter: drop-shadow(0 0 3px var(--p1-accent));
+  }
+
+  50% {
+    stroke-width: 4;
+    filter: drop-shadow(0 0 8px var(--p1-accent));
+  }
+}
+
+@keyframes fused-dep-breathe-c2 {
+  0%,
+  100% {
+    stroke-width: 2.8;
+    filter: drop-shadow(0 0 3px var(--p2-accent));
+  }
+
+  50% {
+    stroke-width: 4;
+    filter: drop-shadow(0 0 8px var(--p2-accent));
+  }
+}
+
+@keyframes fused-dep-flow {
+  from {
+    stroke-dashoffset: 32;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.fused-dep-card.is-c1 .fused-dep-path.is-curve-active {
+  animation: fused-dep-breathe-c1 1.4s ease-in-out infinite;
+}
+
+.fused-dep-card.is-c2 .fused-dep-path.is-curve-active {
+  animation: fused-dep-breathe-c2 1.4s ease-in-out infinite;
+}
+
+.fused-dep-flow {
+  fill: none;
+  stroke: var(--forza-lime);
+  stroke-width: 2.2;
+  stroke-dasharray: 9 23;
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.fused-dep-flow.is-curve-active {
+  opacity: 0.95;
+  animation: fused-dep-flow 1s linear infinite;
+}
+
+.fused-dep-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  cursor: pointer;
+}
+
+.fused-dep-forecast {
+  fill: none;
+  stroke: var(--forza-lime);
+  stroke-width: 2;
+  stroke-dasharray: 5 3.5;
+}
+
+.fused-dep-point {
+  cursor: pointer;
+}
+
+.fused-dep-ring {
+  fill: none;
+  stroke: var(--forza-lime);
+  stroke-width: 1.8;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.fused-dep-card.is-c1 .fused-dep-ring {
+  stroke: var(--p1-accent);
+}
+
+.fused-dep-card.is-c2 .fused-dep-ring {
+  stroke: var(--p2-accent);
+}
+
+.fused-dep-dot {
+  stroke: var(--popover-bg);
+  stroke-width: 1.8;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.14s ease;
+}
+
+.fused-dep-point.is-active .fused-dep-ring,
+.fused-dep-point:hover .fused-dep-ring {
+  opacity: 1;
+}
+
+.fused-dep-point.is-active .fused-dep-dot,
+.fused-dep-point:hover .fused-dep-dot {
+  transform: scale(1.28);
+}
+
+.fused-dep-point.is-active .fused-dep-year-text,
+.fused-dep-point:hover .fused-dep-year-text {
+  fill: var(--text-main);
+  font-weight: 700;
+}
+
+.fused-dep-divider {
+  border: none;
+  border-top: 1.5px dashed var(--control-border);
+  margin: 9px 0 7px;
+}
+
+.fused-price-outlook {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--row-divider);
+}
+
+.fused-dep-divider + .fused-price-outlook {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  cursor: pointer;
+}
+
+.fused-outlook-title {
+  text-align: center;
+  margin-bottom: 5px;
+  transition: color 0.14s ease;
+}
+
+.fused-price-outlook.is-dep-row-active .fused-outlook-title {
+  color: var(--text-main);
+}
+
+.fused-outlook-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.fused-outlook-left {
+  text-align: left;
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  padding: 3px 10px 3px 6px;
+  border-radius: 4px;
+  border-right: 1px solid var(--row-divider);
+  transition:
+    background 0.14s ease,
+    box-shadow 0.14s ease,
+    color 0.14s ease;
+}
+
+.fused-outlook-right {
+  text-align: right;
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 4px;
+  transition:
+    background 0.14s ease,
+    box-shadow 0.14s ease,
+    color 0.14s ease;
+}
+
+.fused-outlook-left.is-dep-highlight.is-dep-hl-c1 {
+  background: color-mix(in srgb, var(--p1-accent) 18%, transparent);
+  box-shadow:
+    inset 0 0 0 1px var(--p1-accent),
+    0 0 10px color-mix(in srgb, var(--p1-accent) 26%, transparent);
+  color: var(--text-main);
+}
+
+.fused-outlook-right.is-dep-highlight.is-dep-hl-c2 {
+  background: color-mix(in srgb, var(--p2-accent) 18%, transparent);
+  box-shadow:
+    inset 0 0 0 1px var(--p2-accent),
+    0 0 10px color-mix(in srgb, var(--p2-accent) 26%, transparent);
+  color: var(--text-main);
+}
+
+@media (width <= 720px) {
+  .fused-dep-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Overhauled Spec-Aligned Engineering Dossier (C1|C2 Switcher + Stacked Spec Cards) */
+.dossier-side-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.dossier-switch-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 5px;
+  background: var(--stats-card-bg);
+  border: 1px solid var(--panel-border);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.dossier-switch-btn:hover {
+  color: var(--text-main);
+  border-color: var(--control-border);
+}
+
+.dossier-switch-btn.is-active {
+  color: var(--text-main);
+  background: var(--header-card-bg);
+}
+
+.dossier-switch-btn.is-active.is-c1 {
+  border-color: var(--p1-accent);
+  box-shadow: inset 3px 0 0 var(--p1-accent);
+}
+
+.dossier-switch-btn.is-active.is-c2 {
+  border-color: var(--p2-accent);
+  box-shadow: inset 3px 0 0 var(--p2-accent);
+}
+
+.dossier-switch-name {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dossier-switch-score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.dossier-spec-card {
+  background: var(--stats-card-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dossier-spec-card-label {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forza-lime);
+}
+
+.dossier-spec-card-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--badge-pill-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Unified Technical Datasheet Box inside Engineering Dossier */
+.dossier-datasheet-box {
+  background: var(--stats-card-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dossier-sheet-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dossier-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dossier-sheet-divider {
+  border: none;
+  height: 1px;
+  background: var(--panel-border);
+  margin: 2px 0;
+}
+
+.dossier-tech-table {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dossier-tech-row {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--row-divider) 55%, transparent);
+}
+
+.dossier-tech-row:last-child {
+  border-bottom: none;
+}
+
+.dossier-tech-label {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.dossier-tech-val {
+  font-family: var(--font-body);
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dossier-sheet-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--win-green) 8%, transparent);
+  border-left: 2px solid var(--win-green);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  line-height: 1.38;
+  color: var(--text-main);
+}
+
+.dossier-sheet-note-icon {
+  color: var(--win-green);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Enthusiast Duel Stage Selector & Track/Tuning Notes */
+.duel-stage-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.duel-stage-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-right: 2px;
+}
+
+.duel-stage-pill {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    color 0.14s ease,
+    background 0.14s ease;
+}
+
+.duel-stage-pill:hover {
+  color: var(--text-main);
+  border-color: var(--forza-lime);
+}
+
+.duel-stage-pill.active {
+  background: var(--forza-lime);
+  border-color: var(--forza-lime);
+  color: var(--forza-lime-text);
+}
+
+.duel-stage-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: rgb(245 158 11 / 16%);
+  border: 1px solid rgb(245 158 11 / 45%);
+  color: #fbbf24;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.dossier-track-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.dossier-track-note-item {
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: var(--sub-row-bg);
+  border: 1px solid var(--panel-border);
+  border-left: 3px solid var(--forza-lime);
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--text-sub);
+}

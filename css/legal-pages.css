@@ -50,7 +50,10 @@ body {
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .legal-back-link:hover {
@@ -101,7 +104,10 @@ body {
   background: var(--control-bg);
   color: var(--text-sub);
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .legal-theme-btn:hover {
@@ -115,8 +121,8 @@ body {
   height: 17px;
 }
 
-html[data-theme="dark"] .legal-theme-btn .theme-icon-moon,
-html[data-theme="light"] .legal-theme-btn .theme-icon-sun {
+html[data-theme='dark'] .legal-theme-btn .theme-icon-moon,
+html[data-theme='light'] .legal-theme-btn .theme-icon-sun {
   display: none;
 }
 
@@ -229,7 +235,7 @@ html[data-theme="light"] .legal-theme-btn .theme-icon-sun {
   color: var(--p1-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .legal-email-link:hover,
@@ -281,7 +287,7 @@ html[data-theme="light"] .legal-theme-btn .theme-icon-sun {
   text-decoration: underline;
 }
 
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .legal-topbar-inner {
     grid-template-columns: auto 1fr auto;
     padding: 10px 14px;

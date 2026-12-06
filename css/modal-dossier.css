@@ -1,0 +1,602 @@
+/* ============================================================================
+   BUYER FIT MODAL OVERHAUL (.stat-dossier-modal.buyer-fit-mode)
+   ============================================================================ */
+.stat-dossier-modal.buyer-fit-mode .stat-dossier-content {
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--dock-bg);
+  box-shadow: 0 28px 70px rgb(0 0 0 / 65%);
+  overflow: hidden;
+}
+
+.stat-dossier-modal.buyer-fit-mode .stat-dossier-header {
+  background: var(--header-card-bg);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.stat-dossier-modal.buyer-fit-mode .stat-dossier-body {
+  padding: 18px 20px 22px;
+  gap: 16px;
+}
+
+.buyer-fit-hero {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: var(--stats-card-bg);
+  border: 1px solid var(--panel-border);
+}
+
+.buyer-fit-hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92px;
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 62%, rgb(204 246 0 / 14%), transparent 72%);
+  overflow: hidden;
+}
+
+.buyer-fit-hero-img {
+  max-width: 100%;
+  max-height: 86px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgb(0 0 0 / 45%));
+}
+
+.buyer-fit-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.buyer-fit-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.buyer-fit-hero-car {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.buyer-fit-hero-engine {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--badge-pill-bg);
+  border: 1px solid var(--badge-pill-border);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--forza-lime);
+}
+
+.buyer-fit-verdict {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--text-main);
+}
+
+.buyer-fit-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.buyer-fit-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--sub-row-bg);
+  border: 1px solid var(--panel-border);
+}
+
+.buyer-fit-col.is-ideal {
+  border-top: 3px solid var(--forza-lime);
+}
+
+.buyer-fit-col.is-skip {
+  border-top: 3px solid var(--loss-red);
+}
+
+.buyer-fit-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--row-divider);
+}
+
+.buyer-fit-col-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.buyer-fit-col-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.buyer-fit-col.is-ideal .buyer-fit-col-dot {
+  background: var(--forza-lime);
+  box-shadow: 0 0 8px var(--forza-lime);
+}
+
+.buyer-fit-col.is-skip .buyer-fit-col-dot {
+  background: var(--loss-red);
+  box-shadow: 0 0 8px var(--loss-red);
+}
+
+.buyer-fit-col-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.buyer-fit-col.is-ideal .buyer-fit-col-title {
+  color: var(--forza-lime);
+}
+
+.buyer-fit-col.is-skip .buyer-fit-col-title {
+  color: var(--loss-red);
+}
+
+.buyer-fit-col-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--badge-pill-bg);
+  border: 1px solid var(--badge-pill-border);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.buyer-fit-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buyer-fit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--sub-list-bg);
+  border: 1px solid var(--panel-border);
+}
+
+.buyer-fit-item-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.buyer-fit-item.is-ideal .buyer-fit-item-badge {
+  background: rgb(204 246 0 / 16%);
+  color: var(--forza-lime);
+  border: 1px solid rgb(204 246 0 / 35%);
+}
+
+.buyer-fit-item.is-skip .buyer-fit-item-badge {
+  background: rgb(255 100 90 / 16%);
+  color: var(--loss-red);
+  border: 1px solid rgb(255 100 90 / 35%);
+}
+
+.buyer-fit-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.buyer-fit-item-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--text-main);
+}
+
+.buyer-fit-item-desc {
+  font-size: 0.81rem;
+  line-height: 1.42;
+  color: var(--text-muted);
+}
+
+@media (width <= 760px) {
+  .buyer-fit-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .buyer-fit-hero-meta {
+    justify-content: center;
+  }
+
+  .buyer-fit-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Before You Buy & Click-to-Expand Service, Repair & Cost Roadmap (0–250k km & Part Aging) */
+.dossier-buyer-guide-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dossier-card.before-buy-card {
+  border-color: rgb(27 143 216 / 35%);
+}
+
+.dossier-roadmap-accordion {
+  display: flex;
+  flex-direction: column;
+  background: var(--sub-row-bg);
+  border: 1.5px solid rgb(16 185 129 / 42%);
+  border-left: 4px solid #10b981;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dossier-roadmap-toggle-btn {
+  width: 100%;
+  background: rgb(16 185 129 / 7%);
+  border: none;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.16s ease;
+}
+
+.dossier-roadmap-toggle-btn:hover {
+  background: rgb(16 185 129 / 14%);
+}
+
+.dossier-roadmap-toggle-btn.open {
+  border-bottom: 1px solid rgb(16 185 129 / 25%);
+}
+
+.roadmap-toggle-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.roadmap-toggle-cta {
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: rgb(16 185 129 / 15%);
+  border: 1px solid rgb(16 185 129 / 50%);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #34d399;
+  white-space: nowrap;
+}
+
+html[data-theme='light'] .roadmap-toggle-cta {
+  color: #047857;
+}
+
+.dossier-roadmap-drawer {
+  display: none;
+  padding: 12px 14px;
+}
+
+.dossier-roadmap-drawer.open {
+  display: block;
+}
+
+.hm-tier-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.hm-tier-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hm-tier-chip.is-yellow {
+  background: rgb(234 179 8 / 16%);
+  border: 1px solid rgb(234 179 8 / 45%);
+  color: #facc15;
+}
+
+.hm-tier-chip.is-orange {
+  background: rgb(249 115 22 / 16%);
+  border: 1px solid rgb(249 115 22 / 50%);
+  color: #fb923c;
+}
+
+.hm-tier-chip.is-red {
+  background: rgb(239 68 68 / 16%);
+  border: 1px solid rgb(239 68 68 / 55%);
+  color: #ff645a;
+}
+
+.dossier-card-title.before-buy-title {
+  color: var(--rarity-dependable);
+}
+
+.dossier-card-title.high-mileage-title {
+  color: #34d399;
+}
+
+html[data-theme='light'] .dossier-card-title.high-mileage-title {
+  color: #047857;
+}
+
+.buyer-check-box {
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--rarity-dependable);
+}
+
+.dossier-hm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dossier-hm-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 4px;
+  background: var(--badge-pill-bg);
+  border: 1px solid var(--panel-border);
+  border-left-width: 3px;
+}
+
+.dossier-hm-item.tier-yellow {
+  border-left-color: #eab308;
+}
+
+.dossier-hm-item.tier-orange {
+  border-left-color: #f97316;
+}
+
+.dossier-hm-item.tier-red {
+  border-left-color: #ef4444;
+  background: rgb(239 68 68 / 6%);
+}
+
+.hm-status-badge {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.hm-status-badge.tier-yellow {
+  background: rgb(234 179 8 / 20%);
+  border: 1px solid rgb(234 179 8 / 55%);
+  color: #facc15;
+}
+
+.hm-status-badge.tier-orange {
+  background: rgb(249 115 22 / 20%);
+  border: 1px solid rgb(249 115 22 / 60%);
+  color: #fb923c;
+}
+
+.hm-status-badge.tier-red {
+  background: rgb(239 68 68 / 22%);
+  border: 1px solid rgb(239 68 68 / 65%);
+  color: #ff645a;
+}
+
+html[data-theme='light'] .hm-tier-chip.is-yellow,
+html[data-theme='light'] .hm-status-badge.tier-yellow {
+  color: #a16207;
+}
+
+html[data-theme='light'] .hm-tier-chip.is-orange,
+html[data-theme='light'] .hm-status-badge.tier-orange {
+  color: #c2410c;
+}
+
+html[data-theme='light'] .hm-tier-chip.is-red,
+html[data-theme='light'] .hm-status-badge.tier-red {
+  color: #dc2626;
+}
+
+.hm-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hm-step-top,
+.hm-step-consequence {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.hm-km-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--control-bg);
+  border: 1px solid var(--badge-pill-border);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.hm-arrow,
+.hm-arrow-sub {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.hm-action-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-main);
+}
+
+.hm-cost-pill {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: rgb(93 255 126 / 14%);
+  border: 1px solid rgb(93 255 126 / 40%);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--win-green);
+  white-space: nowrap;
+}
+
+html[data-theme='light'] .hm-cost-pill {
+  background: rgb(22 163 74 / 12%);
+  border-color: rgb(22 163 74 / 40%);
+  color: #15803d;
+}
+
+.hm-step-consequence {
+  padding-left: 4px;
+}
+
+.hm-risk-text {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.hm-damage-pill {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: rgb(255 100 90 / 14%);
+  border: 1px solid rgb(255 100 90 / 45%);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--loss-red);
+  white-space: nowrap;
+}
+
+html[data-theme='light'] .hm-damage-pill {
+  color: #b91c1c;
+}
+
+/* Opponent Comparison Card in Dossier */
+.dossier-contrast-card {
+  background: var(--hud-bg);
+  border: 1px dashed var(--control-border);
+  border-radius: 4px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dossier-contrast-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dossier-contrast-car-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.dossier-contrast-body {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-sub);
+}

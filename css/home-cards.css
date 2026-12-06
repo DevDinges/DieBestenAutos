@@ -1,0 +1,520 @@
+.smash-car-grid {
+  width: 100%;
+  max-width: 1440px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (width <= 900px) {
+  .smash-car-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.catalog-empty-state {
+  grid-column: 1 / -1;
+  padding: 36px 20px;
+  text-align: center;
+  border-radius: 3px;
+  background: var(--catalog-surface);
+  border: 1px solid var(--topbar-border-subtle);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.smash-car-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1.5px solid var(--topbar-border-subtle);
+  background: var(--catalog-surface);
+  color: var(--text-main);
+  box-shadow: var(--catalog-shadow);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+  will-change: transform;
+}
+
+.smash-car-tile:hover {
+  transform: translateY(-3px);
+  z-index: 2;
+  border-color: var(--topbar-c1);
+  box-shadow: 0 12px 28px rgb(0 180 255 / 16%);
+}
+
+#smash-car-grid.target-p2 .smash-car-tile:hover {
+  border-color: var(--p2-accent);
+  box-shadow: 0 12px 28px rgb(255 140 0 / 20%);
+}
+
+.smash-car-tile.selected-p1 {
+  border-color: var(--p1-accent);
+  box-shadow: 0 0 0 2px rgb(0 180 255 / 32%);
+}
+
+.smash-car-tile.selected-p2 {
+  border-color: var(--p2-accent);
+  box-shadow: 0 0 0 2px rgb(255 140 0 / 32%);
+}
+
+.smash-car-tile.selected-both {
+  border-color: var(--topbar-lime);
+  box-shadow: 0 0 0 2px rgb(204 246 0 / 34%);
+}
+
+.smash-car-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--topbar-inset);
+}
+
+.smash-car-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smash-car-tile:hover .smash-car-thumb:not(.mirrored-car) {
+  transform: scale(1.04);
+}
+
+.smash-car-tile:hover .smash-car-thumb.mirrored-car {
+  transform: scaleX(-1) scale(1.04);
+}
+
+.catalog-card-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.catalog-type-tag {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 2px;
+  transform: skewX(-8deg);
+  background: rgb(11 14 19 / 86%);
+  color: #fff;
+  border-left: 3px solid var(--topbar-c1);
+}
+
+/* Skewed Forza Index Block (Top-Right Card Ranking Badge) */
+.forza-index-block {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid var(--topbar-border-strong);
+  font-family: var(--font-display);
+  line-height: 1;
+  transform: skewX(-8deg);
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 25%);
+}
+
+.forza-index-block > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+}
+
+.forza-index-block .fib-class {
+  font-weight: 800;
+  font-size: 20px;
+  min-width: 36px;
+  color: #fff;
+}
+
+.forza-index-block .fib-score {
+  background: #0c0f14;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 18px;
+  padding: 6px 11px;
+}
+
+.forza-index-block.compact .fib-class {
+  font-size: 15px;
+  min-width: 28px;
+  padding: 4px 7px;
+}
+
+.forza-index-block.compact .fib-score {
+  font-size: 13.5px;
+  padding: 4px 8px;
+  gap: 4px;
+}
+
+html[data-theme='light'] .forza-index-block .fib-score {
+  background: #141a24;
+  color: #fff;
+}
+
+.fib-avg-tag {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.65;
+}
+
+.forza-index-block[data-tier='class-lr'] .fib-class {
+  background: linear-gradient(
+    120deg,
+    #b87a14 0%,
+    #f5cc54 26%,
+    #fef08a 42%,
+    #38bdf8 66%,
+    #2563eb 86%,
+    #d99b26 100%
+  );
+  background-size: 200% 200%;
+  animation: precious-shimmer 2.6s ease-in-out infinite;
+  color: #fff;
+  text-shadow:
+    0 1px 3px rgb(15 23 42 / 72%),
+    0 0 6px rgb(15 23 42 / 42%);
+}
+
+.forza-index-block[data-tier='class-ur'] .fib-class {
+  background: linear-gradient(
+    120deg,
+    #7f131b 0%,
+    #c81e2b 32%,
+    #ff5a36 52%,
+    #dc2626 74%,
+    #7f131b 100%
+  );
+  background-size: 200% 200%;
+  animation: precious-shimmer 3.6s ease-in-out infinite;
+  color: #fff;
+  text-shadow:
+    0 1px 2px rgb(69 10 10 / 72%),
+    0 0 6px rgb(127 29 29 / 45%);
+}
+
+.forza-index-block[data-tier='class-s'] .fib-class {
+  background: linear-gradient(135deg, #2a46a8 0%, #4b73e8 58%, #6ea8ff 100%);
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 32%);
+}
+
+.forza-index-block[data-tier='class-a'] .fib-class {
+  background: #0e9a56;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 32%);
+}
+
+.forza-index-block[data-tier='class-b'] .fib-class {
+  background: #1b8a9c;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 32%);
+}
+
+.forza-index-block[data-tier='class-c'] .fib-class {
+  background: #c89422;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 38%);
+}
+
+.forza-index-block[data-tier='class-d'] .fib-class {
+  background: #7e8fa3;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 42%);
+}
+
+.forza-index-block[data-tier='class-e'] .fib-class {
+  background: #9e5736;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+}
+
+.forza-index-block[data-tier='class-f'] .fib-class {
+  background: #5c5552;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+}
+
+.forza-index-block[data-tier='class-lr'] .fib-class,
+.forza-index-block[data-tier='class-ur'] .fib-class,
+.forza-index-block[data-tier='class-s-plus'] .fib-class {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.forza-index-block[data-tier='class-lr'] {
+  border-color: rgb(56 189 248 / 62%);
+  animation: aura-pulse-lr 2.2s ease-in-out infinite;
+}
+
+.forza-index-block[data-tier='class-ur'] {
+  border-color: rgb(248 113 113 / 56%);
+  animation: aura-pulse-ur 2.8s ease-in-out infinite;
+}
+
+/* Selected Contender Badges: Top-Center of Photo */
+.smash-car-badges {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.smash-car-badges .mini-p-badge {
+  padding: 3px 9px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  border: 1px solid rgb(255 255 255 / 22%);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 48%);
+}
+
+/* Clear Selected Slot Button: Bottom-Center of Photo */
+.smash-tile-clear {
+  position: absolute;
+  inset: auto auto 10px 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 3px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  background: rgb(12 15 20 / 82%);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.smash-tile-clear:hover {
+  background: rgb(239 68 68 / 92%);
+  border-color: #ef4444;
+  color: #fff;
+  transform: translateX(-50%) scale(1.08);
+}
+
+/* Showroom Card Bottom-Right Tactile Inspect Pill */
+.catalog-inspect-pill {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-left: 3px solid var(--topbar-c1);
+  background: rgb(11 14 19 / 86%);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: skewX(-8deg);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 42%);
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease,
+    transform 0.14s ease;
+}
+
+.catalog-inspect-pill:hover {
+  background: var(--topbar-c1);
+  border-color: var(--topbar-c1);
+  color: var(--topbar-c1-ink);
+  transform: skewX(-8deg) translateY(-1px);
+}
+
+/* Compare Tab Left (bottom-right) & Right (bottom-left) In-Depth Pills */
+.duel-indepth-pill {
+  z-index: 9;
+}
+
+.duel-indepth-left {
+  bottom: 10px;
+  right: 10px;
+  left: auto;
+}
+
+.duel-indepth-right {
+  bottom: 10px;
+  left: 10px;
+  right: auto;
+  border-left: 1px solid rgb(255 255 255 / 24%);
+  border-right: 3px solid var(--p2-accent);
+}
+
+.duel-indepth-right:hover {
+  background: var(--p2-accent);
+  border-color: var(--p2-accent);
+  color: #0b0d11;
+}
+
+.versus-arena.is-duel-entering .duel-indepth-pill {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Below-Picture Box (Compact: No Select/Showroom Buttons) */
+.catalog-card-body {
+  position: relative;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.card-watermark {
+  position: absolute;
+  right: 10px;
+  top: -6px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--watermark-color);
+  pointer-events: none;
+  user-select: none;
+}
+
+.catalog-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.catalog-card-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  color: var(--text-main);
+}
+
+.catalog-card-fuel-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 3px;
+  background: rgb(11 14 19 / 80%);
+  border: 1px solid rgb(255 255 255 / 16%);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 38%);
+}
+
+.catalog-fuel-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  transition:
+    transform 0.14s ease,
+    filter 0.14s ease;
+}
+
+.catalog-fuel-dot:hover {
+  transform: scale(1.22);
+  filter: brightness(1.15);
+}
+
+.catalog-fuel-dot.fuel-petrol {
+  background: #f97316;
+  box-shadow: 0 0 6px rgb(249 115 22 / 55%);
+}
+
+.catalog-fuel-dot.fuel-diesel {
+  background: #22c55e;
+  box-shadow: 0 0 6px rgb(34 197 94 / 55%);
+}
+
+.catalog-fuel-dot.fuel-hybrid {
+  background: #2dd4bf;
+  box-shadow: 0 0 6px rgb(45 212 191 / 55%);
+}
+
+.catalog-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px solid var(--topbar-border-subtle);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.catalog-price-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--win-green);
+}
+
+.smash-picker-stage.is-hidden .smash-picker-header,
+.smash-picker-stage.is-hidden .catalog-controls-bar,
+.smash-picker-stage.is-hidden .smash-car-grid {
+  opacity: 0;
+  transform: scale(0.975);
+  transition:
+    opacity 0.52s ease,
+    transform 0.52s ease;
+}

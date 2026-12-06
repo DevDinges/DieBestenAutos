@@ -1,0 +1,696 @@
+.fused-sub-score .score-win {
+  color: #2ee56b;
+}
+
+.fused-sub-score .score-loss {
+  color: #ff4d4d;
+}
+
+html[data-theme='light'] .fused-sub-score .score-win {
+  color: var(--win-green);
+}
+
+html[data-theme='light'] .fused-sub-score .score-loss {
+  color: var(--loss-red);
+}
+
+.fused-sub-score .stat-info-btn {
+  margin-left: 0;
+}
+
+.fused-sub-title {
+  text-align: center;
+  min-width: 0;
+}
+
+.fused-sub-title .stat-name {
+  font-size: 0.84rem;
+}
+
+.fused-sub-badges-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--row-divider);
+}
+
+.fused-badges-half {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-content: flex-start;
+  min-width: 0;
+}
+
+.fused-badges-half.has-dossier {
+  cursor: pointer;
+}
+
+.fused-badges-left {
+  padding-right: 8px;
+  border-right: 1px solid var(--row-divider);
+}
+
+.fused-badges-right {
+  padding-left: 2px;
+}
+
+/* Structured 3-Column Spec Comparison Rows ([ C1 ] | Label | [ C2 ]) */
+.fused-spec-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--row-divider);
+}
+
+.fused-spec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(84px, 6vw, 102px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(5px, 0.45vw, 6px);
+}
+
+.fused-spec-val {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0 3px;
+  background: var(--badge-pill-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: clamp(2px, 0.25vh, 3px) clamp(5px, 0.5vw, 7px);
+  font-size: clamp(0.68rem, 0.5vw, 0.72rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-main);
+  min-width: 0;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease;
+}
+
+.fused-spec-val.has-dossier {
+  cursor: pointer;
+}
+
+.fused-spec-val.has-dossier:hover {
+  border-color: var(--forza-lime);
+}
+
+.fused-spec-left {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.fused-spec-right {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.fused-spec-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(0.64rem, 0.48vw, 0.69rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  line-height: 1.12;
+  padding: 2px;
+}
+
+.spec-mark {
+  font-weight: 800;
+  font-size: 0.76rem;
+  line-height: 1;
+}
+
+.spec-mark-yes {
+  color: var(--text-main);
+}
+
+.spec-mark-no {
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+/* Floating Smart Spec Tooltip (Never clipped by scroll containers) */
+.fused-sub-title.has-tip,
+.fused-spec-label.has-tip {
+  cursor: help;
+}
+
+.fused-spec-label.has-tip:hover {
+  color: var(--text-main);
+}
+
+.spec-hover-tooltip {
+  position: fixed;
+  z-index: 260;
+  max-width: 280px;
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: var(--popover-bg);
+  border: 1px solid var(--forza-lime);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 48%);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease;
+}
+
+.spec-hover-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.spec-tip-title {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--forza-lime);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.spec-tip-body {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: var(--text-main);
+}
+
+.spec-tip-hint {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid var(--row-divider);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Unified Mirrored Matchup Banner (Top of Fused Center Console) */
+.fused-matchup-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(28px, 2vw, 34px) minmax(0, 1fr);
+  align-items: stretch;
+  padding: clamp(6px, 0.8vh, 8px) clamp(8px, 0.75vw, 11px);
+  border-left: 3px solid var(--p1-accent);
+  border-right: 3px solid var(--p2-accent);
+  flex-shrink: 0;
+}
+
+.fused-matchup-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 2px;
+}
+
+.fused-matchup-left {
+  align-items: flex-start;
+  text-align: left;
+  padding-right: 6px;
+}
+
+.fused-matchup-right {
+  align-items: flex-end;
+  text-align: right;
+  padding-left: 6px;
+}
+
+.fused-matchup-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.fused-matchup-title-row .car-model-title {
+  font-size: clamp(1.18rem, 1.05vw, 1.38rem);
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.fused-matchup-pi {
+  flex-shrink: 0;
+}
+
+.fused-matchup-year {
+  margin-bottom: 3px;
+  font-size: 0.82rem;
+  line-height: 1.1;
+}
+
+.fused-matchup-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.fused-matchup-right .fused-matchup-badges {
+  justify-content: flex-end;
+}
+
+.fused-matchup-rarity {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.fused-matchup-drive {
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+.fused-matchup-vs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fused-matchup-vs::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: var(--row-divider);
+}
+
+.fused-matchup-vs-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(22px, 1.6vw, 26px);
+  height: clamp(22px, 1.6vw, 26px);
+  border-radius: 50%;
+  background: var(--control-bg);
+  border: 1px solid var(--panel-border);
+  font-family: var(--font-display);
+  font-size: clamp(0.65rem, 0.52vw, 0.72rem);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: var(--forza-lime);
+}
+
+/* Center Console Wrapper (Fused Stats + Docked Car Selection Button) */
+.center-console-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: var(--stat-col-bg);
+  border-left: 1px solid var(--panel-border);
+  border-right: 1px solid var(--panel-border);
+  overflow: visible;
+  z-index: 20;
+}
+
+.center-console-col:has(.fused-price-anchor:hover),
+.center-console-col:has(.fused-price-anchor.is-open),
+.center-console-col:has(.fused-price-anchor:focus-within) {
+  z-index: 35;
+}
+
+.center-console-col .stat-column-center {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  border-left: none;
+  border-right: none;
+  background: transparent;
+  overflow: visible;
+  padding-bottom: 10px;
+}
+
+.fused-bottom-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.fused-summary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(134px, 9.5vw, 156px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(6px, 0.6vw, 8px);
+  border-radius: 0;
+}
+
+.fused-summary-msrp {
+  background: var(--market-strip-bg);
+  border: 1px solid var(--panel-border);
+  padding: clamp(3px, 0.45vh, 4px) clamp(9px, 0.8vw, 12px);
+}
+
+.fused-summary-used {
+  position: relative;
+  background: var(--purchase-box-bg);
+  border: 2px solid var(--forza-lime);
+  padding: clamp(4px, 0.6vh, 6px) clamp(9px, 0.8vw, 12px);
+  color: var(--purchase-box-text);
+}
+
+.fused-sum-val {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.88rem, 0.72vw, 1rem);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+
+.fused-sum-left {
+  justify-content: flex-start;
+}
+
+.fused-sum-right {
+  justify-content: flex-end;
+}
+
+.fused-sum-label {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.fused-used-label {
+  font-size: clamp(0.88rem, 0.72vw, 1rem);
+  font-weight: 700;
+  color: var(--purchase-box-text);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+/* Full-Bleed Split Forza Overall Rating Bar */
+.fused-overall-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.fused-overall-half {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: clamp(5px, 0.6vh, 6px) clamp(9px, 0.8vw, 12px);
+  font-size: clamp(0.88rem, 0.72vw, 0.96rem);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+
+.fused-overall-half-left {
+  justify-content: flex-start;
+}
+
+.fused-overall-half-right {
+  justify-content: flex-end;
+}
+
+.fused-overall-cls-txt {
+  font-size: 0.84rem;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.fused-overall-center-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(0.84rem, 0.68vw, 0.92rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 55%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Capstone 5-Pillar Unweighted Total Score Card (XX.X / 50) — Matches Pillar Cards */
+.fused-total-divider {
+  border: none;
+  height: 1px;
+  background: var(--panel-border);
+  margin: 2px 2px 4px;
+  flex-shrink: 0;
+}
+
+.fused-total-card {
+  margin-top: 0;
+}
+
+.fused-total-tip-trigger {
+  cursor: help;
+}
+
+.fused-total-inner {
+  padding: clamp(8px, 1vh, 10px) clamp(10px, 0.85vw, 12px);
+  display: flex;
+  flex-direction: column;
+}
+
+.fused-total-main {
+  grid-template-columns: clamp(100px, 7vw, 118px) minmax(0, 1fr) clamp(100px, 7vw, 118px);
+}
+
+.fused-total-num {
+  white-space: nowrap;
+}
+
+.fused-total-denom {
+  font-size: clamp(0.7rem, 0.54vw, 0.76rem);
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.fused-total-tally {
+  justify-content: center;
+  margin-top: 3px;
+}
+
+.fused-total-card .fused-bar-left .hud-seg-fill {
+  background: var(--p1-accent);
+}
+
+.fused-total-card .fused-bar-right .hud-seg-fill {
+  background: var(--p2-accent);
+}
+
+/* Mirrored C1 (Blue Left) & C2 (Orange Right) Scrollbars on Fused Stats List */
+.fused-scroll-shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.fused-scroll-shell .fused-stats-list {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.fused-scroll-shell .fused-stats-list::-webkit-scrollbar {
+  display: none;
+}
+
+.fused-scrollbar {
+  position: relative;
+  width: 5px;
+  flex-shrink: 0;
+  margin: 4px 0;
+  border-radius: 3px;
+  background: var(--bar-track);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    opacity 0.15s ease,
+    width 0.15s ease;
+}
+
+.fused-scrollbar:hover,
+.fused-scrollbar.is-dragging {
+  filter: brightness(1.18);
+}
+
+.fused-scrollbar.is-inactive {
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  margin: 0;
+}
+
+.fused-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: 3px;
+  will-change: transform;
+}
+
+.fused-scrollbar-left .fused-scrollbar-thumb {
+  background: var(--p1-accent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--p1-accent) 45%, transparent);
+}
+
+.fused-scrollbar-right .fused-scrollbar-thumb {
+  background: var(--p2-accent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--p2-accent) 45%, transparent);
+}
+
+/* Match Top Archetype Tag to C1 (Blue) / C2 (Orange) Side Colors */
+.fused-matchup-left .fused-matchup-rarity {
+  background: color-mix(in srgb, var(--p1-accent) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p1-accent) 62%, transparent);
+  color: var(--p1-accent);
+}
+
+.fused-matchup-right .fused-matchup-rarity {
+  background: color-mix(in srgb, var(--p2-accent) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p2-accent) 62%, transparent);
+  color: var(--p2-accent);
+}
+
+html[data-theme='light'] .fused-matchup-left .fused-matchup-rarity {
+  background: color-mix(in srgb, var(--p1-accent) 14%, var(--control-bg));
+  border-color: color-mix(in srgb, var(--p1-accent) 65%, transparent);
+  color: var(--p1-accent);
+}
+
+html[data-theme='light'] .fused-matchup-right .fused-matchup-rarity {
+  background: color-mix(in srgb, var(--p2-accent) 14%, var(--control-bg));
+  border-color: color-mix(in srgb, var(--p2-accent) 65%, transparent);
+  color: var(--p2-accent);
+}
+
+/* Inline Spec Text Fix (Prevents orphaned ✓ / ✕ line breaks) */
+.fused-spec-text {
+  display: inline;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fused-spec-text .spec-mark {
+  display: inline;
+  margin-right: 3px;
+}
+
+/* Single Centered € Trigger & Full-Width Fused Market & Depreciation Popover */
+.fused-price-anchor {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.fused-price-anchor .fused-price-popover {
+  left: 50%;
+  right: auto;
+  width: min(640px, calc(100vw - 24px));
+  min-width: 0;
+  max-width: none;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 6px);
+  padding: 11px 13px 10px;
+  z-index: 60;
+  color: var(--text-main);
+}
+
+.fused-price-anchor .fused-price-popover::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;
+}
+
+.fused-price-anchor:hover .fused-price-popover,
+.fused-price-anchor.is-open .fused-price-popover,
+.fused-price-anchor:focus-within .fused-price-popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.fused-price-popover-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--row-divider);
+}
+
+.price-popover-header-title {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forza-lime);
+  text-align: center;
+  white-space: nowrap;
+}
