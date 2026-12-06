@@ -47,16 +47,16 @@ flowchart LR
 
 ---
 
-## Included Vehicle Roster (15 Models • 121 Engines • 75 Studio WebPs + 15 Thumbs)
+## Included Vehicle Roster (21 Models • 173 Engines • 105 Studio WebPs + 21 Thumbs)
 
 | # | Model | Body Type | Powertrains Covered |
 | :--- | :--- | :--- | :--- |
 | **01** | **2012–2019 Toyota Auris (E180)** | Hatchback | `1.33 Dual VVT-i`, `1.2 Turbo`, `1.6 Valvematic`, `1.8 Hybrid`, `1.4 / 1.6 / 2.0 D-4D` |
 | **02** | **2011–2017 Honda Civic (FK)** | Hatchback | `1.4 i-VTEC`, `1.8 i-VTEC`, `1.6 i-DTEC`, `2.2 i-DTEC` |
-| **03** | **2006–2012 Honda CR-V (RE)** | SUV | `2.0 i-VTEC`, `2.4 i-VTEC`, `2.2 i-CTDI`, `2.2 i-DTEC` |
+| **03** | **2015–2017 Honda Civic Type R (FK2)** | Hot-Hatch | `2.0 VTEC Turbo (310 HP)` |
 | **04** | **2015–2020 Peugeot 308 GTi (T9)** | Hot-Hatch | `1.6 THP GTi (263 HP)` |
 | **05** | **2007–2014 Ford Mondeo (BA7)** | Sedan | `1.6 / 2.0 / 2.3 Duratec`, `1.6 / 2.0 EcoBoost`, `2.5T`, `1.6 / 1.8 / 2.0 / 2.2 TDCi` |
-| **06** | **2015–2017 Honda Civic Type R (FK2)** | Hot-Hatch | `2.0 VTEC Turbo (310 HP)` |
+| **06** | **2006–2012 Honda CR-V (RE)** | SUV | `2.0 i-VTEC`, `2.4 i-VTEC`, `2.2 i-CTDI`, `2.2 i-DTEC` |
 | **07** | **2008–2015 Honda Accord (CU)** | Sedan | `2.0 i-VTEC`, `2.4 i-VTEC`, `2.2 i-DTEC` |
 | **08** | **2008–2015 Honda Jazz (GE)** | Subcompact | `1.2 i-VTEC`, `1.3 i-VTEC`, `1.3 IMA Hybrid` |
 | **09** | **2007–2015 Mercedes-Benz C-Class (W204)** | Sedan | `C 180–350 Kompressor/CGI/V6`, `C 180–350 CDI` |
@@ -66,6 +66,12 @@ flowchart LR
 | **13** | **2008–2018 Toyota Avensis (T27)** | Sedan | `1.6 / 1.8 / 2.0 Valvematic`, `1.6 / 2.0 / 2.2 D-4D`, `2.2 D-CAT` |
 | **14** | **2003–2013 Audi A3 Sportback (8P)** | Hatchback | `1.2–2.0 TFSI / FSI`, `1.6 / 1.9 / 2.0 TDI (PD & CR)` |
 | **15** | **2012–2020 Audi A3 Sportback (8V)** | Hatchback | `1.0–2.0 TFSI`, `g-tron`, `e-tron PHEV`, `1.6 / 2.0 TDI` |
+| **16** | **2012–2020 Volkswagen Golf VII (5G)** | Hatchback | `1.0–1.8 TSI / ACT / EVO`, `1.4 / 1.5 TGI CNG`, `1.6 / 2.0 TDI` |
+| **17** | **2013–2020 Volkswagen Golf VII GTI / R (Mk7/7.5)** | Hot-Hatch | `GTI / Performance / Clubsport / TCR / Clubsport S`, `Golf R / R360S`, `GTD`, `GTE PHEV` |
+| **18** | **2020–2026 Škoda Octavia IV Combi (NX)** | Sedan / Wagon | `1.0 / 1.5 / 2.0 TSI (4x4)`, `1.4 TSI iV PHEV`, `2.0 TDI (115/150 HP)` |
+| **19** | **2023–2026 Škoda Superb IV Combi (3Y)** | Sedan / Wagon | `1.5 TSI mHEV`, `1.5 TSI iV PHEV (204/272 HP)`, `2.0 TSI (4x4)`, `2.0 TDI (4x4)` |
+| **20** | **2020–2026 Cupra Leon Sportstourer (KL)** | Sedan / Wagon | `1.5 eTSI`, `1.4 / 1.5 e-Hybrid PHEV`, `2.0 TSI / 4Drive`, `2.0 TDI` |
+| **21** | **2015–2026 Mazda MX-5 (ND)** | Roadster | `1.5 SKYACTIV-G (131/132 HP)`, `2.0 SKYACTIV-G (160/184 HP)` |
 
 ---
 
@@ -77,6 +83,13 @@ No build step or package manager required — open `index.html` directly in any 
 
 ## Changelog
 
+* **v1.6.1 (05.12.2026):** Showroom card fuel-type indicator dots, multi-car support in the Car Request modal, and UI polish.
+* **v1.6 (05.12.2026):** Interactive Car Request modal backed by a Cloudflare Worker for direct community vehicle submissions.
+* **v1.5 (04.12.2026):** Homepage rework, Popularity sort, Priority Equalizer presets, interactive guided tutorials (Showroom, Top 10 & Duel), overhauled Pro/Con cards, 100% WebP showroom coverage, engine search & translation fixes, and 4 new vehicles: **Škoda Octavia IV Combi (NX)**, **Škoda Superb IV Combi (3Y)**, **Cupra Leon Sportstourer (KL)**, and **Mazda MX-5 (ND)** (`Roadster` class).
+* **v1.4 (02.12.2026):** Added **VW Golf VII GTI / R (Mk7/7.5)** (incl. GTD, GTE, Clubsport, TCR & R360S) and reworked the Index-Class color palette.
+* **v1.3 (02.12.2026):** Official `autoduel.de` domain launch with DSGVO-compliant Privacy Policy (`datenschutz.html`) and Impressum (`impressum.html`).
+* **v1.2 (01.12.2026):** New **Top 10 Ranking** stage, expanded 10-tier Index Classes (`LR`–`F`), hybrid Max Price filter, category score calibration, In-Depth layout refinement, and Homepage polish.
+* **v1.1 (27.11.2026):** Added **VW Golf VII (5G)** with shared VAG engine library (`data/engines/`), expanded multi-engine combinations, color refinements, and manifest builder fix.
 * **v1.0 (26.11.2026):** **Release: 1.0:** Modular zero-build CSS/JS split, per-car lazy hydration + manifest pipeline, complete 15-car / 121-engine / 192-gearbox-pairing 7-tab Vehicle Stage, dedicated Manual/Automatic gearbox selector, trim 10-tier palette + sticky comparison matrix, expanded OEM paint slider, WebP studio asset pipeline, pure 1× weighted scoring, and hardened `/add-car` + GitHub Actions CI validation.
 * **v0.7 (25.11.2026):** Pre-release to V1.0: 7-Tab In-Depth Look, trims and equipment matrix, yearly cost calculation with updated value curve 
 * **v0.6 (22.11.2026):** Integration of design-overhaul branch: Single-car Vehicle Stage, Additions to Showroom, Value Graph
