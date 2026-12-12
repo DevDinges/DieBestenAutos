@@ -1,8 +1,0 @@
-{
-  "threshold": 0,
-  "minLines": 11,
-  "minTokens": 50,
-  "reporters": ["console"],
-  "ignore": ["**/node_modules/**", "**/data/**", "**/backups/**", "**/tests/**"],
-  "path": ["js", "css"]
-}

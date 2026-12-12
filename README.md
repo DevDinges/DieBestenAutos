@@ -6,12 +6,12 @@ An interactive head-to-head vehicle comparison and used-car ownership web applic
 Its purpose is to give the user a quick, intuitive and reliable comparison of two cars (or the same car with a different engine) in a versus/duel design style, covering all interesting categories in a simple five-pillar system with further sub-categories for thorough details. The new "In-Depth Look" provides a detailed single-car outlook on the chosen vehicle with technical specs, trims, OEM paints, institutional data from TÜV, ADAC, WhatCar and more.
 ---
 
-## Core Features (Release 1.0)
+## Core Features
 
 - **Showroom Contender Grid:** Instant search across make, model, engine code, gearbox type (`Automatic` / `Manual` / `DSG` / `e-CVT`), HP/price/year ranges, and powertrain attributes, paired with body-type filter pills, sort modes, lineup-average (`Ø`) index badges, and quick `C1`/`C2` lock-in or single-car `Inspect`.
 - **3-Column Fused Compare Arena:** Side-by-side contender viewports (`Car 1` | `Fused Center Console` | `Car 2`) with dedicated Engine and `Manual` / `Automatic` Gearbox selectors covering `5` pillars, `19` sub-ratings, and `40` technical spec rows — including same-model engine duels.
 - **Priority Equalizer & Weighted Pillars (`0.25×`–`2.0×`):** Intra-pillar weights reflect real ownership stakes (e.g., Engine `45%` & Gearbox `25%` inside Reliability; Maintenance/Repair `35%` & Fuel `30%` inside Running Costs), while interactive pillar sliders dynamically recalculate the exact `1×` weighted 5-pillar average (`0.0–10.0`) and `F` to `S+` index classes.
-- **Single-Car Vehicle Stage:** 5-angle interactive turntable (`Front`, `Front-Side`, `Side`, `Side-Rear`, `Rear`), `5–12` OEM factory paint slider, Engine & Gearbox selectors (`121` engines / `192` engine-gearbox pairings), and a **7-Tab In-Depth Ownership Dossier** (`Overview & Verdict`, `5-Pillar Rating`, `Technical Specs`, `Trims & Interior`, `Reliability & Issues`, `Running Costs`, `Market & Pricing`).
+- **Single-Car Vehicle Stage:** 5-angle interactive turntable (`Front`, `Front-Side`, `Side`, `Side-Rear`, `Rear`), `5–12` OEM factory paint slider, Engine & Gearbox selectors (`178` engines across `22` models), and a **7-Tab In-Depth Ownership Dossier** (`Overview & Verdict`, `5-Pillar Rating`, `Technical Specs`, `Trims & Interior`, `Reliability & Issues`, `Running Costs`, `Market & Pricing`).
 - **Engineering Dossiers & Market Curves (`€`):** 4-way keyboard-navigable datasheets (`↑`/`↓` across 19 sub-ratings, `←`/`→` switching `C1`/`C2`), `Before You Buy` checklists, `0–250,000 km` service roadmaps, `routine`/`critical` repair guides, Buyer Fit cards, and interactive MSRP-to-used depreciation curves.
 - **Trilingual & Dual Studio Themes:** Seamless switching across **English (`EN`)**, **German (`DE`)**, and **Russian (`RU`)**, styled in `Dark` and `Light` themes with fluid `clamp(...)` viewport scaling.
 
@@ -23,14 +23,14 @@ AutoDuel runs as a **zero-build static bundle** with strict separation between a
 
 ```mermaid
 flowchart LR
-  HTML["index.html"] --> CSS["5 CSS Modules (css/*.css)"]
+  HTML["index.html"] --> CSS["23 CSS Modules (css/*.css)"]
   HTML --> MANIFEST["data/manifest.js (CAR_ROSTER Stubs)"]
-  MANIFEST --> JS["6 JS Modules (js/*.js)"]
+  MANIFEST --> JS["23 JS Modules (js/*.js)"]
   JS -->|On-demand script load| CAR["data/cars/<id>.js -> registerAutoDuelVehicle(...)"]
   CAR --> WEBP["5-Angle Studio WebPs & Thumbs (assets/*.webp)"]
 ```
 
-- **Modular Runtime:** `index.html` loads `css/*.css` (`tokens-base.css`, `home-catalog.css`, `duel-arena.css`, `modals-popovers.css`, `vehicle-indepth.css`), auto-generated catalog stubs (`data/manifest.js`), and ordered `js/*.js` modules (`i18n-schema.js`, `state-and-scoring.js`, `home-catalog.js`, `duel-arena.js`, `vehicle-indepth.js`, `app.js`).
+- **Modular Runtime:** `index.html` loads `23` modular CSS stylesheets (`css/*.css`, plus `css/legal-pages.css` for legal pages), auto-generated catalog stubs (`data/manifest.js`, `data/enthusiast-manifest.js`), and `23` ordered `js/*.js` modules (`i18n-*.js`, `schema-*.js`, `state-hydration.js`, `scoring-and-format.js`, `home-catalog.js`, `page-tour.js`, `duel-*.js`, `vehicle-*.js`, `top10-*.js`, `hud-popovers.js`, `app.js`). See [`STANDARDS.md`](./STANDARDS.md) for module boundaries.
 - **On-Demand Vehicle Hydration:** Full per-car specs, OEM paints, and 7-tab `inDepth` dossiers live in self-contained `data/cars/<id>.js` files and hydrate lazily when a vehicle is selected or inspected.
 - **DRY Schema & Asset Factory:**
   - `data/cars/_template.js` + `.agents/skills/add-car/SKILL.md` standardize vehicle authoring around shared `SPEC_TOKENS`, `SPEC_DOSSIER_PRESETS`, `DOSSIER_TECH_LABELS`, and `SHARED_BUYER_FIT_CARDS`.
@@ -47,7 +47,7 @@ flowchart LR
 
 ---
 
-## Included Vehicle Roster (21 Models • 173 Engines • 105 Studio WebPs + 21 Thumbs)
+## Included Vehicle Roster (22 Models • 178 Engines • 110 Studio WebPs + 22 Thumbs)
 
 | # | Model | Body Type | Powertrains Covered |
 | :--- | :--- | :--- | :--- |
@@ -72,6 +72,7 @@ flowchart LR
 | **19** | **2023–2026 Škoda Superb IV Combi (3Y)** | Sedan / Wagon | `1.5 TSI mHEV`, `1.5 TSI iV PHEV (204/272 HP)`, `2.0 TSI (4x4)`, `2.0 TDI (4x4)` |
 | **20** | **2020–2026 Cupra Leon Sportstourer (KL)** | Sedan / Wagon | `1.5 eTSI`, `1.4 / 1.5 e-Hybrid PHEV`, `2.0 TSI / 4Drive`, `2.0 TDI` |
 | **21** | **2015–2026 Mazda MX-5 (ND)** | Roadster | `1.5 SKYACTIV-G (131/132 HP)`, `2.0 SKYACTIV-G (160/184 HP)` |
+| **22** | **2013–2023 Mazda 6 Wagon (GJ/GL)** | Sedan / Wagon | `2.0 SKYACTIV-G (145/165 HP)`, `2.5 SKYACTIV-G (192 HP)`, `2.2 SKYACTIV-D (150/175 HP)` |
 
 ---
 
@@ -79,10 +80,14 @@ flowchart LR
 
 No build step or package manager required — open `index.html` directly in any modern browser or serve the folder with any static HTTP server.
 
+For local development and CI quality checks (dev-only tooling, not shipped to the site): `npm ci && npm run check` runs ESLint, Stylelint, Prettier, `jscpd`, unit tests, Playwright E2E smoke tests (`http://` + `file://`), and `validate.ps1`.
+
 ---
 
 ## Changelog
 
+* **v1.6.3 (12.12.2026):** Added **2013–2023 Mazda 6 Wagon (GJ/GL)** (2015–2017 First Facelift, Soul Red Metallic, 5 engines, 6-MT/6-AT, 8 OEM paints, 4 EU trims) and verified clean CI quality gate (`0` `jscpd` clones).
+* **v1.6.2 (06.12.2026):** Codebase maintainability overhaul — split oversized JS/CSS files into focused modules (`23 JS`, `24 CSS`), refactored functions (`≤ 80` lines, complexity `≤ 15`), eliminated JS/CSS duplication (`0` `jscpd` clones), and added ESLint, Stylelint, Prettier, unit tests, and Playwright E2E smoke tests (`npm run check`).
 * **v1.6.1 (05.12.2026):** Showroom card fuel-type indicator dots, multi-car support in the Car Request modal, and UI polish.
 * **v1.6 (05.12.2026):** Interactive Car Request modal backed by a Cloudflare Worker for direct community vehicle submissions.
 * **v1.5 (04.12.2026):** Homepage rework, Popularity sort, Priority Equalizer presets, interactive guided tutorials (Showroom, Top 10 & Duel), overhauled Pro/Con cards, 100% WebP showroom coverage, engine search & translation fixes, and 4 new vehicles: **Škoda Octavia IV Combi (NX)**, **Škoda Superb IV Combi (3Y)**, **Cupra Leon Sportstourer (KL)**, and **Mazda MX-5 (ND)** (`Roadster` class).

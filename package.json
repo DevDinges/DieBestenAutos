@@ -1,6 +1,6 @@
 {
   "name": "autoduel-dev",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "private": true,
   "description": "Dev-only quality, linting, and test tooling for AutoDuel (not shipped)",
   "scripts": {
@@ -8,7 +8,7 @@
     "lint:css": "stylelint \"css/*.css\"",
     "format:check": "prettier --check \"js/*.js\" \"css/*.css\" \"tests/**/*.{js,mjs}\"",
     "format": "prettier --write \"js/*.js\" \"css/*.css\" \"tests/**/*.{js,mjs}\"",
-    "dup": "jscpd --config .jscpd.json",
+    "dup": "jscpd --threshold 0 --min-lines 11 --min-tokens 50 --reporters console --ignore \"**/node_modules/**,**/data/**,**/backups/**,**/tests/**\" js css",
     "test:unit": "node --test tests/unit/*.test.mjs",
     "test:e2e": "playwright test",
     "test": "npm run test:unit && npm run test:e2e",
@@ -24,5 +24,17 @@
     "prettier": "^3.5.3",
     "stylelint": "^16.19.1",
     "stylelint-config-standard": "^38.0.0"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "semi": true,
+    "trailingComma": "none",
+    "printWidth": 100,
+    "tabWidth": 2
+  },
+  "stylelint": {
+    "extends": [
+      "stylelint-config-standard"
+    ]
   }
 }
