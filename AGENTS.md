@@ -11,7 +11,7 @@
 - **Themes & Labels:** Always style with CSS variables from `css/tokens-base.css` supporting the 2-mode Dark/Light toggle (`dark`, `light`) in the Top HUD; always label contenders **`C1`** / **`C2`** (never `P1` / `P2`).
 - **Trilingual (`en` / `de` / `ru`):** Always translate every UI label, tooltip, badge, trait, and dossier into `en`, `de`, and `ru`; in German, always use **`Kofferraum`** (never `Boot`), **`Sportfahrwerk`** (never `Track`, and never leak `Sportfahrwerk` into English), **`Steuer & Versicherung`** (never `Typ`), **`Reihenvierzylinder`** (never `Inline-4`), **`Sauger`** (never `NA`), **`hochklappbare Sitze`** (never `Magic Seats`), and **`Kompaktwagen`** (never `Kompakten`).
 
-## 2. Current Roster (`CAR_ROSTER` — 22 Cars, 110 Assets)
+## 2. Current Roster (`CAR_ROSTER` — 25 Cars, 125 Assets)
 1. `#01` `toyota-auris-e180` (`hatchback`, `gridOrder: 1`) — `Toyota Auris`
 2. `#02` `honda-civic-fk` (`hatchback`, `gridOrder: 2`) — `Honda Civic`
 3. `#03` `honda-civic-type-r-fk2` (`hot-hatch`, `gridOrder: 3`) — `Honda Civic Type-R`
@@ -34,6 +34,9 @@
 20. `#20` `cupra-leon-kl` (`sedan`, `gridOrder: 20`) — `Cupra Leon ST`
 21. `#21` `mazda-mx5-nd` (`roadster`, `gridOrder: 21`) — `Mazda MX-5 (ND)`
 22. `#22` `mazda-6-gj` (`sedan`, `gridOrder: 22`) — `Mazda 6 (GJ/GL)`
+23. `#23` `kia-ceed-jd` (`hatchback`, `gridOrder: 23`) — `Kia Cee’d (JD)`
+24. `#24` `renault-megane-bfb` (`hatchback`, `gridOrder: 24`) — `Renault Mégane IV`
+25. `#25` `seat-leon-5f` (`hatchback`, `gridOrder: 25`) — `SEAT Leon III (5F)`
 
 ## 3. Vehicle Schema & Asset Invariants (`data/cars/<id>.js`)
 - **Metadata:** Always set `id` (`<brand>-<model>-<chassis>`), zero-padded `number`, `carType` (`subcompact | hatchback | hot-hatch | sedan | suv | roadster`), `gridOrder`, `gridLabel`, `yearMake`, `shortTitle`, and `fullName`. Use `data/cars/_template.js` + `.agents/skills/add-car/SKILL.md` (`/add-car`), get the next free slot via `powershell -ExecutionPolicy Bypass -File ./scripts/build-manifest.ps1 -NextSlot`, and rebuild `data/manifest.js` via `powershell -ExecutionPolicy Bypass -File ./scripts/build-manifest.ps1` after any `data/cars/*.js` change.

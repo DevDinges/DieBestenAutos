@@ -11,7 +11,7 @@ Its purpose is to give the user a quick, intuitive and reliable comparison of tw
 - **Showroom Contender Grid:** Instant search across make, model, engine code, gearbox type (`Automatic` / `Manual` / `DSG` / `e-CVT`), HP/price/year ranges, and powertrain attributes, paired with body-type filter pills, sort modes, lineup-average (`Ø`) index badges, and quick `C1`/`C2` lock-in or single-car `Inspect`.
 - **3-Column Fused Compare Arena:** Side-by-side contender viewports (`Car 1` | `Fused Center Console` | `Car 2`) with dedicated Engine and `Manual` / `Automatic` Gearbox selectors covering `5` pillars, `19` sub-ratings, and `40` technical spec rows — including same-model engine duels.
 - **Priority Equalizer & Weighted Pillars (`0.25×`–`2.0×`):** Intra-pillar weights reflect real ownership stakes (e.g., Engine `45%` & Gearbox `25%` inside Reliability; Maintenance/Repair `35%` & Fuel `30%` inside Running Costs), while interactive pillar sliders dynamically recalculate the exact `1×` weighted 5-pillar average (`0.0–10.0`) and `F` to `S+` index classes.
-- **Single-Car Vehicle Stage:** 5-angle interactive turntable (`Front`, `Front-Side`, `Side`, `Side-Rear`, `Rear`), `5–12` OEM factory paint slider, Engine & Gearbox selectors (`178` engines across `22` models), and a **7-Tab In-Depth Ownership Dossier** (`Overview & Verdict`, `5-Pillar Rating`, `Technical Specs`, `Trims & Interior`, `Reliability & Issues`, `Running Costs`, `Market & Pricing`).
+- **Single-Car Vehicle Stage:** 5-angle interactive turntable (`Front`, `Front-Side`, `Side`, `Side-Rear`, `Rear`), `5–12` OEM factory paint slider, Engine & Gearbox selectors (`216` engines across `25` models), and a **7-Tab In-Depth Ownership Dossier** (`Overview & Verdict`, `5-Pillar Rating`, `Technical Specs`, `Trims & Interior`, `Reliability & Issues`, `Running Costs`, `Market & Pricing`).
 - **Engineering Dossiers & Market Curves (`€`):** 4-way keyboard-navigable datasheets (`↑`/`↓` across 19 sub-ratings, `←`/`→` switching `C1`/`C2`), `Before You Buy` checklists, `0–250,000 km` service roadmaps, `routine`/`critical` repair guides, Buyer Fit cards, and interactive MSRP-to-used depreciation curves.
 - **Trilingual & Dual Studio Themes:** Seamless switching across **English (`EN`)**, **German (`DE`)**, and **Russian (`RU`)**, styled in `Dark` and `Light` themes with fluid `clamp(...)` viewport scaling.
 
@@ -47,7 +47,7 @@ flowchart LR
 
 ---
 
-## Included Vehicle Roster (22 Models • 178 Engines • 110 Studio WebPs + 22 Thumbs)
+## Included Vehicle Roster (25 Models • 216 Engines • 125 Studio WebPs + 25 Thumbs)
 
 | # | Model | Body Type | Powertrains Covered |
 | :--- | :--- | :--- | :--- |
@@ -73,6 +73,9 @@ flowchart LR
 | **20** | **2020–2026 Cupra Leon Sportstourer (KL)** | Sedan / Wagon | `1.5 eTSI`, `1.4 / 1.5 e-Hybrid PHEV`, `2.0 TSI / 4Drive`, `2.0 TDI` |
 | **21** | **2015–2026 Mazda MX-5 (ND)** | Roadster | `1.5 SKYACTIV-G (131/132 HP)`, `2.0 SKYACTIV-G (160/184 HP)` |
 | **22** | **2013–2023 Mazda 6 Wagon (GJ/GL)** | Sedan / Wagon | `2.0 SKYACTIV-G (145/165 HP)`, `2.5 SKYACTIV-G (192 HP)`, `2.2 SKYACTIV-D (150/175 HP)` |
+| **23** | **2012–2018 Kia Cee’d (JD)** | Hatchback | `1.4 CVVT`, `1.0 T-GDI (100/120 HP)`, `1.6 GDI`, `1.4 CRDi`, `1.6 CRDi (110/128/136 HP)` |
+| **24** | **2016–2024 Renault Mégane IV (BFB)** | Hatchback | `1.6 SCe`, `1.2 TCe`, `1.3 TCe (115/140/160 HP)`, `1.6 TCe 205 GT`, `1.6 E-Tech PHEV`, `1.5 dCi / Blue dCi`, `1.6 dCi (130/165 GT)` |
+| **25** | **2012–2020 SEAT Leon III (5F)** | Hatchback | `1.0 TSI`, `1.2 TSI`, `1.4 TSI / ACT`, `1.5 TSI EVO`, `1.8 / 2.0 TSI FR`, `1.4 / 1.5 TGI CNG`, `1.6 TDI`, `2.0 TDI (150/184 HP)` |
 
 ---
 
@@ -86,6 +89,9 @@ For local development and CI quality checks (dev-only tooling, not shipped to th
 
 ## Changelog
 
+* **v1.6.6 (13.12.2026):** Added **2012–2020 SEAT Leon III (5F)** (2017–2020 Facelift Xcellence 5-door, Nevada White Metallic `2Y / LS9R`, 19 non-Cupra engines 100% backed by `data/engines/vag-*.js`, 8 OEM gearboxes, 9 OEM paints, 5 EU trims), extracted 5 more shared MQB VAG engines (`vag-1.2-tsi-86`, `vag-1.5-tsi-130`, `vag-1.6-tdi-90`, `vag-1.8-tsi-180`, `vag-2.0-tsi-190-gen3b`), and tightened `/add-car` prompt-first handoff.
+* **v1.6.5 (13.12.2026):** Added **2016–2024 Renault Mégane IV (BFB)** (2020 Phase 2 Facelift Intens/Techno 5-door, Cosmos Blue `RPR`, 11 non-R.S. engines incl. GT 4Control & E-Tech PHEV, 7 OEM gearboxes, 9 OEM paints, 6 EU trims) and diacritic/apostrophe-insensitive Showroom search (`megane`, `skoda`, `ceed`).
+* **v1.6.4 (13.12.2026):** Added **2012–2018 Kia Cee’d (JD)** (2015 Facelift Spirit 5-door, Casa White `WD`, 8 non-GT engines, 5 OEM gearboxes including `6-DCT`/`6-AT`/`7-DCT`, 9 OEM paints, 6 EU trims) and extracted shared `hmg-1.6-gdi-135` engine (`1.6L GDI G4FD`).
 * **v1.6.3 (12.12.2026):** Added **2013–2023 Mazda 6 Wagon (GJ/GL)** (2015–2017 First Facelift, Soul Red Metallic, 5 engines, 6-MT/6-AT, 8 OEM paints, 4 EU trims) and verified clean CI quality gate (`0` `jscpd` clones).
 * **v1.6.2 (06.12.2026):** Codebase maintainability overhaul — split oversized JS/CSS files into focused modules (`23 JS`, `24 CSS`), refactored functions (`≤ 80` lines, complexity `≤ 15`), eliminated JS/CSS duplication (`0` `jscpd` clones), and added ESLint, Stylelint, Prettier, unit tests, and Playwright E2E smoke tests (`npm run check`).
 * **v1.6.1 (05.12.2026):** Showroom card fuel-type indicator dots, multi-car support in the Car Request modal, and UI polish.

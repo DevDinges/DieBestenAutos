@@ -552,16 +552,16 @@ function escapeSearchRegex(str) {
 
 function matchesSearchWordStart(hay, tok) {
   const escaped = escapeSearchRegex(tok);
+  const target = foldSearchText(hay);
   if (/^\d+\.\d+$/.test(tok)) {
-    return new RegExp(`(?:^|[^a-z0-9.])${escaped}(?![0-9])`, 'i').test(hay);
+    return new RegExp(`(?:^|[^a-z0-9.])${escaped}(?![0-9])`, 'i').test(target);
   }
-  return new RegExp(`(?:^|[^a-z0-9])${escaped}`, 'i').test(hay);
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}`, 'i').test(target);
 }
 
 function normalizeCatalogQueryStr(rawQuery) {
-  return String(rawQuery || '')
+  return foldSearchText(rawQuery)
     .trim()
-    .toLowerCase()
     .replace(/(\d)[,.](\d{3})(?!\d)/g, '$1$2')
     .replace(/€\s*(\d)/g, '€$1')
     .replace(/(\d)\s*[–—-]\s*(€?\d)/g, '$1-$2')

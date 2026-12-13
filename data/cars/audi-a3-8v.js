@@ -4221,6 +4221,7 @@ registerAutoDuelVehicle({
       },
       {
         id: '1.8-tfsi',
+        engineRef: 'vag-1.8-tsi-180',
         defaultGearboxId: 'mq250-6mt-dmf',
         gearboxes: [
           { id: 'mq250-6mt-dmf', isDefault: true },
@@ -4325,228 +4326,11 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '1.8L I4 TFSI 180 (EA888 Gen3)', de: '1.8L Reihenvierzylinder 180 PS', ru: '1.8L R4 TFSI 180 (EA888 Gen3)' },
-          forcedInduction: '@turbo', injection: '@dualInj', timingDrive: '@chain',
           gearbox: '@manual6', clutchDmf: '@dsg6Wet', towingBraked: '1,600 kg',
-          sprint0100: '7.2 s', topSpeed: '232 km/h', peakTorque: '250 Nm @ 1,250 rpm',
-          passingPunch: { en: 'Rapid 7.2 s Warm-Hatch', de: 'Flotter 7,2-s-Antritt', ru: 'Бодрые 7,2 с до 100' },
+          sprint0100: '7.2 s', topSpeed: '232 km/h',
           realWorldFuel: '6.7–7.5 L/100km', tankRange: '50 L (~705 km)', euroNorm: 'Euro 6 (Petrol)', taxInsurance: '@tierMod', serviceWear: '@tierMod'
         },
         subStats: {
-          powertrainDurability: {
-            score: 7.8,
-            badges: {
-              en: ['Gen3 Fixes 8P Oil Burn', 'Watch Plastic Water Pump Housing'],
-              de: ['Gen3 ohne 8P-Ölproblem', 'Wasserpumpen-Gehäuse prüfen'],
-              ru: ['Gen3 без масложора 8P', 'Проверить корпус помпы']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'CJSA (EA888 Gen3) · 1,798 cc' }, { k: 'architecture', v: { en: 'Inline-4 Cast-Iron · Dual Port+Direct Injection (Chain)', de: 'Reihenvierzylinder Grauguss · Dual-Einspritzung (Kette)', ru: 'Рядный 4-цил. чугун · Комбинированный впрыск (Цепь)' } }], note: { en: 'Huge leap over the 8P 1.8 TFSI: EA888 Gen3 fixed the oil-ring and chain disasters, and dual injection keeps intake valves clean.', de: 'Riesensprung gegenüber dem 8P: Der EA888 Gen3 löst Ölverbrauchs- und Kettenprobleme und hält Ventile per Dual-Einspritzung sauber.', ru: 'Огромный шаг вперёд после 8P: EA888 Gen3 избавился от масложора и проблем цепи, а двойной впрыск чистит клапаны.' } },
-              forcedInduction: '@turboPetrol', injection: '@directInjPetrol', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'Modern MQB 1.8 TFSI— solves the 8P timing-chain/oil issues with crisp efficiency.',
-                strengths: [
-                  'Much higher reliability than 2007–2011 8P TFSI engines.',
-                  'Refined, quiet and frugal in everyday driving.',
-                  'Capable of 240,000–280,000+ km with timely 10,000–15,000 km oil changes.'
-                ],
-                watchouts: [
-                  'Plastic water-pump / thermostat housing seepage.',
-                  'Follow annual 10,000–15,000 km synthetic oil intervals and inspect coolant hoses for age seepage.'
-                ],
-                beforeYouBuy: [
-                  'Inspect underbonnet for pink coolant crust around thermostat/pump.',
-                  'Check full service history (15,000 km oil changes best).',
-                  'Listen to a stone-cold start for steady idle and zero metallic timing-chain rattle.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km / 3–4 yrs',
-                    action: 'Strict 10,000–12,000 km full-synthetic oil changes & spark plugs',
-                    cost: '€150–€230',
-                    ifIgnored: 'Extended oil intervals accelerate timing chain and turbo wear',
-                    damageCost: '€1,300–€2,400'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '60,000–90,000 km / 5–7 yrs',
-                    action: 'Inspect plastic coolant pump housing, hoses & PCV valve diaphragm',
-                    cost: '€280–€480',
-                    ifIgnored: 'Cracked plastic cooling parts cause sudden overheating',
-                    damageCost: '€1,000–€2,000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '150,000–200,000 km / 6–9 yrs',
-                    action: 'Timing chain stretch & tensioner failure — full timing chain & guide rail kit',
-                    cost: '€850–€1,450',
-                    ifIgnored: 'Jumped timing chain bends valves and wrecks top end',
-                    damageCost: '€2,800–€4,800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '120,000–160,000 km / 8–10 yrs',
-                    action: 'Intake valve walnut blasting (direct injection) & turbo wastegate check',
-                    cost: '€380–€750',
-                    ifIgnored: 'Carbon buildup causes misfires; seized wastegate cuts boost',
-                    damageCost: '€1,100–€1,900'
-                  },
-                  {
-                    tier: 'red',
-                    km: '160,000–200,000 km / 10–12 yrs',
-                    action: 'Replace clutch / DSG mechatronic service & piston ring / oil seal check',
-                    cost: '€800–€1,600',
-                    ifIgnored: 'Heavy oil consumption destroys catalytic converter',
-                    damageCost: '€2,200–€3,800'
-                  },
-                  {
-                    tier: 'red',
-                    km: '200,000–250,000 km / 12+ yrs',
-                    action: 'Refresh suspension wishbones, dampers, wheel bearings & engine mounts',
-                    cost: '€800–€1,400',
-                    ifIgnored: 'Clunking front axle and uneven tire wear',
-                    damageCost: '€1,400–€2,200'
-                  }
-                ]
-              },
-              de: {
-                headline: 'Moderner MQB 1.8 TFSI— löst die alten 8P-Schwächen mit hoher Effizienz.',
-                strengths: [
-                  'Deutlich zuverlässiger als die alten 8P-TFSI.',
-                  'Leise und sparsam im Alltag.',
-                  'Erreicht bei Ölwechseln alle 10.000–15.000 km rund 240.000–280.000+ km.'
-                ],
-                watchouts: [
-                  'Undichtigkeiten am Kunststoff-Thermostatgehäuse.',
-                  'Jährliche Ölwechsel (10.000–15.000 km) einhalten und Kühlerschläuche auf Alterungsrisse prüfen.'
-                ],
-                beforeYouBuy: [
-                  'Kühlmittelreste am Thermostat-/Pumpengehäuse suchen.',
-                  'Regelmäßige Ölwechsel prüfen.',
-                  'Beim Kaltstart auf ruhigen Leerlauf ohne metallisches Steuerketten-Rasseln achten.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km / 3–4 J.',
-                    action: 'Strikter 10.000–12.000 km Ölwechsel & Zündkerzen-Service',
-                    cost: '150–230 €',
-                    ifIgnored: 'Lange Intervalle beschleunigen Ketten- & Turboverschleiß',
-                    damageCost: '1.300–2.400 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '60.000–90.000 km / 5–7 J.',
-                    action: 'Kunststoff-Wasserpumpe, Schläuche & Kurbelgehäuseentlüftung prüfen',
-                    cost: '280–480 €',
-                    ifIgnored: 'Spröde Kunststoffteile führen zu plötzlichem Kühlmittelverlust',
-                    damageCost: '1.000–2.000 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '150.000–200.000 km / 6–9 J.',
-                    action: 'Steuerkettenlängung & Spanner-Versagen — Steuerkettensatz inkl. Spanner & Schienen',
-                    cost: '850–1.450 €',
-                    ifIgnored: 'Übersprungene Kette verursacht kapitalen Motorschaden',
-                    damageCost: '2.800–4.800 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '120.000–160.000 km / 8–10 J.',
-                    action: 'Einlassventile reinigen (Verkokung) & Turbolader-Gestänge prüfen',
-                    cost: '380–750 €',
-                    ifIgnored: 'Zündaussetzer durch Ruß; klemmendes Gestänge kostet Ladedruck',
-                    damageCost: '1.100–1.900 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '160.000–200.000 km / 10–12 J.',
-                    action: 'Kupplung / DSG-Service & Kolbenringe / Dichtungen auf Ölverbrauch prüfen',
-                    cost: '800–1.600 €',
-                    ifIgnored: 'Hoher Ölverbrauch ruiniert den Katalysator',
-                    damageCost: '2.200–3.800 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '200.000–250.000 km / 12+ J.',
-                    action: 'Querlenker, Stoßdämpfer, Radlager & Motorlager überholen',
-                    cost: '800–1.400 €',
-                    ifIgnored: 'Polternde Vorderachse & TÜV-Durchfall',
-                    damageCost: '1.400–2.200 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'Современный 1.8 TFSI на MQB— избавлен от детских болезней A3 8P.',
-                strengths: [
-                  'Заметно надёжнее старых TFSI на поколении 8P.',
-                  'Тихий, плавный и экономичный.',
-                  'Способен пройти 240 000–280 000+ км при замене масла каждые 10 000–15 000 км.'
-                ],
-                watchouts: [
-                  'Подтекания пластикового корпуса термостата/помпы.',
-                  'Соблюдайте замену масла раз в 10 000–15 000 км и проверяйте патрубки охлаждения на утечки.'
-                ],
-                beforeYouBuy: [
-                  'Осмотреть корпус помпы на розовый налёт антифриза.',
-                  'Убедиться в регулярной замене масла.',
-                  'Послушать запуск на холодную— холостой ход должен быть ровным без металлического звона цепи.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км / 3–4 года',
-                    action: 'Строгая замена масла каждые 10–12 тыс. км и свечей зажигания',
-                    cost: '€150–€230',
-                    ifIgnored: 'Редкие ТО ускоряют износ цепи ГРМ и турбины',
-                    damageCost: '€1 300–€2 400'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '60 000–90 000 км / 5–7 лет',
-                    action: 'Проверка пластиковой помпы, патрубков и мембраны ВКГ',
-                    cost: '€280–€480',
-                    ifIgnored: 'Трещины пластика вызывают утечку антифриза и перегрев',
-                    damageCost: '€1 000–€2 000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '150 000–200 000 km / 6–9 лет',
-                    action: 'Растяжение цепи ГРМ и отказ натяжителя — замена комплекта цепи и натяжителя',
-                    cost: '€850–€1 450',
-                    ifIgnored: 'Перескок цепи ведёт к встрече клапанов с поршнями',
-                    damageCost: '€2 800–€4 800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '120 000–160 000 км / 8–10 лет',
-                    action: 'Чистка впускных клапанов от нагара и проверка актуатора турбины',
-                    cost: '€380–€750',
-                    ifIgnored: 'Пропуски зажигания и потеря наддува',
-                    damageCost: '€1 100–€1 900'
-                  },
-                  {
-                    tier: 'red',
-                    km: '160 000–200 000 км / 10–12 лет',
-                    action: 'Замена сцепления / сервис DSG и контроль масложора (кольца/сальники)',
-                    cost: '€800–€1 600',
-                    ifIgnored: 'Высокий расход масла выводит из строя катализатор',
-                    damageCost: '€2 200–€3 800'
-                  },
-                  {
-                    tier: 'red',
-                    km: '200 000–250 000 км / 12+ лет',
-                    action: 'Обновление рычагов подвески, амортизаторов, ступиц и опор мотора',
-                    cost: '€800–€1 400',
-                    ifIgnored: 'Стуки в подвеске и неравномерный износ шин',
-                    damageCost: '€1 400–€2 200'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 8.3,
             badges: {
@@ -4636,14 +4420,6 @@ registerAutoDuelVehicle({
               en: ['0–100 km/h: 7.2 s • 232 km/h', 'Lively Turbo Response'],
               de: ['0–100 km/h: 7.2 s • 232 km/h', 'Spritziger Turbo'],
               ru: ['0–100 км/ч: 7.2 с • 232 км/ч', 'Бодрый отклик турбины']
-            }
-          },
-          midRangeTorquePassing: {
-            score: 6.7,
-            badges: {
-              en: ['250 Nm Turbo Torque', 'Clean Mid-Range Passing'],
-              de: ['250 Nm Drehmoment', 'Sauberer Durchzug'],
-              ru: ['250 Н·м крутящего момента', 'Уверенные обгоны']
             }
           },
           handlingAgility: {
@@ -7544,6 +7320,7 @@ registerAutoDuelVehicle({
       },
       {
         id: '40-tfsi',
+        engineRef: 'vag-2.0-tsi-190-gen3b',
         defaultGearboxId: 'dq381-7-wet',
         gearboxes: [{ id: 'dq381-7-wet', isDefault: true }],
         buyerFitGroup: 'big-tfsi',
@@ -7624,228 +7401,11 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '2.0L I4 40 TFSI (190 HP)', de: '2.0L Reihenvierzylinder 40 TFSI', ru: '2.0L R4 40 TFSI (190 л.с.)' },
-          forcedInduction: '@turbo', injection: '@dualInj', timingDrive: '@chain',
           gearbox: '@manual6', clutchDmf: '@dsg7Wet', towingBraked: '1,600 kg',
-          sprint0100: '6.8 s', topSpeed: '242 km/h', peakTorque: '320 Nm @ 1,500 rpm',
-          passingPunch: { en: 'Swift 320 Nm + Wet 7-DSG', de: 'Starke 320 Nm + Nasses 7-DSG', ru: 'Мощные 320 Н·м + мокрый 7-DSG' },
+          sprint0100: '6.8 s', topSpeed: '242 km/h',
           realWorldFuel: '7.0–7.8 L/100km', tankRange: '50 L (~675 km)', euroNorm: 'Euro 6d-TEMP (OPF)', taxInsurance: '@tierMod', serviceWear: '@tierMod'
         },
         subStats: {
-          powertrainDurability: {
-            score: 7.8,
-            badges: {
-              en: ['Gen3 Fixes 8P Oil Burn', 'Watch Plastic Water Pump Housing'],
-              de: ['Gen3 ohne 8P-Ölproblem', 'Wasserpumpen-Gehäuse prüfen'],
-              ru: ['Gen3 без масложора 8P', 'Проверить корпус помпы']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'DKZA (EA888 Gen3B) · 1,984 cc' }, { k: 'architecture', v: { en: 'Inline-4 B-Cycle Turbo · Wet 7-DSG (DQ381) + Opt. Quattro', de: 'Reihenvierzylinder B-Zyklus · Nasses 7-DSG (DQ381) + Opt. Quattro', ru: 'Рядный 4-цил. цикл B · Мокрый 7-DSG (DQ381) + опц. Quattro' } }], note: { en: 'Final-edition 190 HP petrol flagship (below S3): tough wet 7-DSG, 6.8 s pace, and clean Euro 6d-TEMP compliance.', de: 'Ausgereiftes 190-PS-Benzin-Topmodell (unterhalb S3) mit robustem nassem 7-DSG und sauberem Euro 6d-TEMP.', ru: 'Зрелый 190-сильный флагман (до S3) с крепким мокрым 7-DSG, разгоном 6,8 с и чистым Euro 6d-TEMP.' } },
-              forcedInduction: '@turboPetrol', injection: '@directInjPetrol', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'Modern MQB 40 TFSI— solves the 8P timing-chain/oil issues with crisp efficiency.',
-                strengths: [
-                  'Much higher reliability than 2007–2011 8P TFSI engines.',
-                  'Refined, quiet and frugal in everyday driving.',
-                  'Capable of 240,000–280,000+ km with timely 10,000–15,000 km oil changes.'
-                ],
-                watchouts: [
-                  'Plastic water-pump / thermostat housing seepage.',
-                  'Follow annual 10,000–15,000 km synthetic oil intervals and inspect coolant hoses for age seepage.'
-                ],
-                beforeYouBuy: [
-                  'Inspect underbonnet for pink coolant crust around thermostat/pump.',
-                  'Check full service history (15,000 km oil changes best).',
-                  'Listen to a stone-cold start for steady idle and zero metallic timing-chain rattle.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km / 3–4 yrs',
-                    action: 'Strict 10,000–12,000 km full-synthetic oil changes & spark plugs',
-                    cost: '€150–€230',
-                    ifIgnored: 'Extended oil intervals accelerate timing chain and turbo wear',
-                    damageCost: '€1,300–€2,400'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '60,000–90,000 km / 5–7 yrs',
-                    action: 'Inspect plastic coolant pump housing, hoses & PCV valve diaphragm',
-                    cost: '€280–€480',
-                    ifIgnored: 'Cracked plastic cooling parts cause sudden overheating',
-                    damageCost: '€1,000–€2,000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '150,000–200,000 km / 6–9 yrs',
-                    action: 'Timing chain stretch & tensioner failure — full timing chain & guide rail kit',
-                    cost: '€850–€1,450',
-                    ifIgnored: 'Jumped timing chain bends valves and wrecks top end',
-                    damageCost: '€2,800–€4,800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '120,000–160,000 km / 8–10 yrs',
-                    action: 'Intake valve walnut blasting (direct injection) & turbo wastegate check',
-                    cost: '€380–€750',
-                    ifIgnored: 'Carbon buildup causes misfires; seized wastegate cuts boost',
-                    damageCost: '€1,100–€1,900'
-                  },
-                  {
-                    tier: 'red',
-                    km: '160,000–200,000 km / 10–12 yrs',
-                    action: 'Replace clutch / DSG mechatronic service & piston ring / oil seal check',
-                    cost: '€800–€1,600',
-                    ifIgnored: 'Heavy oil consumption destroys catalytic converter',
-                    damageCost: '€2,200–€3,800'
-                  },
-                  {
-                    tier: 'red',
-                    km: '200,000–250,000 km / 12+ yrs',
-                    action: 'Refresh suspension wishbones, dampers, wheel bearings & engine mounts',
-                    cost: '€800–€1,400',
-                    ifIgnored: 'Clunking front axle and uneven tire wear',
-                    damageCost: '€1,400–€2,200'
-                  }
-                ]
-              },
-              de: {
-                headline: 'Moderner MQB 40 TFSI— löst die alten 8P-Schwächen mit hoher Effizienz.',
-                strengths: [
-                  'Deutlich zuverlässiger als die alten 8P-TFSI.',
-                  'Leise und sparsam im Alltag.',
-                  'Erreicht bei Ölwechseln alle 10.000–15.000 km rund 240.000–280.000+ km.'
-                ],
-                watchouts: [
-                  'Undichtigkeiten am Kunststoff-Thermostatgehäuse.',
-                  'Jährliche Ölwechsel (10.000–15.000 km) einhalten und Kühlerschläuche auf Alterungsrisse prüfen.'
-                ],
-                beforeYouBuy: [
-                  'Kühlmittelreste am Thermostat-/Pumpengehäuse suchen.',
-                  'Regelmäßige Ölwechsel prüfen.',
-                  'Beim Kaltstart auf ruhigen Leerlauf ohne metallisches Steuerketten-Rasseln achten.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km / 3–4 J.',
-                    action: 'Strikter 10.000–12.000 km Ölwechsel & Zündkerzen-Service',
-                    cost: '150–230 €',
-                    ifIgnored: 'Lange Intervalle beschleunigen Ketten- & Turboverschleiß',
-                    damageCost: '1.300–2.400 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '60.000–90.000 km / 5–7 J.',
-                    action: 'Kunststoff-Wasserpumpe, Schläuche & Kurbelgehäuseentlüftung prüfen',
-                    cost: '280–480 €',
-                    ifIgnored: 'Spröde Kunststoffteile führen zu plötzlichem Kühlmittelverlust',
-                    damageCost: '1.000–2.000 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '150.000–200.000 km / 6–9 J.',
-                    action: 'Steuerkettenlängung & Spanner-Versagen — Steuerkettensatz inkl. Spanner & Schienen',
-                    cost: '850–1.450 €',
-                    ifIgnored: 'Übersprungene Kette verursacht kapitalen Motorschaden',
-                    damageCost: '2.800–4.800 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '120.000–160.000 km / 8–10 J.',
-                    action: 'Einlassventile reinigen (Verkokung) & Turbolader-Gestänge prüfen',
-                    cost: '380–750 €',
-                    ifIgnored: 'Zündaussetzer durch Ruß; klemmendes Gestänge kostet Ladedruck',
-                    damageCost: '1.100–1.900 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '160.000–200.000 km / 10–12 J.',
-                    action: 'Kupplung / DSG-Service & Kolbenringe / Dichtungen auf Ölverbrauch prüfen',
-                    cost: '800–1.600 €',
-                    ifIgnored: 'Hoher Ölverbrauch ruiniert den Katalysator',
-                    damageCost: '2.200–3.800 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '200.000–250.000 km / 12+ J.',
-                    action: 'Querlenker, Stoßdämpfer, Radlager & Motorlager überholen',
-                    cost: '800–1.400 €',
-                    ifIgnored: 'Polternde Vorderachse & TÜV-Durchfall',
-                    damageCost: '1.400–2.200 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'Современный 40 TFSI на MQB— избавлен от детских болезней A3 8P.',
-                strengths: [
-                  'Заметно надёжнее старых TFSI на поколении 8P.',
-                  'Тихий, плавный и экономичный.',
-                  'Способен пройти 240 000–280 000+ км при замене масла каждые 10 000–15 000 км.'
-                ],
-                watchouts: [
-                  'Подтекания пластикового корпуса термостата/помпы.',
-                  'Соблюдайте замену масла раз в 10 000–15 000 км и проверяйте патрубки охлаждения на утечки.'
-                ],
-                beforeYouBuy: [
-                  'Осмотреть корпус помпы на розовый налёт антифриза.',
-                  'Убедиться в регулярной замене масла.',
-                  'Послушать запуск на холодную— холостой ход должен быть ровным без металлического звона цепи.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км / 3–4 года',
-                    action: 'Строгая замена масла каждые 10–12 тыс. км и свечей зажигания',
-                    cost: '€150–€230',
-                    ifIgnored: 'Редкие ТО ускоряют износ цепи ГРМ и турбины',
-                    damageCost: '€1 300–€2 400'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '60 000–90 000 км / 5–7 лет',
-                    action: 'Проверка пластиковой помпы, патрубков и мембраны ВКГ',
-                    cost: '€280–€480',
-                    ifIgnored: 'Трещины пластика вызывают утечку антифриза и перегрев',
-                    damageCost: '€1 000–€2 000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '150 000–200 000 km / 6–9 лет',
-                    action: 'Растяжение цепи ГРМ и отказ натяжителя — замена комплекта цепи и натяжителя',
-                    cost: '€850–€1 450',
-                    ifIgnored: 'Перескок цепи ведёт к встрече клапанов с поршнями',
-                    damageCost: '€2 800–€4 800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '120 000–160 000 км / 8–10 лет',
-                    action: 'Чистка впускных клапанов от нагара и проверка актуатора турбины',
-                    cost: '€380–€750',
-                    ifIgnored: 'Пропуски зажигания и потеря наддува',
-                    damageCost: '€1 100–€1 900'
-                  },
-                  {
-                    tier: 'red',
-                    km: '160 000–200 000 км / 10–12 лет',
-                    action: 'Замена сцепления / сервис DSG и контроль масложора (кольца/сальники)',
-                    cost: '€800–€1 600',
-                    ifIgnored: 'Высокий расход масла выводит из строя катализатор',
-                    damageCost: '€2 200–€3 800'
-                  },
-                  {
-                    tier: 'red',
-                    km: '200 000–250 000 км / 12+ лет',
-                    action: 'Обновление рычагов подвески, амортизаторов, ступиц и опор мотора',
-                    cost: '€800–€1 400',
-                    ifIgnored: 'Стуки в подвеске и неравномерный износ шин',
-                    damageCost: '€1 400–€2 200'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 8.3,
             badges: {
@@ -7935,14 +7495,6 @@ registerAutoDuelVehicle({
               en: ['0–100 km/h: 6.8 s • 242 km/h', 'Lively Turbo Response'],
               de: ['0–100 km/h: 6.8 s • 242 km/h', 'Spritziger Turbo'],
               ru: ['0–100 км/ч: 6.8 с • 242 км/ч', 'Бодрый отклик турбины']
-            }
-          },
-          midRangeTorquePassing: {
-            score: 7.9,
-            badges: {
-              en: ['320 Nm Turbo Torque', 'Clean Mid-Range Passing'],
-              de: ['320 Nm Drehmoment', 'Sauberer Durchzug'],
-              ru: ['320 Н·м крутящего момента', 'Уверенные обгоны']
             }
           },
           handlingAgility: {

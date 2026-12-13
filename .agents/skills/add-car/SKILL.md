@@ -42,18 +42,28 @@ Confirm or clarify these inputs before writing files if anything is missing or a
 
 ---
 
-## Step 2.5 — Parallel Image Handoff: Google Flow Tutorial & 5 Standalone Prompts
+## Step 2.5 — Strict Two-Phase Handoff: Google Flow Prompts FIRST, Data Work SECOND
 
-Whenever `/add-car` is invoked and raw images for `<id>` are **not** already staged in `assets/raw/`:
+Whenever `/add-car` is invoked and raw images for `<id>` are **not** already staged in `assets/raw/`, strictly enforce **Phase 1 → Phase 2** in order:
 
-1. **Before authoring any vehicle files**, output a concise **Google Flow Quick Tutorial** + **5 standalone copy-paste prompts** tailored to the requested vehicle (exact trim/facelift, OEM factory color, roof/body configuration, white EU license plate, modern concrete-and-glass AutoDuel showroom aesthetic, 16:9 widescreen, **front facing RIGHT** on Shots 1, 3, and 4, zero reference chaining).
-2. Instruct the user to save the 5 outputs into `assets/raw/` with exact filenames:
-   - `assets/raw/<id>.png` *(Shot 1 — Front-Side 3/4 facing right)*
-   - `assets/raw/<id>-front.png` *(Shot 2 — Straight-On Front)*
-   - `assets/raw/<id>-side.png` *(Shot 3 — Pure Side Profile facing right)*
-   - `assets/raw/<id>-side-rear.png` *(Shot 4 — Rear-Side 3/4 facing right)*
-   - `assets/raw/<id>-rear.png` *(Shot 5 — Straight-On Rear)*
-3. **Immediately proceed in parallel** to author `data/cars/<id>.js` (and `data/enthusiast-cars/<id>.js` if requested), run `calibrate-scores.ps1 -Apply` and `build-manifest.ps1`, and pause before `process-assets.ps1 -CarId <id>` + final `validate.ps1` until the user confirms the 5 images are saved in `assets/raw/`.
+### Phase 1 — Emit the 5 Standalone Prompts FIRST (Visible User Message, Before Any File Edits)
+1. **Trigger immediately** once `<id>`, facelift/trim, body style, and OEM factory paint color are confirmed (right away if unambiguous, or immediately after Step 2 Gate / `/grill-me` answers).
+2. **Send a visible chat message to the user BEFORE calling any file-authoring tools (`write_file` / `edit_file`) or manifest/calibration scripts**, containing:
+   - A concise **Google Flow Quick Tutorial** (16:9 widescreen, zero reference chaining, modern concrete-and-glass AutoDuel showroom aesthetic, white clean European license plates, **front facing RIGHT** on Shots 1, 3, and 4).
+   - The exact `assets/raw/` save filenames:
+     - `assets/raw/<id>.png` *(Shot 1 — Front-Side 3/4 facing right)*
+     - `assets/raw/<id>-front.png` *(Shot 2 — Straight-On Front)*
+     - `assets/raw/<id>-side.png` *(Shot 3 — Pure Side Profile facing right)*
+     - `assets/raw/<id>-side-rear.png` *(Shot 4 — Rear-Side 3/4 facing right)*
+     - `assets/raw/<id>-rear.png` *(Shot 5 — Straight-On Rear)*
+   - All **5 standalone copy-paste prompts** tailored to the exact vehicle, facelift/trim, body configuration, and OEM factory color.
+3. **Hard rule:** Never defer the 5 prompts to the final completion summary, never run silent tool-only authoring turns before the user has visibly received the prompts, and never leave the prompts only inside internal thoughts or plan handoffs. When planning and execution are split, emit the tutorial + 5 prompts as the **very first visible chat message** before creating `data/cars/<id>.js` (and do not repeat the prompts at the end unless asked).
+
+### Phase 2 — Start the Vehicle Data Work Immediately After
+Once the Phase 1 message has been visibly sent to the user (without waiting for the user to finish generating the images), proceed immediately to:
+1. Author `data/cars/<id>.js` (plus any new/updated shared `data/engines/<ref>.js` and `data/enthusiast-cars/<id>.js` if requested).
+2. Run `calibrate-scores.ps1 -Apply` and `build-manifest.ps1`.
+3. Pause before `process-assets.ps1 -CarId <id>`, final `validate.ps1`, and doc/version bumps until the user confirms the 5 images are saved in `assets/raw/`.
 
 ---
 

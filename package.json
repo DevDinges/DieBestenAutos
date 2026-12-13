@@ -1,6 +1,6 @@
 {
   "name": "autoduel-dev",
-  "version": "1.6.3",
+  "version": "1.6.6",
   "private": true,
   "description": "Dev-only quality, linting, and test tooling for AutoDuel (not shipped)",
   "scripts": {

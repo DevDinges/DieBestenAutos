@@ -1539,6 +1539,7 @@ registerAutoDuelVehicle({
     engines: [
       {
         id: '1.6-gdi',
+        engineRef: 'hmg-1.6-gdi-135',
         defaultGearboxId: '6-mt-sc',
         gearboxes: [{ id: '6-mt-sc', isDefault: true }],
         buyerFitGroup: 'na-petrol-fwd',
@@ -1626,9 +1627,6 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '1.6L I4 GDI Petrol (Chain)', de: '1.6L Reihenvierzylinder GDI (Kette)', ru: '1.6L R4 GDI Бензин (Цепь)' },
-          forcedInduction: '@na',
-          injection: '@direct',
-          timingDrive: '@chain',
           gearbox: '@manual6',
           clutchDmf: '@singleClutch',
           driveline: { en: 'FWD (No AWD Spline Risk)', de: 'Frontantrieb (Kein Allrad-Risiko)', ru: 'Передний привод (без раздатки)' },
@@ -1637,8 +1635,6 @@ registerAutoDuelVehicle({
           towingBraked: '1,200 kg',
           sprint0100: '11.1 s',
           topSpeed: '178 km/h',
-          peakTorque: '165 Nm @ 4,850 rpm',
-          passingPunch: { en: 'Needs Downshifts To Pass', de: 'Braucht Runterschalten', ru: 'Требует понижения передачи' },
           realWorldFuel: '7.2–8.0 L/100km',
           tankRange: '55 L (~725 km)',
           euroNorm: 'Euro 5 (Petrol)',
@@ -1734,223 +1730,6 @@ registerAutoDuelVehicle({
               ru: ['100–0 км/ч: 37,8 м', 'Предсказуемы • Греются на спусках']
             }
           },
-          powertrainDurability: {
-            score: 8.1,
-            badges: {
-              en: ['Chain-Driven Non-Turbo 1.6', 'Keep Catalytic Converter Checked'],
-              de: ['Ketten-Saugmotor ohne Turbo', 'Katalysator & Öl im Blick behalten'],
-              ru: ['Цепной атмосферник 1.6', 'Контроль катализатора и масла']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'G4FD (Gamma) · 1,591 cc' }, { k: 'architecture', v: { en: 'Inline-4 Aluminium · Direct Injection (No Turbo)', de: 'Reihenvierzylinder Alu · Direkteinspritzung (Sauger)', ru: 'Рядный 4-цил. алюминий · Прямой впрыск (атмосферник)' } }], note: { en: 'Simple, economical entry petrol with FWD only (avoiding AWD transfer-case spline issues); inspect exhaust catalyst health past 120,000 km.', de: 'Unkomplizierter, sparsamer Einstiegsbenziner nur mit Frontantrieb (kein Allrad-Verzahnungsrisiko); Kat ab 120.000 km prüfen.', ru: 'Простой и экономичный базовый бензин только на переднем приводе (без проблем раздатки); следите за катализатором после 120 000 км.' } },
-              forcedInduction: '@naNoTurbo',
-              injection: '@directInjPetrol',
-              timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'Simple Turbo-Free 1.6L Direct-Injection Chain Petrol— Best Value City & Family Runabout',
-                strengths: [
-                  'Easily handles short errands and cold winters without diesel soot clogs or expensive turbo rebuilds.',
-                  'Lower weight helps front tyres, brakes, and ball joints last longer than on heavier diesel versions.',
-                  'Capable of 240,000–280,000+ km with timely 10,000–15,000 km oil changes.'
-                ],
-                watchouts: [
-                  'On cars run on poor fuel or with misfires, the honeycomb inside the exhaust cat can crumble and dust can score cylinders if ignored.',
-                  'Strictly urban drivers build up dark soot on the intake valves over 100,000 km— regular highway drives and clean fuel help.'
-                ],
-                beforeYouBuy: [
-                  'Have a garage peek with a tiny camera at the catalytic converter inside the exhaust pipe— crumbling ceramic can ruin the engine if left unreplaced.',
-                  'Check steering rotation at parking speed for a small click (rubber steering coupling wears out cheaply) and inspect rear springs for sag.',
-                  'Listen to a stone-cold start for steady idle and zero metallic timing-chain rattle.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km • 1–3 yrs',
-                    action: 'Annual fresh oil (never past 12,000 km) & check air/cabin filters',
-                    cost: '€150–240',
-                    ifIgnored: 'Stale oil leaves carbon deposits around piston rings early',
-                    damageCost: '€1,400–2,200'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50,000–100,000 km • 4–7 yrs',
-                    action: 'Replace spark plugs, brake fluid & inspect 6-yr aging rubber belt/hoses',
-                    cost: '€260–420',
-                    ifIgnored: 'Weak spark plugs trigger misfires that overheat the catalytic converter',
-                    damageCost: '€1,100–1,900'
-                  },
-                  {
-                    tier: 'red',
-                    km: '100,000–140,000 km • 7–9 yrs',
-                    action: 'Inspect or replace aging catalytic converter & clean intake valve carbon',
-                    cost: '€450–850',
-                    ifIgnored: 'Crumbling ceramic dust gets pulled into cylinders and scores engine walls',
-                    damageCost: '€2,600–4,200'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '140,000–180,000 km • 9–11 yrs',
-                    action: 'Refresh manual clutch kit & check timing chain tensioner slack',
-                    cost: '€620–980',
-                    ifIgnored: 'Slipping clutch in high gears or noisy loose timing chain on startup',
-                    damageCost: '€1,500–2,400'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '180,000–220,000 km • 11–13 yrs',
-                    action: 'Replace aging water pump, thermostat housing & rear suspension arms/bushings',
-                    cost: '€420–720',
-                    ifIgnored: 'Cracked aged plastic coolant pipes overheat motor & rear tyres wear unevenly',
-                    damageCost: '€1,200–1,900'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '210,000–250,000 km • 13–15+ yrs',
-                    action: 'Renew cooling radiator hoses, engine rubber mounts & front shock absorbers',
-                    cost: '€460–750',
-                    ifIgnored: 'Brittle old hoses split on long trips & bumpy worn-out ride (rubber ages over time)',
-                    damageCost: '€1,100–1,800'
-                  }
-                ]
-              },
-              de: {
-                headline: 'Schlichter 1.6L-Kettenbenziner ohne Turbo— vernünftiger Stadt- & Familien-Einstieg',
-                strengths: [
-                  'Ideal für Kurzstrecken und Winterbetrieb ohne verstopfte Abgasfilter oder teure Lader-Schäden.',
-                  'Schont vordere Bremsen, Reifen und Querlenker spürbar gegenüber den schweren Dieseln.',
-                  'Erreicht bei Ölwechseln alle 10.000–15.000 km rund 240.000–280.000+ km.'
-                ],
-                watchouts: [
-                  'Nach Zündaussetzern oder hohem Alter bröckelt oft das Keramik-Innenleben und kann Motortotalschaden verursachen.',
-                  'Wie bei vielen Direkteinspritzern lagern lange Stadtphasen über 100.000 km Ölkohle an den Ventilen ab.'
-                ],
-                beforeYouBuy: [
-                  'Kaltstart genau anhören: Ein leises Ticken der Hochdruckpumpe ist normal— lautes Klappern oder Klopfen dagegen ein klares Warnsignal.',
-                  'In der Werkstatt kurz mit einer kleinen Kamera in den Katalysator schauen lassen— bröckelnde Keramik kann den Motor ruinieren.',
-                  'Beim Kaltstart auf ruhigen Leerlauf ohne metallisches Steuerketten-Rasseln achten.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km • 1–3 J.',
-                    action: 'Jährlicher Ölwechsel (nie über 12.000 km) & Luftfilter erneuern',
-                    cost: '150–240 €',
-                    ifIgnored: 'Altes Öl verkokt die Kolbenringe frühzeitig',
-                    damageCost: '1.400–2.200 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50.000–100.000 km • 4–7 J.',
-                    action: 'Zündkerzen & Bremsflüssigkeit tauschen + 6-J.-Keilriemen & Schläuche prüfen',
-                    cost: '260–420 €',
-                    ifIgnored: 'Alte Kerzen sorgen für Aussetzer und überhitzen den Katalysator',
-                    damageCost: '1.100–1.900 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '100.000–140.000 km • 7–9 J.',
-                    action: 'Katalysator per Kamera prüfen / erneuern & Einlassventile von Ruß reinigen',
-                    cost: '450–850 €',
-                    ifIgnored: 'Bröckelnder Kat-Staub wird angesaugt und zerkratzt die Zylinderwände',
-                    damageCost: '2.600–4.200 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '140.000–180.000 km • 9–11 J.',
-                    action: 'Kupplung erneuern & Kettenspanner samt Steuerkette kontrollieren',
-                    cost: '620–980 €',
-                    ifIgnored: 'Rutschende Kupplung bergauf oder rasselnde Steuerkette beim Start',
-                    damageCost: '1.500–2.400 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '180.000–220.000 km • 11–13 J.',
-                    action: 'Gealterte Wasserpumpe, Kunststoff-Thermostat & Hinterachs-Buchsen ersetzen',
-                    cost: '420–720 €',
-                    ifIgnored: 'Spröder Kunststoff reißt und führt zu Überhitzung oder schiefem Reifenablauf',
-                    damageCost: '1.200–1.900 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '210.000–250.000 km • 13–15+ J.',
-                    action: 'Alternde Kühlschläuche, Motorlager-Gummis & vordere Dämpfer auffrischen',
-                    cost: '460–750 €',
-                    ifIgnored: 'Poröse Schläuche platzen auf Reisen & poltriges Fahrwerk (Gummi altert auch zeitlich)',
-                    damageCost: '1.100–1.800 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'Простой цепной атмосферник 1.6L без турбины— практичный вариант для города и семьи',
-                strengths: [
-                  'Спокойно переносит короткие поездки по городу и зимние прогревы.',
-                  'Не требует регулярной замены ремня ГРМ и легко переключается.',
-                  'Способен пройти 240 000–280 000+ км при замене масла каждые 10 000–15 000 км.'
-                ],
-                watchouts: [
-                  'При пропусках зажигания или плохом бензине соты крошатся, а пыль может задрать цилиндры.',
-                  'При чисто городской езде к 100 000+ км на впускных клапанах копится нагар.'
-                ],
-                beforeYouBuy: [
-                  'Послушайте холодный запуск у арки: лёгкий стрекот форсунок нормален, а громкое цоканье или стук— повод отказаться от покупки.',
-                  'Попросите мастера глянуть эндоскопом на катализатор: если керамика начала осыпаться, её нужно менять срочно ради спасения мотора.',
-                  'Послушать запуск на холодную— холостой ход должен быть ровным без металлического звона цепи.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км • 1–3 года',
-                    action: 'Ежегодная замена масла (не реже 12 тыс. км) и фильтров',
-                    cost: '€150–240',
-                    ifIgnored: 'Перепробег на масле быстро закоксовывает поршневые кольца',
-                    damageCost: '€1 400–2 200'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50 000–100 000 км • 4–7 лет',
-                    action: 'Заменить свечи, тормозную жидкость и проверить стареющий приводной ремень/шланги (6 лет)',
-                    cost: '€260–420',
-                    ifIgnored: 'Старые свечи дают пропуски и перегревают нежный катализатор',
-                    damageCost: '€1 100–1 900'
-                  },
-                  {
-                    tier: 'red',
-                    km: '100 000–140 000 км • 7–9 лет',
-                    action: 'Проверить/удалить или заменить стареющий катализатор и почистить нагар на клапанах',
-                    cost: '€450–850',
-                    ifIgnored: 'Пыль разрушенного катализатора попадает в цилиндры и вызывает задиры',
-                    damageCost: '€2 600–4 200'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '140 000–180 000 км • 9–11 лет',
-                    action: 'Заменить комплект сцепления МКПП и проверить натяжение цепи ГРМ',
-                    cost: '€620–980',
-                    ifIgnored: 'Пробуксовка сцепления под нагрузкой или растянутая цепь на холодную',
-                    damageCost: '€1 500–2 400'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '180 000–220 000 км • 11–13 лет',
-                    action: 'Обновить помпу, пластиковый корпус термостата и сайлентблоки задней подвески',
-                    cost: '€420–720',
-                    ifIgnored: 'Хрупкий старый пластик даёт течь с перегревом и «съедает» задние шины',
-                    damageCost: '€1 200–1 900'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '210 000–250 000 км • 13–15+ лет',
-                    action: 'Заменить стареющие шланги охлаждения, подушки мотора и передние амортизаторы',
-                    cost: '€460–750',
-                    ifIgnored: 'Высохшие патрубки лопаются на трассе и появляются стуки (резина стареет и по годам)',
-                    damageCost: '€1 100–1 800'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 8.7,
             badges: {
@@ -1965,14 +1744,6 @@ registerAutoDuelVehicle({
               en: ['0–100 km/h: 11.1 s', '178 km/h Top Speed'],
               de: ['0–100 km/h: 11,1 s', '178 km/h Spitze'],
               ru: ['0–100 км/ч: 11,1 с', 'Макс. 178 км/ч']
-            }
-          },
-          midRangeTorquePassing: {
-            score: 4.5,
-            badges: {
-              en: ['165 Nm • Needs Downshifts', 'Short Lower Gears Help City'],
-              de: ['165 Nm • Drehzahl nötig', 'Kurz übersetzt für die Stadt'],
-              ru: ['165 Н·м • Требует понижения', 'Короткие нижние передачи для города']
             }
           },
           efficiencyFuel: {

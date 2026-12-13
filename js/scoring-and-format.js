@@ -544,3 +544,10 @@ function buildForzaIndexBlock(idx, compact = true) {
     </div>
   `;
 }
+
+function foldSearchText(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f'’]/g, '')
+    .toLowerCase();
+}
