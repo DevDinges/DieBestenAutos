@@ -9,9 +9,9 @@
 - **Smash Picker Grid:** Always boot with `selectedLeftId = null` and `selectedRightId = null` (`.awaiting-selection` hides stat columns until both contenders are picked); use a `max-width: 1440px` controls bar (search + body-type filter pills + sort dropdown) and 3-column showcase grid (2 under `900px`) defaulted to `gridOrder` with right-facing `car.image`, top-left category tag, top-right lineup-average (`Ø`) Forza ranking badge, top-center `C1`/`C2`, bottom-center `✕` selection clear button, bottom-right `Inspect` pill opening `#vehicle-stage`, and a compact below-photo box (`yearMake · drivetrain`, `gridLabel`, `#` watermark, median `Est. Used Market` across all engines, HP range & engine count).
 - **Arena & Popovers:** Never let `#` watermarks clip `CAR 1` / `OPPONENT` or engine dropdowns; use `~` for stat ties, shortened Opponent column headers (`Opp` / `Geg.` / `Соп.`), and the green `€` badge popover for Market & Depreciation.
 - **Themes & Labels:** Always style with CSS variables from `css/tokens-base.css` supporting the 2-mode Dark/Light toggle (`dark`, `light`) in the Top HUD; always label contenders **`C1`** / **`C2`** (never `P1` / `P2`).
-- **Trilingual (`en` / `de` / `ru`):** Always translate every UI label, tooltip, badge, trait, and dossier into `en`, `de`, and `ru`; in German, always use **`Kofferraum`** (never `Boot`), **`Sportfahrwerk`** (never `Track`, and never leak `Sportfahrwerk` into English), **`Steuer & Versicherung`** (never `Typ`), **`Reihenvierzylinder`** (never `Inline-4`), **`Sauger`** (never `NA`), **`hochklappbare Sitze`** (never `Magic Seats`), and **`Kompaktwagen`** (never `Kompakten`).
+- **Trilingual (`en` / `de` / `ru`):** `de` is the site's primary focus language (UI copy proposals in `/grill-me` / option prompts lead with the German text, while keeping `en`/`ru` translated in sync). Always translate every UI label, tooltip, badge, trait, and dossier into `en`, `de`, and `ru`; in German, always use **`Kofferraum`** (never `Boot`), **`Sportfahrwerk`** (never `Track`, and never leak `Sportfahrwerk` into English), **`Steuer & Versicherung`** (never `Typ`), **`Reihenvierzylinder`** (never `Inline-4`), **`Sauger`** (never `NA`), **`hochklappbare Sitze`** (never `Magic Seats`), and **`Kompaktwagen`** (never `Kompakten`).
 
-## 2. Current Roster (`CAR_ROSTER` — 25 Cars, 125 Assets)
+## 2. Current Roster (`CAR_ROSTER` — 26 Cars, 130 Assets)
 1. `#01` `toyota-auris-e180` (`hatchback`, `gridOrder: 1`) — `Toyota Auris`
 2. `#02` `honda-civic-fk` (`hatchback`, `gridOrder: 2`) — `Honda Civic`
 3. `#03` `honda-civic-type-r-fk2` (`hot-hatch`, `gridOrder: 3`) — `Honda Civic Type-R`
@@ -37,6 +37,7 @@
 23. `#23` `kia-ceed-jd` (`hatchback`, `gridOrder: 23`) — `Kia Cee’d (JD)`
 24. `#24` `renault-megane-bfb` (`hatchback`, `gridOrder: 24`) — `Renault Mégane IV`
 25. `#25` `seat-leon-5f` (`hatchback`, `gridOrder: 25`) — `SEAT Leon III (5F)`
+26. `#26` `honda-jazz-gd` (`subcompact`, `gridOrder: 26`) — `Honda Jazz (GD)`
 
 ## 3. Vehicle Schema & Asset Invariants (`data/cars/<id>.js`)
 - **Metadata:** Always set `id` (`<brand>-<model>-<chassis>`), zero-padded `number`, `carType` (`subcompact | hatchback | hot-hatch | sedan | suv | roadster`), `gridOrder`, `gridLabel`, `yearMake`, `shortTitle`, and `fullName`. Use `data/cars/_template.js` + `.agents/skills/add-car/SKILL.md` (`/add-car`), get the next free slot via `powershell -ExecutionPolicy Bypass -File ./scripts/build-manifest.ps1 -NextSlot`, and rebuild `data/manifest.js` via `powershell -ExecutionPolicy Bypass -File ./scripts/build-manifest.ps1` after any `data/cars/*.js` change.

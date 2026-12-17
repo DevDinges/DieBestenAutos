@@ -594,7 +594,7 @@ html[data-theme='light'] .engine-custom-group-box.fuel-diesel .engine-custom-gro
 .engine-custom-option {
   width: 100%;
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   justify-content: space-between;
   gap: 10px;
   padding: 8px 9px;

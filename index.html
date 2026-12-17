@@ -30,16 +30,16 @@
   <link rel="stylesheet" href="css/home-catalog.css?v=20261217v1" />
   <link rel="stylesheet" href="css/home-cards.css?v=20261217v1" />
   <link rel="stylesheet" href="css/page-tour.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/duel-arena.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/duel-clash.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/duel-console.css?v=20261217v1" />
+  <link rel="stylesheet" href="css/duel-arena.css?v=20261217v2" />
+  <link rel="stylesheet" href="css/duel-clash.css?v=20261217v10" />
+  <link rel="stylesheet" href="css/duel-console.css?v=20261217v8" />
   <link rel="stylesheet" href="css/duel-responsive.css?v=20261217v1" />
   <link rel="stylesheet" href="css/popovers-hud.css?v=20261217v1" />
   <link rel="stylesheet" href="css/modal-dossier.css?v=20261217v1" />
   <link rel="stylesheet" href="css/modal-equalizer.css?v=20261217v1" />
   <link rel="stylesheet" href="css/modals-popovers.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/vehicle-hero.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/vehicle-tabs.css?v=20261217v1" />
+  <link rel="stylesheet" href="css/vehicle-hero.css?v=20261217v2" />
+  <link rel="stylesheet" href="css/vehicle-tabs.css?v=20261217v3" />
   <link rel="stylesheet" href="css/vehicle-reliability-costs.css?v=20261217v1" />
   <link rel="stylesheet" href="css/vehicle-market-ratings.css?v=20261217v1" />
   <link rel="stylesheet" href="css/vehicle-trims-specs.css?v=20261217v1" />
@@ -131,7 +131,7 @@
         <button type="button" class="brand-btn" id="hud-brand-home-btn" title="Return to Homepage">
           <span class="brand-wordmark">
             <span class="brand-name">DIE <span class="brand-accent">BESTEN</span> AUTOS</span>
-            <span class="brand-sub" id="brand-subtitle">AUTOMOTIVE SHOWROOM</span>
+            <span class="brand-sub" id="brand-subtitle">COMPARISON PORTAL</span>
           </span>
         </button>
       </div>
@@ -316,12 +316,12 @@
                   href="https://github.com/DevDinges/DieBestenAutos"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Early Access Version 1.6.6 — GitHub Repository"
+                  aria-label="Early Access Version 1.7 — GitHub Repository"
                 >
                   <span class="home-kicker-dot" aria-hidden="true"></span>
-                  <span class="home-kicker-label">EARLY ACCESS</span>
+                  <span class="home-kicker-label" id="home-kicker-label">EARLY ACCESS</span>
                   <span class="home-kicker-sep" aria-hidden="true">·</span>
-                  <span class="home-kicker-version">V1.6.6</span>
+                  <span class="home-kicker-version">V1.7</span>
                   <span class="home-kicker-arrow" aria-hidden="true">↗</span>
                 </a>
                 <div class="home-version-tooltip" id="home-version-tooltip" role="tooltip">
@@ -331,9 +331,8 @@
 
               <div class="home-hero-lockup">
                 <h1 class="home-hero-title" id="home-title">DIE <span class="brand-accent">BESTEN</span> AUTOS</h1>
-                <p class="home-hero-intro" id="home-intro">
-                  Your comparison site. Check out vehicles in-depth or pit them against each other in a head-to-head duel. Compare the features that matter most to you and find the car that best suits you!
-                </p>
+                <p class="home-hero-intro" id="home-intro">Your vehicle comparison portal to find the best car for you.
+Here you'll find: vehicle details, head-to-head duels, budget-based Top 10, personalized recommendations, an enthusiast mode, and much more!</p>
               </div>
             </div>
 
@@ -342,7 +341,13 @@
                 <button type="button" class="home-start-btn is-stacked" id="home-start-btn">
                   <span class="home-btn-copy">
                     <span class="home-btn-title-row">
-                      <span class="home-start-btn-text" id="home-start-btn-text">OPEN SHOWROOM</span>
+                      <svg class="home-showroom-btn-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="4" width="10" height="10" rx="2" />
+                        <rect x="18" y="4" width="10" height="10" rx="2" />
+                        <rect x="4" y="18" width="10" height="10" rx="2" />
+                        <rect x="18" y="18" width="10" height="10" rx="2" />
+                      </svg>
+                      <span class="home-start-btn-text" id="home-start-btn-text">SHOWROOM</span>
                     </span>
                     <span class="home-btn-meta" id="home-roster-meta">HEAD-TO-HEAD DUELS • IN-DEPTH VIEW • CUSTOM PRIORITIES</span>
                   </span>
@@ -360,58 +365,53 @@
                       </svg>
                       <span class="home-start-btn-text" id="home-upcoming-ranking">TOP 10 RANKING</span>
                     </span>
-                    <span class="home-btn-meta" id="home-upcoming-ranking-sub">OVERALL BEST • BEST ENGINES • BEST UNDER 10K€</span>
+                    <span class="home-btn-meta" id="home-upcoming-ranking-sub">OVERALL BEST • BEST ENGINES • BY BUDGET</span>
                   </span>
                 </button>
-
-                <div class="home-start-btn is-enthusiast-cta is-stacked is-wip" id="home-open-enthusiast-btn" aria-disabled="true">
-                  <span class="home-btn-copy">
-                    <span class="home-btn-title-row">
-                      <svg class="home-enthusiast-btn-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M6 27V5" />
-                        <path d="M6 6h17l-2.5 5L23 16H6" />
-                        <path d="M12 6v10" />
-                        <path d="M17.5 6v10" />
-                        <path d="M6 11h14.5" />
-                      </svg>
-                      <span class="home-start-btn-text" id="home-upcoming-enthusiast">ENTHUSIAST-CAR SHOWDOWN (WIP)</span>
-                    </span>
-                    <span class="home-btn-meta" id="home-upcoming-enthusiast-sub">Driver-focused categories, 1/4 mile, track &amp; tuning stages</span>
-                  </span>
-                </div>
               </div>
             </div>
 
             <div class="home-monolith-bottom">
               <div class="home-upcoming-section" aria-label="Upcoming Modes">
                 <div class="home-upcoming-label" id="home-upcoming-label">IN DEVELOPMENT</div>
-                <div class="home-upcoming-footer-bar is-suggestion" aria-disabled="true">
-                  <span class="home-upcoming-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="16" cy="16" r="10.5" />
-                      <polygon points="19.5,12.5 14.2,14.2 12.5,19.5 17.8,17.8" />
-                      <line x1="16" y1="3" x2="16" y2="5.5" />
-                      <line x1="16" y1="26.5" x2="16" y2="29" />
-                      <line x1="3" y1="16" x2="5.5" y2="16" />
-                      <line x1="26.5" y1="16" x2="29" y2="16" />
-                    </svg>
-                  </span>
-                  <span class="home-upcoming-title" id="home-upcoming-suggestion">CAR FINDER</span>
-                  <span class="home-upcoming-sep" aria-hidden="true">·</span>
-                  <span class="home-upcoming-sub" id="home-upcoming-suggestion-sub">Easy way to find your ideal car!</span>
-                </div>
+                <div class="home-upcoming-grid-3">
+                  <div class="home-upcoming-tile is-enthusiast" id="home-open-enthusiast-btn" aria-disabled="true">
+                    <span class="home-upcoming-icon" aria-hidden="true">
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 27V5" />
+                        <path d="M6 6h17l-2.5 5L23 16H6" />
+                        <path d="M12 6v10" />
+                        <path d="M17.5 6v10" />
+                        <path d="M6 11h14.5" />
+                      </svg>
+                    </span>
+                    <span class="home-upcoming-title" id="home-upcoming-enthusiast">ENTHUSIAST-MODE</span>
+                  </div>
 
-                <div class="home-upcoming-footer-bar is-mystery" aria-disabled="true">
-                  <span class="home-upcoming-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="16" cy="16" r="11" />
-                      <path d="M12.7 12.4a3.5 3.5 0 0 1 6.7 1.2c0 2.1-3.4 2.7-3.4 4.9" />
-                      <circle cx="16" cy="22.4" r="0.9" fill="currentColor" stroke="none" />
-                    </svg>
-                  </span>
-                  <span class="home-upcoming-title" id="home-upcoming-mystery">COMING SOON...</span>
-                  <span class="home-upcoming-sep" aria-hidden="true">·</span>
-                  <span class="home-upcoming-sub" id="home-upcoming-mystery-sub">Mobile optimization (V2.0) and...</span>
+                  <div class="home-upcoming-tile is-suggestion" aria-disabled="true">
+                    <span class="home-upcoming-icon" aria-hidden="true">
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="16" cy="16" r="10.5" />
+                        <polygon points="19.5,12.5 14.2,14.2 12.5,19.5 17.8,17.8" />
+                        <line x1="16" y1="3" x2="16" y2="5.5" />
+                        <line x1="16" y1="26.5" x2="16" y2="29" />
+                        <line x1="3" y1="16" x2="5.5" y2="16" />
+                        <line x1="26.5" y1="16" x2="29" y2="16" />
+                      </svg>
+                    </span>
+                    <span class="home-upcoming-title" id="home-upcoming-suggestion">CAR FINDER</span>
+                  </div>
+
+                  <div class="home-upcoming-tile is-mobile" aria-disabled="true">
+                    <span class="home-upcoming-icon" aria-hidden="true">
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="4" width="14" height="24" rx="2.5" />
+                        <line x1="13.5" y1="7.5" x2="18.5" y2="7.5" />
+                        <circle cx="16" cy="24" r="1" fill="currentColor" stroke="none" />
+                      </svg>
+                    </span>
+                    <span class="home-upcoming-title" id="home-upcoming-mystery">MOBILE OPTIMIZATION</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -839,9 +839,9 @@
 
   <script src="data/manifest.js?v=20261205v1"></script>
   <script src="data/enthusiast-manifest.js?v=20261202v1"></script>
-  <script src="js/i18n-en.js?v=20261217v1"></script>
-  <script src="js/i18n-de.js?v=20261217v1"></script>
-  <script src="js/i18n-ru.js?v=20261217v1"></script>
+  <script src="js/i18n-en.js?v=20261217v8"></script>
+  <script src="js/i18n-de.js?v=20261217v8"></script>
+  <script src="js/i18n-ru.js?v=20261217v8"></script>
   <script src="js/schema-pillars.js?v=20261217v1"></script>
   <script src="js/schema-enthusiast.js?v=20261217v1"></script>
   <script src="js/schema-specs.js?v=20261217v1"></script>
@@ -849,18 +849,18 @@
   <script src="js/schema-dossier-presets-ext.js?v=20261217v1"></script>
   <script src="js/schema-glossary.js?v=20261217v1"></script>
   <script src="js/state-hydration.js?v=20261217v1"></script>
-  <script src="js/scoring-and-format.js?v=20261217v1"></script>
+  <script src="js/scoring-and-format.js?v=20261217v8"></script>
   <script src="js/home-catalog.js?v=20261217v1"></script>
   <script src="js/page-tour.js?v=20261217v1"></script>
   <script src="js/duel-dossier-data.js?v=20261217v1"></script>
-  <script src="js/duel-arena.js?v=20261217v1"></script>
+  <script src="js/duel-arena.js?v=20261217v3"></script>
   <script src="js/duel-dossier-modal.js?v=20261217v1"></script>
-  <script src="js/vehicle-hero.js?v=20261217v1"></script>
+  <script src="js/vehicle-hero.js?v=20261217v5"></script>
   <script src="js/vehicle-specs-trims.js?v=20261217v1"></script>
   <script src="js/vehicle-tabs.js?v=20261217v1"></script>
   <script src="js/top10-data.js?v=20261217v1"></script>
   <script src="js/top10-ranking.js?v=20261217v1"></script>
-  <script src="js/hud-popovers.js?v=20261217v1"></script>
+  <script src="js/hud-popovers.js?v=20261217v6"></script>
   <script src="js/app.js?v=20261217v1"></script>
 </body>
 </html>

@@ -728,7 +728,17 @@ function renderEngineSelector(side, resolvedCar) {
   const btn = document.getElementById(side === 'left' ? 'engine-btn-left' : 'engine-btn-right');
   if (!pillSpan || !dropdown || !btn) return;
 
-  pillSpan.textContent = formatPowerUnit(resolvedCar.engineBadge);
+  const crownedIds = getCrownedEngineIdsByFuel(
+    resolvedCar.id,
+    resolvedCar.engines,
+    resolvedCar.defaultEngineId
+  );
+  const triggerWarnHtml = buildEngineTriggerWarningHtml(
+    resolvedCar,
+    ui,
+    crownedIds.has(resolvedCar.selectedEngineId)
+  );
+  pillSpan.innerHTML = `<span>${formatPowerUnit(resolvedCar.engineBadge)}</span>${triggerWarnHtml}`;
   const categories = [
     { key: 'hybrid', label: ui.engineCategoryHybrid },
     { key: 'petrol', label: ui.engineCategoryPetrol },
@@ -744,15 +754,19 @@ function renderEngineSelector(side, resolvedCar) {
       const itemsHtml = list
         .map((eng) => {
           const cand = getCarById(resolvedCar.id, eng.id);
+          const isCrowned = crownedIds.has(eng.id);
+          const relMeta = getEngineReliabilityMeta(cand, ui, isCrowned);
+          const rowRiskClass = relMeta && relMeta.rowClass ? relMeta.rowClass : '';
           const inner = buildEngineOptionInnerHtml(
             resolvedCar.id,
             resolvedCar.defaultEngineId,
             eng,
             cand,
             ui,
-            false
+            true,
+            isCrowned
           );
-          return `<button type="button" class="engine-option-btn ${eng.id === resolvedCar.selectedEngineId ? 'active' : ''}" data-engine-id="${eng.id}">${inner}</button>`;
+          return `<button type="button" class="engine-option-btn ${eng.id === resolvedCar.selectedEngineId ? 'active' : ''} ${rowRiskClass}" data-engine-id="${eng.id}">${inner}</button>`;
         })
         .join('');
       return `<div class="engine-custom-group-box fuel-${cat.key}"><div class="engine-custom-group">${cat.label}</div>${itemsHtml}</div>`;

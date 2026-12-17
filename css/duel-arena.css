@@ -542,12 +542,21 @@ html[data-theme='light'] .trait-bar-con .trait-bar-icon {
 }
 
 .engine-btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   flex: 1 1 auto;
   min-width: 0;
   text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.engine-btn-text > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .caption-spec.engine-select-btn:hover,
@@ -712,7 +721,8 @@ html[data-theme='light'] .trait-bar-con .trait-bar-icon {
   position: absolute;
   top: calc(100% + 7px);
   left: 0;
-  min-width: clamp(275px, 21vw, 330px);
+  min-width: clamp(360px, 28vw, 440px);
+  max-width: min(460px, calc(100vw - 24px));
   max-height: 68vh;
   overflow-y: auto;
   background: var(--catalog-surface-solid);

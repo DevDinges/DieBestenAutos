@@ -227,10 +227,10 @@ html[data-theme='light'] .engine-picker-group-label.fuel-diesel {
 .engine-picker-row {
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   gap: 12px;
-  padding: 11px 14px;
+  padding: 10px 12px;
   border-radius: 3px;
   border: 1px solid var(--topbar-border-subtle);
   background: var(--topbar-inset);
@@ -250,6 +250,20 @@ html[data-theme='light'] .engine-picker-group-label.fuel-diesel {
 .engine-picker-row.is-current {
   opacity: 0.48;
   pointer-events: none;
+}
+
+.engine-picker-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+}
+
+.engine-picker-row .forza-index-block {
+  align-self: center;
+  flex-shrink: 0;
 }
 
 .engine-picker-name {

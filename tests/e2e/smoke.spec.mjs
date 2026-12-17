@@ -122,13 +122,13 @@ test('switch EN / DE / RU languages and toggle Dark / Light theme', async ({ pag
 
   // Language switching
   await page.click('[data-lang-choice="en"]');
-  await expect(page.locator('#home-start-btn-text')).toHaveText(/OPEN SHOWROOM/i);
+  await expect(page.locator('#home-start-btn-text')).toHaveText(/SHOWROOM/i);
 
   await page.click('[data-lang-choice="de"]');
-  await expect(page.locator('#home-start-btn-text')).toHaveText(/AUTOHAUS ÖFFNEN/i);
+  await expect(page.locator('#home-start-btn-text')).toHaveText(/AUTOHAUS/i);
 
   await page.click('[data-lang-choice="ru"]');
-  await expect(page.locator('#home-start-btn-text')).not.toHaveText(/OPEN SHOWROOM/i);
+  await expect(page.locator('#home-start-btn-text')).not.toHaveText(/SHOWROOM/i);
 
   // Theme toggling
   const html = page.locator('html');

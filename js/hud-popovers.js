@@ -42,11 +42,13 @@ function initSpecHoverTooltip() {
     const title = el.getAttribute('data-tip-title') || '';
     const body = el.getAttribute('data-tip-body') || '';
     const hint = el.getAttribute('data-tip-hint') || '';
+    const hintTone = el.getAttribute('data-tip-hint-tone') || '';
     if (!body) return;
+    const hintClass = hintTone === 'gold' ? 'spec-tip-hint is-gold' : 'spec-tip-hint';
     tipEl.innerHTML = `
       ${title ? `<div class="spec-tip-title">${title}</div>` : ''}
       <div class="spec-tip-body">${body}</div>
-      ${hint ? `<div class="spec-tip-hint">${hint}</div>` : ''}
+      ${hint ? `<div class="${hintClass}">${hint}</div>` : ''}
     `;
     tipEl.setAttribute('aria-hidden', 'false');
     tipEl.classList.add('is-visible');

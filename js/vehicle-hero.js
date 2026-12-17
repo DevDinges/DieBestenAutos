@@ -70,6 +70,7 @@ function buildVehicleEngineDropdownHtml(baseCar, selectedEngineId) {
     groups[c].push(eng);
   });
 
+  const crownedIds = getCrownedEngineIdsByFuel(baseCar.id, engines, baseCar.defaultEngineId);
   const menuHtml = ['hybrid', 'petrol', 'diesel']
     .filter((cat) => groups[cat] && groups[cat].length)
     .map((cat) => {
@@ -77,15 +78,19 @@ function buildVehicleEngineDropdownHtml(baseCar, selectedEngineId) {
         .map((eng) => {
           const isSel = eng.id === activeEng.id;
           const candidateCar = getCarById(baseCar.id, eng.id);
+          const isCrowned = crownedIds.has(eng.id);
+          const relMeta = getEngineReliabilityMeta(candidateCar, ui, isCrowned);
+          const rowRiskClass = relMeta && relMeta.rowClass ? relMeta.rowClass : '';
           const innerHtml = buildEngineOptionInnerHtml(
             baseCar.id,
             baseCar.defaultEngineId,
             eng,
             candidateCar,
             ui,
-            true
+            true,
+            isCrowned
           );
-          return `<button type="button" class="engine-custom-option ${isSel ? 'selected' : ''}" data-eng-opt="${eng.id}">${innerHtml}</button>`;
+          return `<button type="button" class="engine-custom-option ${isSel ? 'selected' : ''} ${rowRiskClass}" data-eng-opt="${eng.id}">${innerHtml}</button>`;
         })
         .join('');
       return `<div class="engine-custom-group-box fuel-${cat}"><div class="engine-custom-group">${catLabels[cat]}</div>${opts}</div>`;
@@ -93,6 +98,12 @@ function buildVehicleEngineDropdownHtml(baseCar, selectedEngineId) {
     .join('');
 
   const activeDate = getEngineDateSpan(baseCar.id, activeEng);
+  const activeCandidate = getCarById(baseCar.id, activeEng.id);
+  const triggerWarnHtml = buildEngineTriggerWarningHtml(
+    activeCandidate,
+    ui,
+    crownedIds.has(activeEng.id)
+  );
   return `
     <div class="engine-custom-wrap" id="vehicle-engine-dropdown">
       <button type="button" class="engine-custom-trigger" id="vehicle-engine-trigger" aria-expanded="false">
@@ -100,6 +111,7 @@ function buildVehicleEngineDropdownHtml(baseCar, selectedEngineId) {
           <span class="engine-fuel-tag fuel-${activeCat}">${catLabels[activeCat] || activeCat}</span>
           <span class="engine-trigger-label">${formatPowerUnit(activeEng.engineBadge)}${activeDate ? `<span class="engine-date-tag">${activeDate}</span>` : ''}</span>
           ${isDef ? `<span class="engine-star-lime" title="${escapeHtmlAttr(ui.defaultEngineTitle)}">★</span>` : ''}
+          ${triggerWarnHtml}
         </span>
         <span class="engine-chevron">▾</span>
       </button>
@@ -129,6 +141,8 @@ function buildVehicleGearboxDropdownHtml(baseCar, resolvedCar, selectedGearboxId
     { optionClass: 'engine-custom-option', dataAttr: 'data-gb-opt' }
   );
 
+  const gbStatusHtml = buildGearboxTriggerStatusHtml(resolvedCar, ui);
+
   return `
     <div class="engine-custom-wrap" id="vehicle-gearbox-dropdown">
       <button type="button" class="engine-custom-trigger" id="vehicle-gearbox-trigger" aria-expanded="false">
@@ -136,6 +150,7 @@ function buildVehicleGearboxDropdownHtml(baseCar, resolvedCar, selectedGearboxId
           ${getGearboxIconSvg(activeGb.category)}
           <span class="engine-trigger-label">${resolveGearboxText(activeGb.label)}</span>
           ${isDef ? `<span class="engine-star-lime" title="${escapeHtmlAttr(ui.defaultGearboxTitle)}">★</span>` : ''}
+          ${gbStatusHtml}
         </span>
         <span class="engine-chevron">▾</span>
       </button>
@@ -174,6 +189,11 @@ function stepVehicleAngle(delta) {
 }
 
 function buildEnginePickerListHtml(baseCar, carId, currentEngineId, ui) {
+  const crownedIds = getCrownedEngineIdsByFuel(
+    baseCar.id,
+    baseCar.engines,
+    baseCar.defaultEngineId
+  );
   const groups = { hybrid: [], petrol: [], diesel: [] };
   (baseCar.engines || []).forEach((eng) => {
     const cat = getEngineCategory(eng);
@@ -194,6 +214,11 @@ function buildEnginePickerListHtml(baseCar, carId, currentEngineId, ui) {
           const resolved = getCarById(carId, eng.id);
           const idx = calculateOverallIndex(resolved);
           const isCur = eng.id === currentEngineId;
+          const isCrowned = crownedIds.has(eng.id);
+          const relMeta = getEngineReliabilityMeta(resolved, ui, isCrowned);
+          const rowRiskClass = relMeta && relMeta.rowClass ? relMeta.rowClass : '';
+          const relTileHtml = buildEngineReliabilityTileHtml(resolved, ui, isCrowned);
+          const telemetryHtml = getEngineTelemetryChipsHtml(resolved, ui);
           const dateSpan = getEngineDateSpan(carId, eng);
           const dateHtml = dateSpan ? `<span class="engine-date-tag">${dateSpan}</span>` : '';
           const sub = formatEngineSubLabelClean(eng);
@@ -201,10 +226,12 @@ function buildEnginePickerListHtml(baseCar, carId, currentEngineId, ui) {
             ? `<span class="mini-p-badge p1-badge" style="margin-left:6px;">${ui.currentEngineTag}</span>`
             : '';
           return `
-            <button type="button" class="engine-picker-row ${isCur ? 'is-current' : ''}" data-pick-engine="${eng.id}">
-              <div>
+            <button type="button" class="engine-picker-row ${isCur ? 'is-current' : ''} ${rowRiskClass}" data-pick-engine="${eng.id}">
+              ${relTileHtml}
+              <div class="engine-picker-main">
                 <div class="engine-picker-name">${formatPowerUnit(eng.engineBadge)}${dateHtml} ${curTag}</div>
-                <div class="engine-picker-sub">${sub ? `${sub} · ` : ''}${resolved.estUsedPrice}</div>
+                ${sub ? `<div class="engine-picker-sub">${sub}</div>` : ''}
+                ${telemetryHtml}
               </div>
               ${buildForzaIndexBlock(idx, true)}
             </button>

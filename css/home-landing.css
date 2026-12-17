@@ -461,7 +461,8 @@ html[data-theme='light'] .home-bg-marquee {
 
 .home-hero-intro {
   margin: 0;
-  max-width: 58ch;
+  max-width: 62ch;
+  white-space: pre-line;
   font-size: 0.96rem;
   line-height: 1.5;
   color: var(--text-muted);
@@ -486,8 +487,18 @@ html[data-theme='light'] .home-bg-marquee {
 .home-start-btn.is-stacked {
   width: 100%;
   height: auto;
-  min-height: 76px;
-  padding: 14px 26px;
+  min-height: 86px;
+  padding: 16px 28px;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 38%),
+    0 10px 28px rgb(0 0 0 / 32%);
+}
+
+.home-start-btn.is-stacked:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 45%),
+    0 12px 30px color-mix(in srgb, var(--forza-lime) 36%, transparent);
 }
 
 .home-start-btn.is-enthusiast-cta {
@@ -535,7 +546,7 @@ html[data-theme='light'] .home-enthusiast-btn-icon {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font-size: 1.38rem;
+  font-size: 1.42rem;
   line-height: 1.05;
 }
 
@@ -545,8 +556,16 @@ html[data-theme='light'] .home-enthusiast-btn-icon {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
+  text-align: center;
   opacity: 0.78;
   line-height: 1.2;
+}
+
+.home-showroom-btn-icon,
+.home-ranking-btn-icon {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
 }
 
 .home-start-btn.is-ranking-cta {
@@ -555,14 +574,11 @@ html[data-theme='light'] .home-enthusiast-btn-icon {
   color: #111317;
 }
 
-.home-start-btn.is-ranking-cta:hover {
-  box-shadow: 0 12px 30px rgb(245 197 66 / 36%);
-}
-
-.home-ranking-btn-icon {
-  width: 21px;
-  height: 21px;
-  flex-shrink: 0;
+.home-start-btn.is-ranking-cta:hover,
+.home-start-btn.is-ranking-cta.is-stacked:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 45%),
+    0 12px 30px rgb(245 197 66 / 36%);
 }
 
 .home-start-btn {
@@ -571,9 +587,14 @@ html[data-theme='light'] .home-enthusiast-btn-icon {
   justify-content: center;
   gap: 12px;
   padding: 14px 32px;
-  border-radius: 7px;
+  border-radius: 10px;
   border: 2px solid var(--forza-lime);
-  background: var(--forza-lime);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--forza-lime) 82%, #fff) 0%,
+    var(--forza-lime) 52%,
+    color-mix(in srgb, var(--forza-lime) 86%, #000) 100%
+  );
   color: var(--forza-lime-text);
   font-family: var(--font-display);
   font-size: 1.32rem;
@@ -653,7 +674,7 @@ html[data-theme='light'] .home-enthusiast-btn-icon {
   justify-content: flex-start;
   gap: 11px;
   padding: 10px 13px;
-  border-radius: 7px;
+  border-radius: 10px;
   background: var(--control-bg);
   border: 1px solid var(--panel-border);
   border-top-width: 2px;
@@ -843,8 +864,79 @@ html[data-theme='light'] .home-upcoming-card.is-suggestion .home-upcoming-icon {
   }
 }
 
+.home-upcoming-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.home-upcoming-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--panel-border);
+  border-top-width: 2px;
+  background: var(--badge-pill-bg);
+  cursor: not-allowed;
+  user-select: none;
+  opacity: 0.86;
+  text-align: center;
+}
+
+.home-upcoming-tile .home-upcoming-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.home-upcoming-tile .home-upcoming-title {
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+.home-upcoming-tile.is-enthusiast {
+  border-top-color: #e62e3d;
+  background: linear-gradient(180deg, rgb(230 46 61 / 12%) 0%, transparent 55%), var(--badge-pill-bg);
+}
+
+.home-upcoming-tile.is-enthusiast .home-upcoming-icon {
+  color: #ff4757;
+}
+
+html[data-theme='light'] .home-upcoming-tile.is-enthusiast .home-upcoming-icon {
+  color: #dc2626;
+}
+
+.home-upcoming-tile.is-suggestion {
+  border-top-color: #2563eb;
+  background: linear-gradient(180deg, rgb(37 99 235 / 12%) 0%, transparent 55%), var(--badge-pill-bg);
+}
+
+.home-upcoming-tile.is-suggestion .home-upcoming-icon {
+  color: #3b82f6;
+}
+
+html[data-theme='light'] .home-upcoming-tile.is-suggestion .home-upcoming-icon {
+  color: #1d4ed8;
+}
+
+.home-upcoming-tile.is-mobile {
+  border-top-color: var(--topbar-border-strong);
+}
+
+.home-upcoming-tile.is-mobile .home-upcoming-icon {
+  color: var(--text-muted);
+}
+
 @media (width <= 720px) {
-  .home-upcoming-grid-2 {
+  .home-upcoming-grid-2,
+  .home-upcoming-grid-3 {
     grid-template-columns: 1fr;
     gap: 12px;
   }

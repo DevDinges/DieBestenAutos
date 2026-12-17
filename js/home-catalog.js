@@ -146,19 +146,17 @@ function renderHomeCopyAndPillars(ui) {
       .replace(/\{pillars\}/g, pillarCount)
       .replace(/\{ratings\}/g, ratingCount);
 
+  setTextById('home-kicker-label', ui.homeEarlyAccess);
   setTextById('home-kicker', fmt(ui.homeKicker));
   setTextById('home-intro', fmt(ui.homeIntro));
   setTextById('home-start-btn-text', ui.homeStartBtn);
   setTextById('home-roster-meta', fmt(ui.homeRosterMeta));
   setTextById('home-upcoming-label', ui.homeUpcomingLabel);
-  setTextById('home-upcoming-enthusiast', ui.homeEnthusiastTitle || ui.homeUpcomingEnthusiast);
-  setTextById('home-upcoming-enthusiast-sub', ui.homeEnthusiastSub || ui.homeUpcomingEnthusiastSub);
+  setTextById('home-upcoming-enthusiast', ui.homeUpcomingEnthusiast || ui.homeEnthusiastTitle);
   setTextById('home-upcoming-ranking', ui.homeUpcomingRanking);
   setTextById('home-upcoming-ranking-sub', ui.homeUpcomingRankingSub);
   setTextById('home-upcoming-mystery', ui.homeUpcomingMystery);
-  setTextById('home-upcoming-mystery-sub', ui.homeUpcomingMysterySub);
   setTextById('home-upcoming-suggestion', ui.homeUpcomingSuggestion);
-  setTextById('home-upcoming-suggestion-sub', ui.homeUpcomingSuggestionSub);
 
   const brandHomeBtn = document.getElementById('hud-brand-home-btn');
   if (brandHomeBtn) brandHomeBtn.title = ui.homeBrandTooltip;

@@ -22,29 +22,56 @@ const MIME_TYPES = {
   '.xml': 'application/xml; charset=utf-8'
 };
 
-const server = http.createServer((req, res) => {
-  const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-  const relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
-  const fullPath = path.resolve(ROOT_DIR, relPath);
+export function createStaticServer() {
+  const server = http.createServer((req, res) => {
+    const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    const relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+    const fullPath = path.resolve(ROOT_DIR, relPath);
 
-  if (!fullPath.startsWith(ROOT_DIR)) {
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
-  }
-
-  fs.readFile(fullPath, (err, data) => {
-    if (err) {
-      res.writeHead(404);
-      res.end('Not found');
+    if (!fullPath.startsWith(ROOT_DIR)) {
+      res.writeHead(403, { Connection: 'close' });
+      res.end('Forbidden');
       return;
     }
-    const ext = path.extname(fullPath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
-    res.end(data);
-  });
-});
 
-server.listen(PORT, HOST, () => {
-  console.log(`Static server listening on http://${HOST}:${PORT}`);
-});
+    fs.readFile(fullPath, (err, data) => {
+      if (err) {
+        res.writeHead(404, { Connection: 'close' });
+        res.end('Not found');
+        return;
+      }
+      const ext = path.extname(fullPath).toLowerCase();
+      res.writeHead(200, {
+        'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+        Connection: 'close'
+      });
+      res.end(data);
+    });
+  });
+
+  server.keepAliveTimeout = 1000;
+  return server;
+}
+
+const isDirectEntry =
+  Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectEntry) {
+  const server = createStaticServer();
+
+  const shutdown = () => {
+    server.closeAllConnections?.();
+    server.close();
+    process.exit(0);
+  };
+
+  process.on('SIGINT', shutdown);
+  process.on('SIGTERM', shutdown);
+  process.stdin.resume();
+  process.stdin.on('end', shutdown);
+  setTimeout(shutdown, 180_000).unref();
+
+  server.listen(PORT, HOST, () => {
+    console.log(`Static server listening on http://${HOST}:${PORT}`);
+  });
+}

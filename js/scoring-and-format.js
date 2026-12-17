@@ -342,6 +342,65 @@ function resolveGearboxText(val) {
   return typeof val === 'string' ? val : val[currentLang] || val.en || '';
 }
 
+const GEARBOX_TIP_KEYS = {
+  engineRelTooltipTop: 'gearboxRelTooltipTop',
+  engineRelTooltipStrong: 'gearboxRelTooltipStrong',
+  engineRelTooltipHealthy: 'gearboxRelTooltipHealthy',
+  engineRelTooltipCaution: 'gearboxRelTooltipCaution',
+  engineRelTooltipRisky: 'gearboxRelTooltipRisky'
+};
+
+function getGearboxReliabilityMeta(candidateCar, ui = {}) {
+  const raw = Number(candidateCar?.subStats?.transmissionDriveline?.score);
+  if (Number.isNaN(raw)) return null;
+
+  const score = Math.round(raw * 10) / 10;
+  const scoreText = score.toFixed(score === 10 ? 0 : 1);
+  const entry = ENGINE_REL_TIERS.find((item) => score >= item.min);
+  const isHealthy = entry.tier === 'healthy';
+  const label = ui[isHealthy ? 'gearboxRelTileLabel' : entry.labelKey] || (isHealthy ? 'GEARBOX' : entry.fallbackLabel);
+  const gbTipKey = GEARBOX_TIP_KEYS[entry.tipKey] || 'gearboxRelTooltipHealthy';
+
+  return {
+    score,
+    scoreText,
+    barPct: Math.max(0, Math.min(100, Math.round(score * 10))),
+    tier: entry.tier,
+    tileClass: entry.tileClass,
+    rowClass: entry.rowClass,
+    label,
+    tipTitle: ui.gearboxRelTooltipTitle || 'Transmission, Clutch & Driveline',
+    tipBody: (ui[gbTipKey] || '')
+      .replace('{score}', scoreText)
+      .replace(': ', `:${String.fromCharCode(10)}`),
+    tipHint: ''
+  };
+}
+
+function buildGearboxReliabilityTileHtml(candidateCar, ui) {
+  const meta = getGearboxReliabilityMeta(candidateCar, ui);
+  if (!meta) return '';
+  return `
+    <div class="engine-rel-tile ${meta.tileClass}" ${buildEngineTipAttrs(meta)}>
+      <span class="engine-rel-label">${meta.label}</span>
+      <span class="engine-rel-score">${meta.scoreText}<span class="engine-rel-max">/10</span></span>
+      <span class="engine-rel-bar" aria-hidden="true"><span class="engine-rel-bar-fill" style="width: ${meta.barPct}%"></span></span>
+    </div>
+  `;
+}
+
+function buildGearboxTriggerStatusHtml(candidateCar, ui) {
+  const meta = getGearboxReliabilityMeta(candidateCar, ui);
+  if (!meta) return '';
+  if (meta.tier === 'risky' || meta.tier === 'caution') {
+    return `<span class="engine-trigger-warn ${meta.tileClass}" ${buildEngineTipAttrs(meta)}>⚠ ${meta.scoreText}</span>`;
+  }
+  if (meta.tier === 'gold') {
+    return `<span class="engine-trigger-warn is-gold" ${buildEngineTipAttrs(meta)}>✦ ${meta.scoreText}</span>`;
+  }
+  return '';
+}
+
 function buildGearboxOptionInnerHtml(defaultGearboxId, gb, candidateCar, ui) {
   const { piBadgeText, piScore, piClassCss } = calculateOverallIndex(candidateCar);
   const isDefault = Boolean(gb.isDefault || gb.id === defaultGearboxId);
@@ -351,8 +410,10 @@ function buildGearboxOptionInnerHtml(defaultGearboxId, gb, candidateCar, ui) {
     ? `<span class="engine-star-lime" title="${escapeHtmlAttr(ui.defaultGearboxTitle)}">★</span>`
     : '';
   const subHtml = subText ? `<div class="engine-option-sub">${subText}</div>` : '';
+  const relTileHtml = buildGearboxReliabilityTileHtml(candidateCar, ui);
 
   return `
+    ${relTileHtml}
     <div class="engine-option-main">
       <div class="engine-option-title">
         ${getGearboxIconSvg(gb.category)}
@@ -395,9 +456,11 @@ function buildGearboxMenuGroupsHtml(
               ? 'selected'
               : 'active'
             : '';
+          const relMeta = getGearboxReliabilityMeta(candidateCar, ui);
+          const rowRiskClass = relMeta && relMeta.rowClass ? relMeta.rowClass : '';
           const innerHtml = buildGearboxOptionInnerHtml(defaultGbId, gb, candidateCar, ui);
           return `
-            <button type="button" class="${optionClass} ${activeClass}" ${dataAttr}="${gb.id}">
+            <button type="button" class="${optionClass} ${activeClass} ${rowRiskClass}" ${dataAttr}="${gb.id}">
               ${innerHtml}
             </button>
           `;
@@ -414,13 +477,166 @@ function buildGearboxMenuGroupsHtml(
     .join('');
 }
 
+const ENGINE_REL_TIERS = [
+  {
+    min: 9.0,
+    tier: 'gold',
+    tileClass: 'is-gold',
+    rowClass: 'is-engine-gold',
+    labelKey: 'engineRelTopLabel',
+    fallbackLabel: '✦ TOP',
+    tipKey: 'engineRelTooltipTop'
+  },
+  {
+    min: 8.0,
+    tier: 'strong',
+    tileClass: 'is-strong',
+    rowClass: '',
+    labelKey: 'engineRelStrongLabel',
+    fallbackLabel: '✓ SOLID',
+    tipKey: 'engineRelTooltipStrong'
+  },
+  {
+    min: 6.0,
+    tier: 'healthy',
+    tileClass: 'is-healthy',
+    rowClass: '',
+    labelKey: 'engineRelTileLabel',
+    fallbackLabel: 'ENGINE',
+    tipKey: 'engineRelTooltipHealthy'
+  },
+  {
+    min: 5.0,
+    tier: 'caution',
+    tileClass: 'is-caution',
+    rowClass: 'is-engine-caution',
+    labelKey: 'engineRelCautionLabel',
+    fallbackLabel: '⚠ CAUTION',
+    tipKey: 'engineRelTooltipCaution'
+  },
+  {
+    min: -1,
+    tier: 'risky',
+    tileClass: 'is-risky',
+    rowClass: 'is-engine-risky',
+    labelKey: 'engineRelRiskyLabel',
+    fallbackLabel: '⚠ RISKY',
+    tipKey: 'engineRelTooltipRisky'
+  }
+];
+
+function isBetterCrownCandidate(candMeta, bestMeta) {
+  if (!bestMeta) return true;
+  if (Math.abs(candMeta.relScore - bestMeta.relScore) > 0.001) {
+    return candMeta.relScore > bestMeta.relScore;
+  }
+  if (Math.abs(candMeta.piNum - bestMeta.piNum) > 0.001) {
+    return candMeta.piNum > bestMeta.piNum;
+  }
+  return candMeta.isDefault && !bestMeta.isDefault;
+}
+
+function getCrownedEngineIdsByFuel(baseCarId, engines, defaultEngineId) {
+  const bestByFuel = {};
+  for (const eng of engines || []) {
+    const cand = getCarById(baseCarId, eng.id);
+    const raw = cand?.subStats?.powertrainDurability?.score;
+    if (typeof raw !== 'number' || Number.isNaN(raw)) continue;
+    const relScore = Math.round(raw * 10) / 10;
+    if (relScore < 7.5) continue;
+    const piNum = calculateOverallIndex(cand).piNum;
+    const isDefault = Boolean(eng.isDefault || eng.id === defaultEngineId);
+    const cat = getEngineCategory(eng);
+    const meta = { id: eng.id, relScore, piNum, isDefault };
+    if (isBetterCrownCandidate(meta, bestByFuel[cat])) {
+      bestByFuel[cat] = meta;
+    }
+  }
+  return new Set(Object.values(bestByFuel).map((b) => b.id));
+}
+
+function buildEngineTipAttrs(meta) {
+  const hintAttr = meta.tipHint
+    ? ` data-tip-hint="${escapeHtmlAttr(meta.tipHint)}" data-tip-hint-tone="gold"`
+    : '';
+  return `data-tip-title="${escapeHtmlAttr(meta.tipTitle)}" data-tip-body="${escapeHtmlAttr(meta.tipBody)}"${hintAttr}`;
+}
+
+const ENGINE_CROWN_HINT_KEYS = {
+  petrol: 'engineRelCrownPetrol',
+  diesel: 'engineRelCrownDiesel',
+  hybrid: 'engineRelCrownHybrid'
+};
+
+function resolveEngineCrownHint(candidateCar, ui) {
+  const eng =
+    (candidateCar?.engines || []).find((e) => e.id === candidateCar.selectedEngineId) ||
+    candidateCar;
+  const cat = eng ? getEngineCategory(eng) : 'petrol';
+  const key = ENGINE_CROWN_HINT_KEYS[cat];
+  return (key && ui[key]) || ui.engineRelCrownSuffix || '';
+}
+
+function getEngineReliabilityMeta(candidateCar, ui = {}, isCrowned = false) {
+  const raw = Number(candidateCar?.subStats?.powertrainDurability?.score);
+  if (Number.isNaN(raw)) return null;
+
+  const score = Math.round(raw * 10) / 10;
+  const scoreText = score.toFixed(score === 10 ? 0 : 1);
+  const entry = ENGINE_REL_TIERS.find((item) => score >= item.min);
+  const crowned = Boolean(isCrowned);
+
+  return {
+    score,
+    scoreText,
+    barPct: Math.max(0, Math.min(100, Math.round(score * 10))),
+    tier: entry.tier,
+    tileClass: entry.tileClass,
+    rowClass: entry.rowClass || (crowned ? 'is-engine-gold' : ''),
+    isCrowned: crowned,
+    label: ui[entry.labelKey] || entry.fallbackLabel,
+    tipTitle: ui.engineRelTooltipTitle || 'Engine & Turbo/Injection',
+    tipBody: (ui[entry.tipKey] || '')
+      .replace('{score}', scoreText)
+      .replace(': ', `:${String.fromCharCode(10)}`),
+    tipHint: crowned ? resolveEngineCrownHint(candidateCar, ui) : ''
+  };
+}
+
+function buildEngineReliabilityTileHtml(candidateCar, ui, isCrowned = false) {
+  const meta = getEngineReliabilityMeta(candidateCar, ui, isCrowned);
+  if (!meta) return '';
+  return `
+    <div class="engine-rel-tile ${meta.tileClass}${meta.isCrowned ? ' is-crowned' : ''}" ${buildEngineTipAttrs(meta)}>
+      ${meta.isCrowned ? '<span class="engine-rel-crown" aria-hidden="true">♛</span>' : ''}
+      <span class="engine-rel-label">${meta.label}</span>
+      <span class="engine-rel-score">${meta.scoreText}<span class="engine-rel-max">/10</span></span>
+      <span class="engine-rel-bar" aria-hidden="true"><span class="engine-rel-bar-fill" style="width: ${meta.barPct}%"></span></span>
+    </div>
+  `;
+}
+
+function buildEngineTriggerWarningHtml(candidateCar, ui, isCrowned = false) {
+  const meta = getEngineReliabilityMeta(candidateCar, ui, isCrowned);
+  if (!meta) return '';
+  if (meta.tier === 'risky' || meta.tier === 'caution') {
+    return `<span class="engine-trigger-warn ${meta.tileClass}" ${buildEngineTipAttrs(meta)}>⚠ ${meta.scoreText}</span>`;
+  }
+  if (meta.isCrowned || meta.tier === 'gold') {
+    const icon = meta.isCrowned ? '♛' : '✦';
+    return `<span class="engine-trigger-warn is-gold" ${buildEngineTipAttrs(meta)}>${icon} ${meta.scoreText}</span>`;
+  }
+  return '';
+}
+
 function buildEngineOptionInnerHtml(
   baseCarId,
   defaultEngineId,
   eng,
   candidateCar,
   ui,
-  includeTelemetry = false
+  includeTelemetry = false,
+  isCrowned = false
 ) {
   const { piBadgeText, piScore, piClassCss } = calculateOverallIndex(candidateCar);
   const isDefault = Boolean(eng.isDefault || eng.id === defaultEngineId);
@@ -432,8 +648,10 @@ function buildEngineOptionInnerHtml(
   const subText = formatEngineSubLabelClean(eng);
   const subHtml = subText ? `<div class="engine-option-sub">${subText}</div>` : '';
   const telemetryHtml = includeTelemetry ? getEngineTelemetryChipsHtml(candidateCar, ui) : '';
+  const relTileHtml = buildEngineReliabilityTileHtml(candidateCar, ui, isCrowned);
 
   return `
+    ${relTileHtml}
     <div class="engine-option-main">
       <div class="engine-option-title">
         <span>${formatPowerUnit(eng.engineBadge)}</span>

@@ -190,6 +190,7 @@ html[data-theme='light'] .fused-sub-score .score-loss {
   font-size: 0.74rem;
   line-height: 1.42;
   color: var(--text-main);
+  white-space: pre-line;
 }
 
 .spec-tip-hint {
@@ -202,6 +203,16 @@ html[data-theme='light'] .fused-sub-score .score-loss {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-muted);
+}
+
+.spec-tip-hint.is-gold {
+  color: #facc15;
+  text-shadow: 0 0 8px rgb(250 204 21 / 35%);
+}
+
+html[data-theme='light'] .spec-tip-hint.is-gold {
+  color: #a16207;
+  text-shadow: none;
 }
 
 /* Unified Mirrored Matchup Banner (Top of Fused Center Console) */
