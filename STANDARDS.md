@@ -1,4 +1,4 @@
-# AutoDuel Engineering Standards
+# Die besten Autos Engineering Standards
 
 ## 1. Architecture & Zero-Build Invariants
 - **Static Zero-Build Delivery:** The shipped site (`index.html`, `css/*.css`, `js/*.js`, `data/**`, `assets/**`) must run unchanged on **GitHub Pages** and by opening `index.html` directly via **`file://`**.

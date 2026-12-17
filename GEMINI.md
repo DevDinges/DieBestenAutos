@@ -39,4 +39,4 @@ When the gate triggers, output **only** this compact block before touching any f
   ```powershell
   powershell -ExecutionPolicy Bypass -File ./validate.ps1
   ```
-  *(Run inside the `AutoDuel` repository root; must exit `0`.)*
+  *(Run inside the `DieBestenAutos` repository root; must exit `0`.)*

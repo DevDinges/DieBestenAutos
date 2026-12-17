@@ -257,15 +257,20 @@
   }
 }
 
+.brand-accent {
+  color: var(--topbar-lime-brand);
+}
+
 .door-wordmark {
   position: relative;
   z-index: 4;
   font-family: var(--font-display);
-  font-size: clamp(4rem, 10.2vw, 9.2rem);
+  font-size: clamp(2.1rem, 6.2vw, 6.4rem);
   font-weight: 800;
   font-style: italic;
   letter-spacing: 0.055em;
   line-height: 1;
+  white-space: nowrap;
   user-select: none;
 }
 
@@ -279,6 +284,13 @@
 
 .door-wordmark-right {
   padding-left: clamp(12px, 2vw, 26px);
+  color: #f4f7fc;
+  text-shadow:
+    0 4px 24px rgb(0 0 0 / 85%),
+    0 0 28px rgb(0 180 255 / 26%);
+}
+
+.door-wordmark .brand-accent {
   color: var(--door-lime);
   text-shadow:
     0 4px 24px rgb(0 0 0 / 85%),
@@ -400,10 +412,6 @@ body:not(.is-home-view) #hud-brand-home-btn:hover {
   transform: translateY(-1px);
 }
 
-.brand-accent {
-  color: var(--topbar-lime-brand);
-}
-
 body:not(.is-home-view) #hud-brand-home-btn:hover .brand-accent {
   text-shadow: 0 0 12px rgb(204 246 0 / 45%);
 }
@@ -425,9 +433,10 @@ body:not(.is-home-view) #hud-brand-home-btn:focus-visible {
   font-family: var(--font-display);
   font-weight: 800;
   font-style: italic;
-  font-size: 22px;
+  font-size: clamp(17px, 2vw, 22px);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--text-main);
 }
 

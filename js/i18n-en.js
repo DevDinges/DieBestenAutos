@@ -175,7 +175,7 @@ const UI_TRANSLATIONS = {
     tourHelpOpen: 'Replay page tutorial',
     tourHelpComingSoon: 'Tutorial coming soon for this view',
     carRequestBtn: 'Request Car',
-    carRequestBtnTitle: 'Request a car for AutoDuel',
+    carRequestBtnTitle: 'Request a car for Die besten Autos',
     carRequestKicker: 'COMMUNITY GARAGE',
     carRequestTitle: 'Request a Vehicle',
     carRequestRequiredGroup: 'REQUIRED',

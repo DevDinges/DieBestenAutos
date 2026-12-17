@@ -174,7 +174,7 @@ UI_TRANSLATIONS.ru = {
   tourHelpOpen: 'Открыть обучение',
   tourHelpComingSoon: 'Обучение для этого раздела скоро появится',
   carRequestBtn: 'Предложить авто',
-  carRequestBtnTitle: 'Предложить автомобиль для AutoDuel',
+  carRequestBtnTitle: 'Предложить автомобиль для Die besten Autos',
   carRequestKicker: 'ГАРАЖ СООБЩЕСТВА',
   carRequestTitle: 'Предложить модель',
   carRequestRequiredGroup: 'ОБЯЗАТЕЛЬНО',
