@@ -2,7 +2,7 @@
   "name": "autoduel-dev",
   "version": "1.6.6",
   "private": true,
-  "description": "Dev-only quality, linting, and test tooling for AutoDuel (not shipped)",
+  "description": "Dev-only quality, linting, and test tooling for Die besten Autos (not shipped)",
   "scripts": {
     "lint:js": "eslint js tests",
     "lint:css": "stylelint \"css/*.css\"",

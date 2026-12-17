@@ -1,6 +1,6 @@
-# AUTODUEL — Head-to-Head Car Comparison
+# Die besten Autos — Head-to-Head Car Comparison
 
-**[Launch Live Demo](https://autoduel.de/)**
+**[Launch Live Demo](https://diebestenautos.de/)**
 
 An interactive head-to-head vehicle comparison and used-car ownership web application built with zero-build vanilla HTML, CSS, and JavaScript.  
 Its purpose is to give the user a quick, intuitive and reliable comparison of two cars (or the same car with a different engine) in a versus/duel design style, covering all interesting categories in a simple five-pillar system with further sub-categories for thorough details. The new "In-Depth Look" provides a detailed single-car outlook on the chosen vehicle with technical specs, trims, OEM paints, institutional data from TÜV, ADAC, WhatCar and more.
@@ -19,7 +19,7 @@ Its purpose is to give the user a quick, intuitive and reliable comparison of tw
 
 ## Architecture & Lazy Data Hydration
 
-AutoDuel runs as a **zero-build static bundle** with strict separation between application logic and vehicle data:
+Die besten Autos runs as a **zero-build static bundle** with strict separation between application logic and vehicle data:
 
 ```mermaid
 flowchart LR

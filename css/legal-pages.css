@@ -1,5 +1,5 @@
 /* ============================================================================
-   AUTO DUEL — Standalone Legal Pages (Impressum & Datenschutzerklärung)
+   Die besten Autos — Standalone Legal Pages (Impressum & Datenschutzerklärung)
    ============================================================================ */
 
 html,
@@ -75,6 +75,7 @@ body {
   font-weight: 800;
   font-style: italic;
   letter-spacing: 0.04em;
+  white-space: nowrap;
   color: var(--text-main);
   line-height: 1;
 }
@@ -295,6 +296,10 @@ html[data-theme='light'] .legal-theme-btn .theme-icon-sun {
 
   .legal-back-label {
     display: none;
+  }
+
+  .legal-brand-name {
+    font-size: 1.15rem;
   }
 
   .legal-main {

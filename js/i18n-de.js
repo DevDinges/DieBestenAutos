@@ -174,7 +174,7 @@ UI_TRANSLATIONS.de = {
   tourHelpOpen: 'Seiten-Tutorial öffnen',
   tourHelpComingSoon: 'Tutorial für diese Ansicht folgt bald',
   carRequestBtn: 'Auto vorschlagen',
-  carRequestBtnTitle: 'Ein Fahrzeug für AutoDuel vorschlagen',
+  carRequestBtnTitle: 'Ein Fahrzeug für Die besten Autos vorschlagen',
   carRequestKicker: 'COMMUNITY-GARAGE',
   carRequestTitle: 'Fahrzeug vorschlagen',
   carRequestRequiredGroup: 'PFLICHTFELDER',

@@ -2,8 +2,8 @@
 // AUTO DUEL — Homepage Landing Stage & Smash Contender Catalog
 // ============================================================================
 
-const GITHUB_COMMIT_API_URL = 'https://api.github.com/repos/DevDinges/AutoDuel/commits/main';
-const GITHUB_COMMITS_WEB_URL = 'https://github.com/DevDinges/AutoDuel/commits/main/';
+const GITHUB_COMMIT_API_URL = 'https://api.github.com/repos/DevDinges/DieBestenAutos/commits/main';
+const GITHUB_COMMITS_WEB_URL = 'https://github.com/DevDinges/DieBestenAutos/commits/main/';
 const HOME_DEV_COMMIT_CACHE_KEY = 'autoduel_latest_commit_v2';
 const HOME_DEV_COMMIT_CACHE_TTL_MS = 15 * 60 * 1000;
 const HOME_DEV_FALLBACK_DATE_ISO = '2026-11-26T12:00:00Z';

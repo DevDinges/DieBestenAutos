@@ -1,5 +1,5 @@
 /**
- * AutoDuel — Car Request Cloudflare Worker (DSGVO-Clean & Spam-Protected)
+ * Die besten Autos — Car Request Cloudflare Worker (DSGVO-Clean & Spam-Protected)
  *
  * Bindings required in Cloudflare Dashboard / wrangler.toml:
  * - KV Namespace: RATE_LIMIT_KV
@@ -12,6 +12,9 @@
  */
 
 const ALLOWED_ORIGINS = new Set([
+  'https://diebestenautos.de',
+  'https://www.diebestenautos.de',
+  // Keep legacy domain during transition; remove after cutover
   'https://autoduel.de',
   'https://www.autoduel.de'
 ]);
@@ -76,7 +79,7 @@ export default {
     }
 
     if (!isAllowedOrigin) {
-      return jsonResponse({ error: 'Origin not allowed' }, 403, origin || 'https://autoduel.de');
+      return jsonResponse({ error: 'Origin not allowed' }, 403, origin || 'https://diebestenautos.de');
     }
 
     const rawText = await request.text();
@@ -178,7 +181,7 @@ export default {
         headers: {
           'Authorization': `Bearer ${env.GITHUB_TOKEN}`,
           'Accept': 'application/vnd.github+json',
-          'User-Agent': 'AutoDuel-CarRequest-Worker',
+          'User-Agent': 'DieBestenAutos-CarRequest-Worker',
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({

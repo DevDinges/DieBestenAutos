@@ -558,7 +558,7 @@ function initWeightEqualizerMenu() {
 // ============================================================================
 // CAR REQUEST MODAL (DSGVO-Clean, Rate-Limited -> Cloudflare Worker)
 // ============================================================================
-const CAR_REQUEST_ENDPOINT = 'https://autoduel-car-request.dev-danieldinges.workers.dev/';
+const CAR_REQUEST_ENDPOINT = 'https://diebestenautos-car-request.dev-danieldinges.workers.dev/';
 const CAR_REQUEST_RATE_KEY = 'autoduel_car_request_timestamps';
 const CAR_REQUEST_MAX_PER_HOUR = 3;
 const CAR_REQUEST_MIN_FILL_MS = 2500;
