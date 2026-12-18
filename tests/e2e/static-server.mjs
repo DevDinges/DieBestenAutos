@@ -18,6 +18,9 @@ const MIME_TYPES = {
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8'
 };
@@ -25,13 +28,17 @@ const MIME_TYPES = {
 export function createStaticServer() {
   const server = http.createServer((req, res) => {
     const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-    const relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
-    const fullPath = path.resolve(ROOT_DIR, relPath);
+    const relBase = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+    let fullPath = path.resolve(ROOT_DIR, relBase);
 
     if (!fullPath.startsWith(ROOT_DIR)) {
       res.writeHead(403, { Connection: 'close' });
       res.end('Forbidden');
       return;
+    }
+
+    if (fs.existsSync(fullPath) && fs.statSync(fullPath).isDirectory()) {
+      fullPath = path.join(fullPath, 'index.html');
     }
 
     fs.readFile(fullPath, (err, data) => {

@@ -250,6 +250,8 @@ UI_TRANSLATIONS.ru = {
   homeUpcomingMystery: 'МОБИЛЬНАЯ ВЕРСИЯ',
   homeUpcomingMysterySub: 'Мобильная версия (V2.0) и...',
   navRanking: 'Топ-10',
+  footerCatalog: 'Все авто',
+  footerTop10: 'Топ-10',
   footerImpressum: 'Импрессум (Impressum)',
   footerPrivacy: 'Конфиденциальность',
   rankingTitle: 'ТОП-10 РЕЙТИНГ',

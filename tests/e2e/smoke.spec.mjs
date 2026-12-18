@@ -230,3 +230,74 @@ test('searching "ea888" in showroom matches all VAG EA888 models', async ({ page
   ]);
   expect(errors).toEqual([]);
 });
+
+test('homepage marquee splits unique popularity ranks odd-left / even-right with proper loading', async ({
+  page
+}) => {
+  const errors = trackPageErrors(page);
+  await page.goto('/index.html');
+
+  const leftSets = page.locator('#home-marquee-left .home-marquee-set');
+  const rightSets = page.locator('#home-marquee-right .home-marquee-set');
+  await expect(leftSets).toHaveCount(2);
+  await expect(rightSets).toHaveCount(2);
+
+  const leftNames = await leftSets.first().locator('.home-marquee-name').allTextContents();
+  const rightNames = await rightSets.first().locator('.home-marquee-name').allTextContents();
+
+  expect(leftNames).toHaveLength(14);
+  expect(rightNames).toHaveLength(13);
+  expect(leftNames.slice(-3).reverse()).toEqual([
+    'VW Golf VII',
+    'Mercedes C-Class',
+    'Škoda Octavia IV'
+  ]);
+  expect(leftNames[0]).toBe('Honda Jazz (GD)');
+  expect(rightNames.slice(0, 3)).toEqual(['Audi A3 (8V)', 'VW Golf VII GTI / R', 'Audi A3 (8P)']);
+
+  const leftAnchor = await page.locator('#home-marquee-left').evaluate((el) => {
+    const track = el.querySelector('.home-marquee-track');
+    return {
+      alignItems: getComputedStyle(el).alignItems,
+      marqueeBottom: Math.round(el.getBoundingClientRect().bottom),
+      trackBottom: Math.round(track.getBoundingClientRect().bottom)
+    };
+  });
+  expect(['flex-end', 'flow-end']).toContain(leftAnchor.alignItems);
+  expect(Math.abs(leftAnchor.trackBottom - leftAnchor.marqueeBottom)).toBeLessThanOrEqual(2);
+
+  const leftSet = new Set(leftNames);
+  expect(rightNames.filter((name) => leftSet.has(name))).toEqual([]);
+
+  const readLoadAttrs = (imgs) =>
+    imgs.map((img) => ({ fp: img.getAttribute('fetchpriority'), ld: img.getAttribute('loading') }));
+
+  const leftFirstLoad = await leftSets
+    .nth(0)
+    .locator('.home-marquee-thumb')
+    .evaluateAll(readLoadAttrs);
+  const leftRepeatLoad = await leftSets
+    .nth(1)
+    .locator('.home-marquee-thumb')
+    .evaluateAll(readLoadAttrs);
+
+  expect(leftRepeatLoad.slice(-5).every((a) => a.fp === 'high' && !a.ld)).toBe(true);
+  expect(leftRepeatLoad.slice(-8, -5).every((a) => !a.ld && !a.fp)).toBe(true);
+  expect(leftRepeatLoad.slice(0, -8).every((a) => a.ld === 'lazy' && !a.fp)).toBe(true);
+  expect(leftFirstLoad.every((a) => a.ld === 'lazy' && !a.fp)).toBe(true);
+
+  const rightFirstLoad = await rightSets
+    .nth(0)
+    .locator('.home-marquee-thumb')
+    .evaluateAll(readLoadAttrs);
+  const rightRepeatLoad = await rightSets
+    .nth(1)
+    .locator('.home-marquee-thumb')
+    .evaluateAll(readLoadAttrs);
+
+  expect(rightFirstLoad.slice(0, 5).every((a) => a.fp === 'high' && !a.ld)).toBe(true);
+  expect(rightFirstLoad.slice(5).every((a) => a.ld === 'lazy' && !a.fp)).toBe(true);
+  expect(rightRepeatLoad.every((a) => a.ld === 'lazy' && !a.fp)).toBe(true);
+
+  expect(errors).toEqual([]);
+});

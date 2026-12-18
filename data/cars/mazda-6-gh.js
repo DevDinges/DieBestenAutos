@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '12',
     carType: 'sedan',
     gridOrder: 12,
-    popularity: 12,
+    popularity: 19,
     gridLabel: 'Mazda 6',
     yearMake: '2008-2012 MAZDA',
     shortTitle: 'MAZDA 6 (GH)',

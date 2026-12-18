@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '25',
     carType: 'hatchback',
     gridOrder: 25,
-    popularity: 9,
+    popularity: 7,
     gridLabel: 'SEAT Leon III (5F)',
     yearMake: '2012-2020 SEAT',
     shortTitle: 'LEON III (5F)',

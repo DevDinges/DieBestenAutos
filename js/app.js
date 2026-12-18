@@ -75,6 +75,8 @@ function applyArenaModalTranslations(ui) {
   setElAriaLabel('dossier-nav-prev', ui.ariaPrevDossier);
   setElAriaLabel('dossier-nav-next', ui.ariaNextDossier);
   setElAriaLabel('engine-picker-close-btn', ui.closeBtn);
+  setElText('footer-catalog-link', ui.footerCatalog);
+  setElText('footer-top10-link', ui.footerTop10);
   setElText('footer-impressum-link', ui.footerImpressum);
   setElText('footer-privacy-link', ui.footerPrivacy);
   setElText('index-classes-btn-label', ui.indexClassesBtn);
@@ -564,7 +566,7 @@ function closeAllMenusAndModals(skipHistory = false) {
 
 function initGarageDoorIntro(onComplete) {
   const door = document.getElementById('garage-door-intro');
-  if (!door) {
+  if (!door || door.classList.contains('is-complete')) {
     if (typeof onComplete === 'function') onComplete();
     return;
   }
@@ -866,8 +868,78 @@ function initMobileWarning() {
   }
 }
 
+function resolveHashCar(rawId) {
+  try {
+    return getBaseCarById(normalizeCarId(decodeURIComponent(String(rawId || '').trim())));
+  } catch {
+    return null;
+  }
+}
+
+function dismissIntroImmediately() {
+  const door = document.getElementById('garage-door-intro');
+  if (door) door.classList.add('is-complete');
+}
+
+function applyHashEntityRoute(rawHash) {
+  if (rawHash.startsWith('vehicle/')) {
+    const base = resolveHashCar(rawHash.slice(8));
+    if (!base) return false;
+    ensureVehiclesLoaded([base.id]);
+    syncVehicleSelectionState(base, null, null);
+    isHomeView = isRankingView = smashPickerForceOpen = false;
+    isVehicleView = true;
+    return true;
+  }
+  if (rawHash.startsWith('duel/')) {
+    const base = resolveHashCar(rawHash.slice(5));
+    if (!base) return false;
+    ensureVehiclesLoaded([base.id]);
+    selectedLeftId = base.id;
+    selectedLeftEngineId = base.defaultEngineId || null;
+    selectedLeftGearboxId = null;
+    isHomeView = isVehicleView = isRankingView = false;
+    smashPickerForceOpen = true;
+    return true;
+  }
+  if (rawHash.startsWith('compare/')) {
+    const [rawA, rawB] = rawHash.slice(8).split('+');
+    const c1 = resolveHashCar(rawA);
+    const c2 = resolveHashCar(rawB);
+    if (!c1 || !c2 || c1.id === c2.id) return false;
+    ensureVehiclesLoaded([c1.id, c2.id]);
+    selectedLeftId = c1.id;
+    selectedLeftEngineId = c1.defaultEngineId || null;
+    selectedRightId = c2.id;
+    selectedRightEngineId = c2.defaultEngineId || null;
+    selectedLeftGearboxId = selectedRightGearboxId = null;
+    isHomeView = isVehicleView = isRankingView = smashPickerForceOpen = false;
+    return true;
+  }
+  return false;
+}
+
+function applyInitialHashRoute() {
+  const rawHash = String(window.location.hash || '')
+    .replace(/^#/, '')
+    .trim();
+  if (!rawHash || rawHash === 'home') return;
+  let matched = false;
+  if (rawHash === 'showroom') {
+    isHomeView = false;
+    smashPickerForceOpen = matched = true;
+  } else if (rawHash === 'top10') {
+    isHomeView = false;
+    isRankingView = matched = true;
+  } else {
+    matched = applyHashEntityRoute(rawHash);
+  }
+  if (matched) dismissIntroImmediately();
+}
+
 function initAutoDuel() {
   initMobileWarning();
+  applyInitialHashRoute();
   initGarageDoorIntro(() => {
     if (isMobileOrTabletVisitor()) openMobileWarningModal();
   });

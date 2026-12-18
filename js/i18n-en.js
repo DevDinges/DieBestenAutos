@@ -253,6 +253,8 @@ const UI_TRANSLATIONS = {
     homeUpcomingMystery: 'MOBILE OPTIMIZATION',
     homeUpcomingMysterySub: 'Mobile optimization (V2.0) and...',
     navRanking: 'Top 10',
+    footerCatalog: 'All Cars',
+    footerTop10: 'Top 10',
     footerImpressum: 'Legal Notice (Impressum)',
     footerPrivacy: 'Privacy Policy',
     rankingTitle: 'TOP 10 RANKING',

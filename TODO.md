@@ -65,7 +65,7 @@ Use the `GEMINI.md` Pre-Execution Gate (assumptions / questions / plan) before s
 - [ ] **Homepage Split Vehicle Stages:** Rework the Homepage box to split into separate vehicle stages — one for used cars, one for new cars, and one for enthusiasts (per new box).
 - [ ] **Used vs. New Car 5-Category Lists:** List the 5 categories on the used-car stage selection (right) and design a modified set of 5 categories for the new-car stage (left).
 - [ ] **Enthusiast-Car Showdown:** Dedicated enthusiast/performance car duel mode (left racing-red homepage box).
-- [ ] **Homepage Marquee — Popularity Ordering:** Tweak the marquee so it uses the most popular cars from top to bottom, keeping odd-ranked cars on the left and even-ranked cars on the right to avoid duplications.
+- [x] **Homepage Marquee — Popularity Ordering:** Tweak the marquee so it uses the most popular cars from top to bottom, keeping odd-ranked cars on the left and even-ranked cars on the right to avoid duplications.
 
 ---
 

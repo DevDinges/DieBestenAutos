@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '19',
     carType: 'sedan',
     gridOrder: 19,
-    popularity: 6,
+    popularity: 8,
     gridLabel: 'Škoda Superb IV',
     yearMake: '2023-2026 ŠKODA',
     shortTitle: 'SUPERB IV (3Y)',

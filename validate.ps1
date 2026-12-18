@@ -1,4 +1,4 @@
-param(
+﻿param(
   [switch]$Quiet
 )
 
@@ -327,7 +327,8 @@ public static class JsInDepthValidator {
         HashSet<string> validTechKeys,
         HashSet<string> globalBuyerFitKeys,
         Dictionary<string, string> numberOwners,
-        Dictionary<int, string> gridOrderOwners
+        Dictionary<int, string> gridOrderOwners,
+        Dictionary<int, string> popularityOwners
     ) {
         var errs = new List<string>();
         int idx = carSource.IndexOf("registerAutoDuelVehicle", StringComparison.Ordinal);
@@ -355,6 +356,15 @@ public static class JsInDepthValidator {
             errs.Add(cid + ": duplicate roster.gridOrder " + gridOrd + " (already used by " + gridOrderOwners[gridOrd] + ")");
         } else {
             gridOrderOwners[gridOrd] = cid;
+        }
+
+        int popRank;
+        if (!roster.ContainsKey("popularity") || !int.TryParse(roster["popularity"].Trim(), out popRank) || popRank <= 0) {
+            errs.Add(cid + ": invalid roster.popularity");
+        } else if (popularityOwners.ContainsKey(popRank)) {
+            errs.Add(cid + ": duplicate roster.popularity " + popRank + " (already used by " + popularityOwners[popRank] + ")");
+        } else {
+            popularityOwners[popRank] = cid;
         }
 
         string carType = roster.ContainsKey("carType") ? Unquote(roster["carType"]) : "";
@@ -776,6 +786,7 @@ try {
     './js/schema-glossary.js',
     './js/state-hydration.js',
     './js/scoring-and-format.js',
+    './js/home-landing.js',
     './js/home-catalog.js',
     './js/page-tour.js',
     './js/duel-dossier-data.js',
@@ -1093,6 +1104,7 @@ try {
 
   $numberOwners = New-Object 'System.Collections.Generic.Dictionary[string,string]' ([System.StringComparer]::Ordinal)
   $gridOrderOwners = New-Object 'System.Collections.Generic.Dictionary[int,string]'
+  $popularityOwners = New-Object 'System.Collections.Generic.Dictionary[int,string]'
   [JsInDepthValidator]::CountFullCarSchemaChecks = 0
   $deepSchemaFailCount = 0
 
@@ -1136,7 +1148,7 @@ try {
       foreach ($ie in $inDepthErrs) {
         Add-Fail "InDepth schema: $ie"
       }
-      $fullErrs = [JsInDepthValidator]::CheckFullCarSchema($carRaw, $cid, $specRowKeys, $subStatKeys, $validAtTokens, $validTechKeys, $globalBfKeys, $numberOwners, $gridOrderOwners)
+      $fullErrs = [JsInDepthValidator]::CheckFullCarSchema($carRaw, $cid, $specRowKeys, $subStatKeys, $validAtTokens, $validTechKeys, $globalBfKeys, $numberOwners, $gridOrderOwners, $popularityOwners)
       foreach ($fe in $fullErrs) {
         Add-Fail "Car schema v2: $fe"
         $deepSchemaFailCount++
@@ -1193,7 +1205,8 @@ try {
     foreach ($te in [JsInDepthValidator]::Check($tplRaw, '_template')) { $tplErrs.Add($te) }
     $tplNumOwners = New-Object 'System.Collections.Generic.Dictionary[string,string]'
     $tplGridOwners = New-Object 'System.Collections.Generic.Dictionary[int,string]'
-    foreach ($tfe in [JsInDepthValidator]::CheckFullCarSchema($tplRaw, '<brand>-<model>-<chassis>', $specRowKeys, $subStatKeys, $validAtTokens, $validTechKeys, $globalBfKeys, $tplNumOwners, $tplGridOwners)) { $tplErrs.Add($tfe) }
+    $tplPopOwners = New-Object 'System.Collections.Generic.Dictionary[int,string]'
+    foreach ($tfe in [JsInDepthValidator]::CheckFullCarSchema($tplRaw, '<brand>-<model>-<chassis>', $specRowKeys, $subStatKeys, $validAtTokens, $validTechKeys, $globalBfKeys, $tplNumOwners, $tplGridOwners, $tplPopOwners)) { $tplErrs.Add($tfe) }
     if ($tplErrs.Count -gt 0) {
       foreach ($te in $tplErrs) { Add-Fail "Template _template.js schema drift: $te" }
     } else {

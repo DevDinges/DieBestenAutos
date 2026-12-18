@@ -257,6 +257,8 @@ UI_TRANSLATIONS.de = {
   homeUpcomingMystery: 'MOBILE-OPTIMIERUNG',
   homeUpcomingMysterySub: 'Mobile-Optimierung (V2.0) und...',
   navRanking: 'Top 10',
+  footerCatalog: 'Alle Autos',
+  footerTop10: 'Top 10',
   footerImpressum: 'Impressum',
   footerPrivacy: 'Datenschutz',
   rankingTitle: 'TOP-10-RANKING',

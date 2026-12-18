@@ -17,7 +17,7 @@ Any file split or rename **must** update `index.html`, `validate.ps1` (`$cssModu
 4. `css/popovers-hud.css`, `css/modal-dossier.css`, `css/modal-equalizer.css`, `css/modals-popovers.css` — Index class popover, lightbox, engineering dossier & buyer-fit modals, weight equalizer, car request modal.
 5. `css/vehicle-hero.css`, `css/vehicle-tabs.css`, `css/vehicle-reliability-costs.css`, `css/vehicle-market-ratings.css`, `css/vehicle-trims-specs.css` — Single-car `#vehicle-stage` hero, paint switcher, 7-tab in-depth views, trims, specs & tuning table.
 6. `css/top10-ranking.css`, `css/top10-list.css` — `#ranking-stage` podium cards, filter/budget bar, ranking table.
-*(Standalone legal pages `impressum.html` / `datenschutz.html` load `css/tokens-base.css` + `css/legal-pages.css`.)*
+*(Standalone legal pages `impressum.html` / `datenschutz.html` load `css/tokens-base.css` + `css/legal-pages.css`; generated static SEO pages `autos/`, `autos/<id>/`, `top-10/` load `css/tokens-base.css` + `css/seo-pages.css`.)*
 
 ### JS Load Order (`index.html`)
 1. `data/manifest.js` & `data/enthusiast-manifest.js` — Auto-generated lightweight `CAR_ROSTER` stubs, legacy ID maps, angle/date metadata.
@@ -25,7 +25,7 @@ Any file split or rename **must** update `index.html`, `validate.ps1` (`$cssModu
 3. `js/schema-pillars.js` & `js/schema-enthusiast.js` — Canonical pillar weights (`STAT_PILLARS`, `ENTHUSIAST_STAT_PILLARS`), spec row schemas, `SHARED_BUYER_FIT_CARDS`, `CAR_TYPE_ORDER`.
 4. `js/schema-specs.js`, `js/schema-dossier-presets.js`, `js/schema-dossier-presets-ext.js`, `js/schema-glossary.js` — `SPEC_TOKENS`, `DOSSIER_TECH_LABELS`, `SPEC_DOSSIER_PRESETS`, `SPEC_ROW_HINTS`, `SPEC_VALUE_GLOSSARY`.
 5. `js/state-hydration.js` & `js/scoring-and-format.js` — App state, lazy car/engine hydration, weighted pillar & Forza Index scoring, comparison helpers, price/depreciation math.
-6. `js/home-catalog.js` & `js/page-tour.js` — Home marquee, Smash picker grid, search/filter/sort, page tour spotlight.
+6. `js/home-landing.js`, `js/home-catalog.js` & `js/page-tour.js` — Home landing & marquee, Smash picker grid, search/filter/sort, page tour spotlight.
 7. `js/duel-dossier-data.js`, `js/duel-arena.js`, `js/duel-dossier-modal.js` — Dossier & shared depreciation/buyer-fit builders, 3-column fused console, dossier modal & 4-way arrow-key navigation.
 8. `js/vehicle-hero.js`, `js/vehicle-specs-trims.js`, `js/vehicle-tabs.js` — Single-car `#vehicle-stage` hero, angle orbit, paint swatches, specs/trims/tuning & 7-tab in-depth views.
 9. `js/top10-data.js` & `js/top10-ranking.js` — `#ranking-stage` board collection, budget/fuel filters, podium & list rendering.

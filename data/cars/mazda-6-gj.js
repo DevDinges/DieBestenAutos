@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '22',
     carType: 'sedan',
     gridOrder: 22,
-    popularity: 10,
+    popularity: 15,
     gridLabel: 'Mazda 6 (GJ/GL)',
     yearMake: '2013-2023 MAZDA',
     shortTitle: 'MAZDA 6 WAGON (GJ/GL)',
