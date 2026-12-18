@@ -13,7 +13,7 @@ registerAutoDuelVehicle({
     rarityClass: 'rarity-dependable',
     drivetrain: 'RWD',
     image: 'assets/mercedes-c-class-w204.webp',
-    defaultEngineId: 'c220-cdi-om651',
+    defaultEngineId: 'c220-cdi-om646',
     sharedBuyerFit: {
       cards: {
         w204CabinQuality: {
@@ -6463,12 +6463,12 @@ registerAutoDuelVehicle({
         engineBadge: 'C 350 CGI V6 • 292 HP',
         engineSubLabel: {
           en: '3.5L V6 DI M272 (10/2008–02/2011) • 7G-Tronic • 365 Nm',
-          de: '3.5L Schichtlade-V6 M272 (10/2008–02/2011) • 7G-Tronic • 365 Nm',
+          de: '3.5L V6-Direkteinspritzer M272 (10/2008–02/2011) • 7G-Tronic • 365 Nm',
           ru: '3.5 V6 CGI M272 (10/2008–02/2011) • 7G-Tronic • 365 Н·м'
         },
         rarityLabel: {
           en: 'HIGH-TECH V6 SLEEPER',
-          de: 'SELTENER SCHICHTLADE-V6',
+          de: 'SELTENER V6-DIREKTEINSPRITZER',
           ru: 'РЕДКИЙ ТЕХНОЛОГИЧНЫЙ V6'
         },
         originalMsrp: {
@@ -6625,7 +6625,7 @@ registerAutoDuelVehicle({
                 ]
               },
               de: {
-                headline: '292-PS-Schichtlade-V6— spürbar schneller und sparsamer, aber teure Injektortechnik',
+                headline: '292-PS-V6-Direkteinspritzer — spürbar schneller und sparsamer, aber teure Injektortechnik',
                 strengths: [
                   'Da erst ab 10/2008 gebaut, besitzen alle C 350 CGI das gehärtete Kettenrad.',
                   'Dank Mager-Schichtladung rund Durstig (9,6 L/100km) bei 292 PS.',
@@ -8868,7 +8868,7 @@ registerAutoDuelVehicle({
         ],
         buyerFitGroup: 'om646-diesel',
         dossierGroup: 'diesel-conv-auto',
-        isDefault: false,
+        isDefault: true,
         fuelType: 'diesel',
         hp: 170,
         shortTitle: 'C 220 CDI (OM646)',
@@ -9352,7 +9352,7 @@ registerAutoDuelVehicle({
         ],
         buyerFitGroup: 'om651-diesel',
         dossierGroup: 'diesel-7g',
-        isDefault: true,
+        isDefault: false,
         fuelType: 'diesel',
         hp: 170,
         shortTitle: 'C 220 CDI (OM651)',
@@ -11708,11 +11708,11 @@ registerAutoDuelVehicle({
   ],
   engineDates: {},
   inDepth: {
-    defaultEngineId: 'c220-cdi-om651',
+    defaultEngineId: 'c220-cdi-om646',
     defaultGroupKey: 'cdi-4cyl',
     verdict: {
       en: 'The Mercedes-Benz C-Class (W204) delivers **solid German engineering**, combining **rear-wheel-drive balance** and long-distance refinement with far better durability than its W203 predecessor. Post-2011 facelift models lift cabin materials, steering feel, and efficiency noticeably. In **C220 CDI (OM651)** guise it eats motorway miles effortlessly while keeping fuel consumption remarkably modest.\n\nOn the flip side, single-row timing-chain **M271 Evo CGI** turbo petrols and **corroded rear subframes** require a sharp pre-purchase inspection. Rear legroom is tighter than front-drive rivals, and OEM parts and servicing carry a premium badge markup. Buy a **facelift car with verified subframe** condition and documented servicing for an enduring, classy daily driver.',
-      de: 'Die Mercedes-Benz C-Klasse (W204) bietet **solide deutsche Ingenieurskunst** und verbindet souveräne **Hinterradantriebs-Balance** mit deutlich besserer Haltbarkeit als der Vorgänger W203. Besonders die Facelift-Modelle ab 2011 heben Innenraumqualität, Effizienz und Anmutung spürbar an. Als **C220 CDI (OM651)** bewältigt sie hohe Autobahn-Laufleistungen mühelos und bleibt dabei erfreulich sparsam.\n\nAuf der anderen Seite verlangen die CGI-Turbobenziner (**M271 Evo**) eine genaue Kontrolle der Steuerkette, und grundsätzlich gehört der **Hinterachsträger auf Rost** geprüft. Im Fond fällt der Platz knapper aus als bei Fronttrieblern, und Ersatzteile sowie Werkstattkosten tragen den typischen Premium-Aufschlag. Mit **geprüftem Facelift-Modell** und sauberer Wartungshistorie bleibt der W204 eine stilvolle Bank.',
+      de: 'Die Mercedes-Benz C-Klasse (W204) bietet **solide deutsche Ingenieurskunst** und verbindet souveräne **Hinterradantriebs-Balance** mit deutlich besserer Haltbarkeit als der Vorgänger W203. Besonders die Facelift-Modelle ab 2011 heben Innenraumqualität, Effizienz und Anmutung spürbar an. Als **C220 CDI (OM651)** bewältigt sie hohe Autobahn-Laufleistungen mühelos und bleibt dabei erfreulich sparsam.\n\nAuf der anderen Seite verlangen die CGI-Turbobenziner (**M271 Evo**) eine genaue Kontrolle der Steuerkette, und grundsätzlich gehört der **Hinterachsträger auf Rost** geprüft. Im Fond fällt der Platz knapper aus als bei Fronttrieblern, und Ersatzteile sowie Werkstattkosten tragen den typischen Premium-Aufschlag. Mit **geprüftem Facelift-Modell** und sauberer Wartungshistorie bleibt der W204 ein zeitloser und souveräner Begleiter.',
       ru: 'Mercedes-Benz C-Class (W204) ощущается монолитным, **по-настоящему крепким автомобилем** с благородной **заднеприводной управляемостью** и гораздо более высокой надёжностью, чем у W203. Рестайлинг с 2011 года ощутимо улучшил отделку салона и экономичность. В версии **C220 CDI (OM651)** он легко переносит большие трассовые пробеги при скромном расходе топлива.\n\nС другой стороны, у бензиновых турбомоторов **M271 Evo CGI** важно тщательно проверять цепь ГРМ, а у всех машин — **состояние заднего подрамника** на коррозию. Задний ряд теснее, чем у переднеприводных одноклассников, а оригинальные запчасти недёшевы. **Ухоженный рестайлинг** с живым подрамником станет статусным и выносливым автомобилем на каждый день.'
     },
     engineCosts: {

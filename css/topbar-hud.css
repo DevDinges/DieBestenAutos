@@ -242,7 +242,6 @@
 
 @media (width <= 1100px) {
   .door-silhouette {
-    top: 28%;
     width: clamp(180px, 34vw, 280px);
   }
 
@@ -262,10 +261,12 @@
 }
 
 .door-wordmark {
-  position: relative;
+  position: absolute;
+  top: 36%;
   z-index: 4;
+  transform: translateY(-50%);
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 6.2vw, 6.4rem);
+  font-size: clamp(1.35rem, min(5.4vw, 8.2vh), 5.6rem);
   font-weight: 800;
   font-style: italic;
   letter-spacing: 0.055em;
@@ -275,6 +276,7 @@
 }
 
 .door-wordmark-left {
+  right: 0;
   padding-right: clamp(12px, 2vw, 26px);
   color: #f4f7fc;
   text-shadow:
@@ -283,6 +285,7 @@
 }
 
 .door-wordmark-right {
+  left: 0;
   padding-left: clamp(12px, 2vw, 26px);
   color: #f4f7fc;
   text-shadow:
@@ -295,6 +298,10 @@
   text-shadow:
     0 4px 24px rgb(0 0 0 / 85%),
     0 0 32px rgb(204 246 0 / 34%);
+}
+
+.door-wordmark .home-hero-tld-dot {
+  color: inherit;
 }
 
 .door-center-seam {

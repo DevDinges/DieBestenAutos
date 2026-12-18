@@ -31,22 +31,27 @@ function getShowroomTourSteps(ui) {
   const firstCard = cards[0] || null;
   const secondCard = cards[1] || firstCard;
   if (!firstCard || cards.length < 2) return [];
-  const firstInspect = firstCard.querySelector('.catalog-inspect-pill');
+  const firstDuelBtn =
+    firstCard.querySelector('.catalog-duel-pill') ||
+    firstCard.querySelector('.catalog-inspect-pill');
+  const secondDuelBtn =
+    secondCard.querySelector('.catalog-duel-pill') ||
+    secondCard.querySelector('.catalog-inspect-pill');
   return [
     {
       el: firstCard,
-      title: ui.tourStep1Title || 'Select a Car',
-      body: ui.tourStep1Body || 'Click any vehicle card to lock in your first contender (C1).'
+      title: ui.tourStep1Title || 'Open In-Depth View',
+      body: ui.tourStep1Body || 'Click any vehicle card to explore all details.'
     },
     {
-      el: secondCard,
-      title: ui.tourStep2Title || 'Select a Contender',
-      body: ui.tourStep2Body || 'Select a Contender. The duel will begin shortly.'
+      el: firstDuelBtn || firstCard,
+      title: ui.tourStep2Title || 'Select First Car (C1)',
+      body: ui.tourStep2Body || 'Click "Duel" in the bottom right to lock in C1.'
     },
     {
-      el: firstInspect || firstCard,
-      title: ui.tourStep3Title || 'Open In-Depth View',
-      body: ui.tourStep3Body || 'You can also open the in-depth view here.'
+      el: secondDuelBtn || secondCard,
+      title: ui.tourStep3Title || 'Select Opponent (C2) & Start Duel',
+      body: ui.tourStep3Body || 'Click "Duel" on a second car to pick C2 and start the duel.'
     }
   ];
 }

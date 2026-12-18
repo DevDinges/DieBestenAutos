@@ -94,10 +94,45 @@
   text-transform: uppercase;
 }
 
+.smash-hint-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .smash-hint {
   font-size: 0.78rem;
   letter-spacing: 0.04em;
   color: var(--text-muted);
+}
+
+.smash-pick-cancel-btn {
+  padding: 2px 9px;
+  border-radius: 2px;
+  border: 1px solid var(--topbar-border-subtle);
+  background: var(--control-bg);
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease,
+    color 0.14s ease;
+}
+
+.smash-pick-cancel-btn:hover {
+  border-color: var(--loss-red);
+  background: rgb(239 68 68 / 18%);
+  color: #fff;
+}
+
+html[data-theme='light'] .smash-pick-cancel-btn:hover {
+  color: var(--loss-red);
 }
 
 .smash-slots-bar {

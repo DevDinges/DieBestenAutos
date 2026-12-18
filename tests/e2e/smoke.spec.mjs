@@ -47,9 +47,9 @@ test('pick C1 + C2 in showroom and open dossier with 4-way arrow-key navigation'
   const cards = page.locator('#smash-car-grid .smash-car-tile');
   await expect(cards.first()).toBeVisible();
 
-  // Pick C1 and C2
-  await cards.nth(0).click();
-  await cards.nth(1).click();
+  // Pick C1 and C2 via bottom-right Duel pill
+  await cards.nth(0).locator('.catalog-duel-pill').click();
+  await cards.nth(1).locator('.catalog-duel-pill').click();
 
   // Wait for 3-column Duel Arena to settle and render stats
   await expect(page.locator('#stats-center .fused-pillar-cluster')).toHaveCount(5, {
@@ -96,9 +96,9 @@ test('open Vehicle / Inspect view and switch tabs', async ({ page }) => {
   await page.goto('/index.html');
 
   await page.click('#home-start-btn');
-  const inspectBtn = page.locator('#smash-car-grid .catalog-inspect-pill').first();
-  await expect(inspectBtn).toBeVisible();
-  await inspectBtn.click();
+  const firstCard = page.locator('#smash-car-grid .smash-car-tile').first();
+  await expect(firstCard).toBeVisible();
+  await firstCard.click();
 
   await expect(page.locator('#vehicle-stage')).toBeVisible();
   await expect(page.locator('#vehicle-hero')).not.toBeEmpty();
@@ -112,6 +112,15 @@ test('open Vehicle / Inspect view and switch tabs', async ({ page }) => {
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
   const nextPanel = await page.locator('#vehicle-tab-panel').innerHTML();
   expect(nextPanel).not.toBe(initialPanel);
+
+  // "+ Mit Gegner vergleichen" enters direct-pick mode where card click picks C2 & launches duel
+  await page.click('#vehicle-compare-cta');
+  await expect(page.locator('#smash-picker-stage')).toBeVisible();
+  await expect(page.locator('#smash-pick-cancel-btn')).toBeVisible();
+  await page.locator('#smash-car-grid .smash-car-tile').nth(1).click();
+  await expect(page.locator('#stats-center .fused-pillar-cluster')).toHaveCount(5, {
+    timeout: 10000
+  });
   expect(errors).toEqual([]);
 });
 
@@ -153,5 +162,71 @@ test('open Top-10 Ranking page and verify entries render', async ({ page }) => {
   await expect(page.locator('#ranking-stage .ranking-podium-card').first()).toBeVisible({
     timeout: 15000
   });
+  expect(errors).toEqual([]);
+});
+
+test('select C1 in showroom, open another car Detailansicht, and launch duel via compare CTA', async ({
+  page
+}) => {
+  const errors = trackPageErrors(page);
+  await page.addInitScript(TOUR_KEYS_SCRIPT);
+  await page.goto('/index.html');
+
+  await page.click('#home-start-btn');
+  const cards = page.locator('#smash-car-grid .smash-car-tile');
+  await expect(cards.first()).toBeVisible();
+
+  // Select card 0 as C1 via Duel pill
+  await cards.nth(0).locator('.catalog-duel-pill').click();
+  await expect(cards.nth(0)).toHaveClass(/selected-p1/);
+
+  // Open card 1 Detailansicht
+  await cards.nth(1).click();
+  await expect(page.locator('#vehicle-stage')).toBeVisible();
+
+  const compareCta = page.locator('#vehicle-compare-cta');
+  await expect(compareCta).toContainText(/Gegen .+ vergleichen/);
+  await compareCta.click();
+
+  await expect(page.locator('#stats-center .fused-pillar-cluster')).toHaveCount(5, {
+    timeout: 10000
+  });
+  expect(errors).toEqual([]);
+});
+
+test('searching "seat" in showroom shows SEAT Leon and excludes VW Golf GTI', async ({ page }) => {
+  const errors = trackPageErrors(page);
+  await page.addInitScript(TOUR_KEYS_SCRIPT);
+  await page.goto('/index.html');
+
+  await page.click('#home-start-btn');
+  await page.fill('#catalog-search', 'seat');
+
+  const cards = page.locator('#smash-car-grid .smash-car-tile');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toHaveAttribute('data-smash-car-id', 'seat-leon-5f');
+  expect(errors).toEqual([]);
+});
+
+test('searching "ea888" in showroom matches all VAG EA888 models', async ({ page }) => {
+  const errors = trackPageErrors(page);
+  await page.addInitScript(TOUR_KEYS_SCRIPT);
+  await page.goto('/index.html');
+
+  await page.click('#home-start-btn');
+  await page.fill('#catalog-search', 'ea888');
+
+  const ids = await page
+    .locator('#smash-car-grid .smash-car-tile')
+    .evaluateAll((els) => els.map((el) => el.getAttribute('data-smash-car-id')).sort());
+  expect(ids).toEqual([
+    'audi-a3-8p',
+    'audi-a3-8v',
+    'cupra-leon-kl',
+    'seat-leon-5f',
+    'skoda-octavia-nx',
+    'skoda-superb-3y',
+    'vw-golf-gti-5g'
+  ]);
   expect(errors).toEqual([]);
 });

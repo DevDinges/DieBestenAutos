@@ -13,7 +13,7 @@ registerAutoDuelVehicle({
     rarityClass: 'rarity-common',
     drivetrain: 'FWD',
     image: 'assets/kia-sportage-sl.webp',
-    defaultEngineId: '1.6-gdi',
+    defaultEngineId: '2.0-crdi-136',
     sharedBuyerFit: {
       cards: {
         sportageStyleSpace: {
@@ -1544,7 +1544,7 @@ registerAutoDuelVehicle({
         gearboxes: [{ id: '6-mt-sc', isDefault: true }],
         buyerFitGroup: 'na-petrol-fwd',
         dossierGroup: 'petrol-6mt',
-        isDefault: true,
+        isDefault: false,
         fuelType: 'petrol',
         hp: 135,
         drivetrain: 'FWD',
@@ -3319,7 +3319,7 @@ registerAutoDuelVehicle({
         ],
         buyerFitGroup: 'diesel-awd',
         dossierGroup: 'diesel-conv-auto',
-        isDefault: false,
+        isDefault: true,
         fuelType: 'diesel',
         hp: 136,
         drivetrain: 'AWD',
@@ -4327,7 +4327,7 @@ registerAutoDuelVehicle({
   ],
   engineDates: {},
   inDepth: {
-    defaultEngineId: '1.6-gdi',
+    defaultEngineId: '2.0-crdi-136',
     defaultGroupKey: 'petrol-16',
     verdict: {
       en: 'The third-generation Kia Sportage (SL) won buyers over with **crisp styling**, generous standard equipment, and straightforward physical ergonomics at an approachable used price. Cabin space is comfortable for four adults with an **upright seating position** and a practical boot for family errands. In everyday use, the **1.6 GDI and 1.7 CRDi** keep insurance and servicing sensibly low, while the 2.0 CRDi adds stronger motorway torque.\n\nOn the downside, the **ride feels firm** over sharp bumps and petrol variants get thirsty in stop-and-go city traffic. All-wheel-drive models have known drivetrain problems, and the **2.0 GDI should be avoided** due to engine-wear risks. Choose a well-kept **1.6 GDI or 1.7 CRDi FWD** if you want a sharp-looking family crossover without premium servicing bills.',

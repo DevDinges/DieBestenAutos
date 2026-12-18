@@ -13,7 +13,7 @@ registerAutoDuelVehicle({
     rarityClass: 'rarity-dependable',
     drivetrain: 'FWD',
     image: 'assets/ford-mondeo-ba7.webp',
-    defaultEngineId: '1.6-ecoboost',
+    defaultEngineId: '2.0-tdci',
     sharedSpecs: {
       rustProtection: '@rustGood',
       suspensionWear: '@suspMultiLink',
@@ -1775,7 +1775,7 @@ registerAutoDuelVehicle({
         buyerFitOverrides: {
           skip: ['mondeoLongParking', 'mondeoEcoBoostCare', 'mondeoInteriorAge', 'mondeoRearArchCheck']
         },
-        isDefault: true,
+        isDefault: false,
         fuelType: 'petrol',
         hp: 160,
         shortTitle: 'MONDEO 1.6 ECOBOOST',
@@ -6108,7 +6108,7 @@ registerAutoDuelVehicle({
         },
         dossierGroup: 'diesel-6mt',
         buyerFitGroup: 'diesel',
-        isDefault: false,
+        isDefault: true,
         fuelType: 'diesel',
         hp: 115,
         shortTitle: 'MONDEO 2.0 TDCi',
@@ -7085,7 +7085,7 @@ registerAutoDuelVehicle({
     '2.0-ecoboost-240': '09/2010–12/2014'
   },
   inDepth: {
-    defaultEngineId: '1.6-ecoboost',
+    defaultEngineId: '2.0-tdci',
     defaultGroupKey: 'petrol-ecoboost',
     verdict: {
       en: 'The Ford Mondeo (BA7 / Mk4) delivers **exceptional cabin space**, composed motorway stability, and **sharper steering** than almost any rival in its price bracket. On the used market it punches far above its asking price, especially in cavernous five-door hatchback or estate form. Long-distance comfort and suspension poise make it a **genuinely effortless family cruiser**.\n\nHowever, engine and gearbox choice makes or breaks ownership: the **2.0 TDCi diesel** and 2.0 Duratec petrol are stout, whereas early EcoBoost petrols and **Powershift dual-clutch gearboxes** can trigger steep repair bills. Interior plastics on pre-facelift cars show their age, and heavy diesel front ends wear suspension bushes faster on poor roads. Pick a **late 2.0 TDCi manual** and you get executive-class comfort for compact-car money.',

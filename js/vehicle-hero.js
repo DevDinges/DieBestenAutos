@@ -42,6 +42,7 @@ function openVehicleView(carId, engineId = null, gearboxId = null) {
   isRankingView = false;
   isVehicleView = true;
   smashPickerForceOpen = false;
+  smashDuelPickMode = false;
 
   const vehicleStage = document.getElementById('vehicle-stage');
   if (vehicleStage) vehicleStage.scrollTop = 0;
@@ -376,7 +377,30 @@ function buildVehiclePaintBlockHtml(paints, activePaint, ui) {
   `;
 }
 
+function getVehicleCompareContext(carId) {
+  if (selectedLeftId && !selectedRightId && selectedLeftId !== carId) {
+    return { mode: 'fill-p2', opponent: getBaseCarById(selectedLeftId) };
+  }
+  if (!selectedLeftId && selectedRightId && selectedRightId !== carId) {
+    return { mode: 'fill-p1', opponent: getBaseCarById(selectedRightId) };
+  }
+  if (!selectedLeftId && selectedRightId === carId) {
+    return { mode: 'pick-p1', opponent: null };
+  }
+  return { mode: 'pick-p2', opponent: null };
+}
+
+function getVehicleCompareLabel(carId, ui) {
+  const { opponent } = getVehicleCompareContext(carId);
+  if (!opponent) return ui.compareCta;
+  return (ui.compareAgainstCta || '⚔ Compare vs. {car}').replace(
+    '{car}',
+    getSmashGridLabel(opponent)
+  );
+}
+
 function buildVehicleHeroMarkup(baseCar, car, gallery, paints, idx, ui) {
+  const compareCtaLabel = getVehicleCompareLabel(car.id, ui);
   const activeSlide = gallery[vehicleViewAngleIdx] || gallery[0];
   const activePaint = paints[vehicleViewPaintIdx] || paints[0];
   const perkText = car.perkLabel ? car.perkLabel[currentLang] || car.perkLabel.en : '';
@@ -446,7 +470,7 @@ function buildVehicleHeroMarkup(baseCar, car, gallery, paints, idx, ui) {
         </div>
       </div>
       <div class="vehicle-rail-cta-stack">
-        <button type="button" class="vehicle-btn-contender" id="vehicle-compare-cta">${ui.compareCta}</button>
+        <button type="button" class="vehicle-btn-contender" id="vehicle-compare-cta">${compareCtaLabel}</button>
         ${(baseCar.engines || []).length > 1 ? `<button type="button" class="vehicle-btn-engines" id="vehicle-compare-engines-cta">${ui.compareEnginesBtn}</button>` : ''}
       </div>
     </aside>
@@ -546,25 +570,60 @@ function bindVehiclePaintControls(paints, ui) {
   });
 }
 
+function launchVehicleDuelFromContext(car, mode) {
+  if (mode === 'fill-p2') {
+    selectedRightId = car.id;
+    selectedRightEngineId = car.selectedEngineId;
+    selectedRightGearboxId = car.selectedGearboxId;
+  } else {
+    selectedLeftId = car.id;
+    selectedLeftEngineId = car.selectedEngineId;
+    selectedLeftGearboxId = car.selectedGearboxId;
+  }
+  isHomeView = false;
+  isVehicleView = false;
+  isRankingView = false;
+  smashPickerForceOpen = false;
+  smashDuelPickMode = false;
+  runDuelEntranceSequence({ fromSmashPicker: false });
+}
+
+function openVehicleDirectPick(car, mode) {
+  if (mode === 'pick-p1') {
+    selectedRightEngineId = car.selectedEngineId;
+    selectedRightGearboxId = car.selectedGearboxId;
+    activeRosterTarget = 'p1';
+  } else {
+    selectedLeftId = car.id;
+    selectedLeftEngineId = car.selectedEngineId;
+    selectedLeftGearboxId = car.selectedGearboxId;
+    selectedRightId = null;
+    selectedRightEngineId = null;
+    selectedRightGearboxId = null;
+    activeRosterTarget = 'p2';
+  }
+  isHomeView = false;
+  isVehicleView = false;
+  isRankingView = false;
+  smashPickerForceOpen = true;
+  smashDuelPickMode = true;
+  const smashStage = document.getElementById('smash-picker-stage');
+  if (smashStage) smashStage.scrollTop = 0;
+  updateArena();
+}
+
 function bindVehicleCtaButtons(car) {
   const compareBtn = document.getElementById('vehicle-compare-cta');
   if (compareBtn) {
     compareBtn.addEventListener('click', () => {
+      const { mode } = getVehicleCompareContext(car.id);
       cancelDuelTransition();
       closeAllMenusAndModals(true);
-      selectedLeftId = car.id;
-      selectedLeftEngineId = car.selectedEngineId;
-      selectedLeftGearboxId = car.selectedGearboxId;
-      selectedRightId = null;
-      selectedRightEngineId = null;
-      selectedRightGearboxId = null;
-      activeRosterTarget = 'p2';
-      isHomeView = false;
-      isVehicleView = false;
-      smashPickerForceOpen = true;
-      const smashStage = document.getElementById('smash-picker-stage');
-      if (smashStage) smashStage.scrollTop = 0;
-      updateArena();
+      if (mode === 'fill-p2' || mode === 'fill-p1') {
+        launchVehicleDuelFromContext(car, mode);
+      } else {
+        openVehicleDirectPick(car, mode);
+      }
     });
   }
 

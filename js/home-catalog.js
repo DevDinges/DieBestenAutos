@@ -30,36 +30,22 @@ function renderHomeDevBanner() {
   const ui = t();
   const tooltipEl = document.getElementById('home-version-tooltip');
   if (!tooltipEl) return;
-
-  if (latestRepoCommit && latestRepoCommit.title) {
-    const formattedDate = formatHomeDevCommitDate(
-      latestRepoCommit.dateIso || HOME_DEV_FALLBACK_DATE_ISO
-    );
-    const metaLabel = formattedDate
-      ? `${ui.homeDevLatestLabel} (${formattedDate}):`
-      : `${ui.homeDevLatestLabel}:`;
-    const safeTitle = escapeHtmlAttr(latestRepoCommit.title);
-    tooltipEl.innerHTML = `
-      <span class="home-dev-commit-meta">${escapeHtmlAttr(metaLabel)}</span>
-      <span class="home-dev-commit-title">&ldquo;${safeTitle}&rdquo;</span>
-    `;
-  } else {
-    const fallbackDate = formatHomeDevCommitDate(HOME_DEV_FALLBACK_DATE_ISO);
-    const fallbackMeta = fallbackDate
-      ? `${ui.homeDevLatestLabel} (${fallbackDate}):`
-      : `${ui.homeDevLatestLabel}:`;
-    tooltipEl.innerHTML = `
-      <span class="home-dev-commit-meta">${escapeHtmlAttr(fallbackMeta)}</span>
-      <span class="home-dev-commit-title">${escapeHtmlAttr(ui.homeDevChangelog)}</span>
-    `;
-  }
+  const hasCommit = Boolean(latestRepoCommit && latestRepoCommit.title);
+  const formattedDate = formatHomeDevCommitDate(
+    (hasCommit && latestRepoCommit.dateIso) || HOME_DEV_FALLBACK_DATE_ISO
+  );
+  const metaLabel = formattedDate
+    ? `${ui.homeDevLatestLabel} (${formattedDate}):`
+    : `${ui.homeDevLatestLabel}:`;
+  const titleHtml = hasCommit
+    ? `&ldquo;${escapeHtmlAttr(latestRepoCommit.title)}&rdquo;`
+    : escapeHtmlAttr(ui.homeDevChangelog);
+  tooltipEl.innerHTML = `<span class="home-dev-commit-meta">${escapeHtmlAttr(metaLabel)}</span><span class="home-dev-commit-title">${titleHtml}</span>`;
 }
 
 function readCachedHomeDevCommit() {
   try {
-    const rawCache = localStorage.getItem(HOME_DEV_COMMIT_CACHE_KEY);
-    if (!rawCache) return false;
-    const parsed = JSON.parse(rawCache);
+    const parsed = JSON.parse(localStorage.getItem(HOME_DEV_COMMIT_CACHE_KEY) || 'null');
     if (!parsed || !parsed.title) return false;
     latestRepoCommit = {
       title: String(parsed.title),
@@ -163,15 +149,10 @@ function renderHomeCopyAndPillars(ui) {
 
   const pillarsStrip = document.getElementById('home-pillars-strip');
   if (pillarsStrip) {
-    pillarsStrip.innerHTML = STAT_PILLARS.map((p) => {
-      const label = p.label[currentLang] || p.label.en;
-      return `
-        <div class="home-pillar-chip">
-          <span class="home-pillar-chip-icon">${PILLAR_ICONS[p.id] || ''}</span>
-          <span class="home-pillar-chip-label">${p.number}. ${label}</span>
-        </div>
-      `;
-    }).join('');
+    pillarsStrip.innerHTML = STAT_PILLARS.map(
+      (p) =>
+        `<div class="home-pillar-chip"><span class="home-pillar-chip-icon">${PILLAR_ICONS[p.id] || ''}</span><span class="home-pillar-chip-label">${p.number}. ${p.label[currentLang] || p.label.en}</span></div>`
+    ).join('');
   }
 }
 
@@ -235,16 +216,10 @@ function renderHomeLanding() {
       (a.popularity ?? a.gridOrder ?? Number(a.number)) -
       (b.popularity ?? b.gridOrder ?? Number(b.number))
   );
-  populateMarqueeWing(
-    document.getElementById('home-marquee-left'),
-    orderedCars.filter((_, i) => i % 2 === 0),
-    false
-  );
-  populateMarqueeWing(
-    document.getElementById('home-marquee-right'),
-    orderedCars.filter((_, i) => i % 2 === 1),
-    true
-  );
+  const leftCars = orderedCars.filter((_, i) => i % 2 === 0);
+  const rightCars = orderedCars.filter((_, i) => i % 2 === 1);
+  populateMarqueeWing(document.getElementById('home-marquee-left'), leftCars, false);
+  populateMarqueeWing(document.getElementById('home-marquee-right'), rightCars, true);
 }
 
 // Update Static HUD Text for Current Language
@@ -333,11 +308,8 @@ function getCatalogBrands() {
     if (!label) return;
     const key = label.toLowerCase();
     const existing = counts.get(key);
-    if (existing) {
-      existing.count += 1;
-    } else {
-      counts.set(key, { key, label, count: 1 });
-    }
+    if (existing) existing.count += 1;
+    else counts.set(key, { key, label, count: 1 });
   });
   return Array.from(counts.values()).sort((a, b) => a.label.localeCompare(b.label));
 }
@@ -354,32 +326,29 @@ function renderBrandDropdown() {
   if (curEl) curEl.textContent = active ? active.label : ui.brandAll;
   if (!menuEl) return;
 
-  const totalCount = getActiveRoster().length;
-  const options = [{ key: 'all', label: ui.brandAll, count: totalCount }].concat(brands);
-
+  const options = [{ key: 'all', label: ui.brandAll, count: getActiveRoster().length }].concat(
+    brands
+  );
   menuEl.innerHTML = options
     .map(
-      (b) => `
-        <button type="button" class="sort-custom-option brand-custom-option ${catalogBrand === b.key ? 'selected' : ''}" data-brand-val="${escapeHtmlAttr(b.key)}">
-          <span>${escapeHtmlAttr(b.label)}</span>
-          <span class="brand-option-count">${b.count}</span>
-        </button>
-      `
+      (b) =>
+        `<button type="button" class="sort-custom-option brand-custom-option ${catalogBrand === b.key ? 'selected' : ''}" data-brand-val="${escapeHtmlAttr(b.key)}"><span>${escapeHtmlAttr(b.label)}</span><span class="brand-option-count">${b.count}</span></button>`
     )
     .join('');
 
-  menuEl.querySelectorAll('[data-brand-val]').forEach((btn) => {
+  menuEl.querySelectorAll('[data-brand-val]').forEach((btn) =>
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       catalogBrand = btn.getAttribute('data-brand-val') || 'all';
-      const wrap = document.getElementById('catalog-brand-dropdown');
-      const trig = document.getElementById('catalog-brand-trigger');
-      if (wrap) wrap.classList.remove('open');
-      if (trig) trig.setAttribute('aria-expanded', 'false');
+      toggleDropdownMenu(
+        document.getElementById('catalog-brand-dropdown'),
+        document.getElementById('catalog-brand-trigger'),
+        false
+      );
       renderBrandDropdown();
       renderSmashPicker();
-    });
-  });
+    })
+  );
 }
 
 function syncFilterPillsScrollFades() {
@@ -396,26 +365,22 @@ function renderCatalogFilters() {
   const ui = t();
   const container = document.getElementById('catalog-filter-pills');
   if (!container) return;
-
   const types = [{ key: 'all', label: ui.filterAll }].concat(
     getActiveCarTypeOrder().map((k) => ({ key: k, label: getCarTypeLabel(k) }))
   );
-
   container.innerHTML = types
     .map(
       (item) =>
         `<button type="button" class="filter-pill-btn ${catalogFilter === item.key ? 'active' : ''}" data-filter="${item.key}">${item.label}</button>`
     )
     .join('');
-
-  container.querySelectorAll('[data-filter]').forEach((btn) => {
+  container.querySelectorAll('[data-filter]').forEach((btn) =>
     btn.addEventListener('click', () => {
       catalogFilter = btn.getAttribute('data-filter') || 'all';
       renderCatalogFilters();
       renderSmashPicker();
-    });
-  });
-
+    })
+  );
   requestAnimationFrame(syncFilterPillsScrollFades);
 }
 
@@ -430,30 +395,28 @@ function renderSortDropdown() {
     { val: 'name-asc', label: ui.sortName }
   ];
   const active = options.find((o) => o.val === catalogSort) || options[0];
-  const curEl = document.getElementById('catalog-sort-current');
+  setTextById('catalog-sort-current', active.label);
   const menuEl = document.getElementById('catalog-sort-menu');
-  if (curEl) curEl.textContent = active.label;
   if (!menuEl) return;
-
   menuEl.innerHTML = options
     .map(
       (o) =>
         `<button type="button" class="sort-custom-option ${o.val === catalogSort ? 'selected' : ''}" data-sort-val="${o.val}">${o.label}</button>`
     )
     .join('');
-
-  menuEl.querySelectorAll('[data-sort-val]').forEach((btn) => {
+  menuEl.querySelectorAll('[data-sort-val]').forEach((btn) =>
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       catalogSort = btn.getAttribute('data-sort-val') || 'popularity';
-      const wrap = document.getElementById('catalog-sort-dropdown');
-      const trig = document.getElementById('catalog-sort-trigger');
-      if (wrap) wrap.classList.remove('open');
-      if (trig) trig.setAttribute('aria-expanded', 'false');
+      toggleDropdownMenu(
+        document.getElementById('catalog-sort-dropdown'),
+        document.getElementById('catalog-sort-trigger'),
+        false
+      );
       renderSortDropdown();
       renderSmashPicker();
-    });
-  });
+    })
+  );
 }
 
 let searchHelpPinned = false;
@@ -542,7 +505,7 @@ function renderSearchHelpPopover() {
 }
 
 const ENGINE_BRAND_STRIP_RE =
-  /\b(?:bmw|volvo|psa|renault|mercedes(?:-benz)?|audi|toyota|honda|ford|peugeot|citro[eë]n|mazda|kia|hyundai|vw|volkswagen|skoda|škoda|seat|opel|vauxhall|nissan|subaru|suzuki|fiat|alfa(?:\s+romeo)?|porsche|lexus|mini|mitsubishi|chrysler|chevrolet|jaguar|land\s+rover|saab|dacia)\b/gi;
+  /\b(?:bmw|volvo|psa|renault|mercedes(?:-benz)?|audi|toyota|honda|ford|peugeot|citro[eë]n|mazda|kia|hyundai|vw|volkswagen|skoda|škoda|seat|opel|vauxhall|nissan|subaru|suzuki|fiat|alfa(?:\s+romeo)?|porsche|lexus|mini|mitsubishi|chrysler|chevrolet|jaguar|land\s+rover|saab|dacia|\d*-?seater)\b/gi;
 
 function escapeSearchRegex(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -567,14 +530,17 @@ function normalizeCatalogQueryStr(rawQuery) {
     .replace(/(\d+(?:-\d+)?\+?)\s*(hp|ps|л\.с\.|лс|€|eur)(?=\s|$)/gi, '$1$2');
 }
 
+function getEngineCodeSearchText(eng, pickTxt) {
+  if (eng.engineCodeSearch) return eng.engineCodeSearch;
+  const specs = eng.subStats?.powertrainDurability?.specBreakdown?.engineName?.specs;
+  const entry = Array.isArray(specs) ? specs.find((s) => s.k === 'engineCode') : null;
+  return entry ? pickTxt(entry.v) : '';
+}
+
 function buildEngineSearchHay(baseCar, eng, fuelLabels) {
   const cat = getEngineCategory(eng);
-  const subEn = eng.engineSubLabel?.en
-    ? eng.engineSubLabel.en.replace(ENGINE_BRAND_STRIP_RE, ' ')
-    : '';
-  const subCur = eng.engineSubLabel?.[currentLang]
-    ? eng.engineSubLabel[currentLang].replace(ENGINE_BRAND_STRIP_RE, ' ')
-    : '';
+  const subEn = (eng.engineSubLabel?.en || '').replace(ENGINE_BRAND_STRIP_RE, ' ');
+  const subCur = (eng.engineSubLabel?.[currentLang] || '').replace(ENGINE_BRAND_STRIP_RE, ' ');
   const pickTxt = (v) =>
     !v ? '' : typeof v === 'string' ? v : `${v.en || ''} ${v[currentLang] || ''}`;
   const gbSearch =
@@ -586,7 +552,8 @@ function buildEngineSearchHay(baseCar, eng, fuelLabels) {
           })
           .join(' ')
       : eng.gearboxSearch || '';
-  return `${eng.engineBadge || ''} ${eng.fullName || ''} ${eng.fuelType || ''} ${fuelLabels[cat] || ''} ${eng.drivetrain || ''} ${subEn} ${subCur} ${gbSearch}`.toLowerCase();
+  const engCode = getEngineCodeSearchText(eng, pickTxt).replace(ENGINE_BRAND_STRIP_RE, ' ');
+  return `${eng.engineBadge || ''} ${eng.fullName || ''} ${eng.fuelType || ''} ${fuelLabels[cat] || ''} ${eng.drivetrain || ''} ${subEn} ${subCur} ${gbSearch} ${engCode}`.toLowerCase();
 }
 
 function testNumericCmp(actual, op, val) {
@@ -801,6 +768,15 @@ function initCatalogControls() {
     toggleDropdownMenu(brandWrap, brandTrigger, false);
   });
 
+  const pickCancelBtn = document.getElementById('smash-pick-cancel-btn');
+  if (pickCancelBtn) {
+    pickCancelBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      smashDuelPickMode = false;
+      renderSmashPicker();
+    });
+  }
+
   const filterPills = document.getElementById('catalog-filter-pills');
   if (filterPills) {
     filterPills.addEventListener('scroll', syncFilterPillsScrollFades, { passive: true });
@@ -820,19 +796,18 @@ function initCatalogControls() {
 }
 
 function syncVehicleViewAfterSlotClear(slot, prevLeftId, prevRightId) {
-  const resetVehicle =
+  const reset =
     slot === 'both' ||
     (slot === 'p1' && vehicleViewCarId === prevLeftId) ||
     (slot === 'p2' && vehicleViewCarId === prevRightId);
-  if (!resetVehicle) return;
+  if (!reset) return;
   vehicleViewCarId = selectedLeftId || selectedRightId || null;
-  const useLeft = Boolean(selectedLeftId);
-  vehicleViewEngineId = useLeft
+  vehicleViewEngineId = selectedLeftId
     ? selectedLeftEngineId
     : selectedRightId
       ? selectedRightEngineId
       : null;
-  vehicleViewGearboxId = useLeft
+  vehicleViewGearboxId = selectedLeftId
     ? selectedLeftGearboxId
     : selectedRightId
       ? selectedRightGearboxId
@@ -859,12 +834,28 @@ function clearSmashSlotSelection(slot) {
   updateArena();
 }
 
-function renderSmashHeaderAndSlots(ui, slotsBar) {
+function updateSmashModeHeaderCopy(ui, bothSelected) {
   const titleEl = document.getElementById('smash-title');
   const hintEl = document.getElementById('smash-hint');
-  const bothSelected = Boolean(selectedLeftId && selectedRightId);
+  const cancelBtn = document.getElementById('smash-pick-cancel-btn');
+  if (smashDuelPickMode) {
+    if (titleEl) {
+      titleEl.textContent = activeRosterTarget === 'p2' ? ui.smashPickC2Title : ui.smashPickC1Title;
+    }
+    if (hintEl) hintEl.textContent = ui.smashDirectPickHint;
+    if (cancelBtn) {
+      cancelBtn.textContent = ui.smashPickCancel;
+      cancelBtn.hidden = false;
+    }
+    return;
+  }
   if (titleEl) titleEl.textContent = ui.smashTitle;
   if (hintEl) hintEl.textContent = bothSelected ? ui.smashReadyHint : ui.smashPickingHint;
+  if (cancelBtn) cancelBtn.hidden = true;
+}
+
+function renderSmashHeaderAndSlots(ui, slotsBar) {
+  updateSmashModeHeaderCopy(ui, Boolean(selectedLeftId && selectedRightId));
 
   const smashWeightsBtn = document.getElementById('smash-weights-cta-btn');
   const smashWeightsTitle = document.getElementById('smash-weights-cta-title');
@@ -880,13 +871,8 @@ function renderSmashHeaderAndSlots(ui, slotsBar) {
 
   const leftBase = selectedLeftId ? getBaseCarById(selectedLeftId) : null;
   const rightBase = selectedRightId ? getBaseCarById(selectedRightId) : null;
-  const buildSlot = (slot, tag, base) => `
-    <div class="smash-slot-pill slot-${slot} ${activeRosterTarget === slot ? 'is-target' : ''}" data-slot="${slot}" role="button" tabindex="0">
-      <span class="smash-slot-tag ${slot}">${tag}</span>
-      <span>${base ? getSmashGridLabel(base) : ui.chooseCarPlaceholder}</span>
-      ${base ? `<button type="button" class="smash-slot-clear" data-clear-slot="${slot}" title="${ui.smashClearSlot}">✕</button>` : ''}
-    </div>
-  `;
+  const buildSlot = (slot, tag, base) =>
+    `<div class="smash-slot-pill slot-${slot} ${activeRosterTarget === slot ? 'is-target' : ''}" data-slot="${slot}" role="button" tabindex="0"><span class="smash-slot-tag ${slot}">${tag}</span><span>${base ? getSmashGridLabel(base) : ui.chooseCarPlaceholder}</span>${base ? `<button type="button" class="smash-slot-clear" data-clear-slot="${slot}" title="${ui.smashClearSlot}">✕</button>` : ''}</div>`;
   slotsBar.innerHTML = `${buildSlot('p1', 'C1', leftBase)}${buildSlot('p2', 'C2', rightBase)}`;
 
   slotsBar.querySelectorAll('.smash-slot-pill').forEach((pill) => {
@@ -975,6 +961,13 @@ function getSmashTileSelectionMeta(carId) {
   return { stateClass, clearTarget, badgesHtml };
 }
 
+function buildSmashActionPillHtml(baseCar, label, ui) {
+  if (smashDuelPickMode) {
+    return `<button type="button" class="catalog-inspect-pill" data-inspect-car="${baseCar.id}" aria-label="${escapeHtmlAttr(`${ui.inspectCardBtn}: ${label}`)}"><span aria-hidden="true">⤢</span> ${ui.inspectCardBtn}</button>`;
+  }
+  return `<button type="button" class="catalog-inspect-pill catalog-duel-pill" data-duel-car="${baseCar.id}" aria-label="${escapeHtmlAttr(`${ui.duelCardBtn}: ${label}`)}"><span aria-hidden="true">⚔</span> ${ui.duelCardBtn}</button>`;
+}
+
 function buildSmashCarTileHtml({ baseCar, idx, medianUsedNum, usedPriceRange }, ui) {
   const { stateClass, clearTarget, badgesHtml } = getSmashTileSelectionMeta(baseCar.id);
   const mirrorClass = (baseCar.imageFacing || 'right') === 'left' ? 'mirrored-car' : '';
@@ -995,7 +988,7 @@ function buildSmashCarTileHtml({ baseCar, idx, medianUsedNum, usedPriceRange }, 
         ${badgesHtml}
         ${clearTarget ? `<button type="button" class="smash-tile-clear" data-clear-slot="${clearTarget}" title="${ui.smashClearSlot}" aria-label="${ui.smashClearSlot}">✕</button>` : ''}
         ${buildSmashFuelDotsHtml(baseCar, ui)}
-        <button type="button" class="catalog-inspect-pill" data-inspect-car="${baseCar.id}" aria-label="${escapeHtmlAttr(`${ui.inspectCardBtn}: ${label}`)}"><span aria-hidden="true">⤢</span> ${ui.inspectCardBtn}</button>
+        ${buildSmashActionPillHtml(baseCar, label, ui)}
       </div>
       <div class="catalog-card-body">
         <span class="card-watermark" aria-hidden="true">#${baseCar.number}</span>
@@ -1038,6 +1031,7 @@ function selectSmashTileCar(chosenId) {
   }
 
   cancelDuelTransition();
+  smashDuelPickMode = false;
   if (selectedLeftId && selectedRightId) {
     if (!wasBothSelected) {
       runDuelEntranceSequence({ fromSmashPicker: true });
@@ -1049,28 +1043,29 @@ function selectSmashTileCar(chosenId) {
 }
 
 function wireSmashGridEvents(gridEl) {
-  gridEl.querySelectorAll('[data-clear-slot]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      clearSmashSlotSelection(btn.getAttribute('data-clear-slot'));
-    });
-  });
-  gridEl.querySelectorAll('[data-inspect-car]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openVehicleView(btn.getAttribute('data-inspect-car'));
-    });
-  });
+  const bindAttrClick = (attr, fn) => {
+    gridEl.querySelectorAll(`[${attr}]`).forEach((btn) =>
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fn(btn.getAttribute(attr));
+      })
+    );
+  };
+  bindAttrClick('data-clear-slot', clearSmashSlotSelection);
+  bindAttrClick('data-inspect-car', openVehicleView);
+  bindAttrClick('data-duel-car', selectSmashTileCar);
   gridEl.querySelectorAll('.smash-car-tile').forEach((tile) => {
     const id = tile.getAttribute('data-smash-car-id');
-    const isChildBtn = (target) => target.closest('[data-clear-slot], [data-inspect-car]');
+    const isChildBtn = (target) =>
+      target.closest('[data-clear-slot], [data-inspect-car], [data-duel-car]');
+    const activateTile = () => (smashDuelPickMode ? selectSmashTileCar(id) : openVehicleView(id));
     tile.addEventListener('click', (e) => {
-      if (!isChildBtn(e.target)) selectSmashTileCar(id);
+      if (!isChildBtn(e.target)) activateTile();
     });
     tile.addEventListener('keydown', (e) => {
       if (!isChildBtn(e.target) && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
-        selectSmashTileCar(id);
+        activateTile();
       }
     });
   });
@@ -1084,6 +1079,7 @@ function renderSmashPicker() {
 
   if (activeRosterTarget !== 'p1' && activeRosterTarget !== 'p2') activeRosterTarget = 'p1';
   gridEl.classList.toggle('target-p2', activeRosterTarget === 'p2');
+  gridEl.classList.toggle('is-duel-pick-mode', Boolean(smashDuelPickMode));
   renderSmashHeaderAndSlots(ui, slotsBar);
 
   const items = getFilteredSortedCatalogItems();
@@ -1093,5 +1089,5 @@ function renderSmashPicker() {
   }
   gridEl.innerHTML = items.map((item) => buildSmashCarTileHtml(item, ui)).join('');
   wireSmashGridEvents(gridEl);
-  maybeStartShowroomTour();
+  if (!smashDuelPickMode) maybeStartShowroomTour();
 }

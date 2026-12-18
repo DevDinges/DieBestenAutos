@@ -14,7 +14,7 @@ registerAutoDuelVehicle({
     rarityLabel: { en: 'FLAGSHIP', de: 'FLAGGSCHIFF', ru: 'ФЛАГМАН' },
     drivetrain: 'FWD',
     image: 'assets/skoda-superb-3y.webp',
-    defaultEngineId: '1.5-tsi-iv-204',
+    defaultEngineId: '2.0-tsi-204',
 
     sharedSpecs: {
       rustProtection: '@rustVeryGood',
@@ -587,7 +587,7 @@ registerAutoDuelVehicle({
         gearboxes: [{ id: 'dq400e-6dsg', isDefault: true }],
         buyerFitGroup: 'phev-iv',
         dossierGroup: 'standard-chassis',
-        isDefault: true,
+        isDefault: false,
         fuelType: 'hybrid',
         hp: 204,
         drivetrain: 'FWD',
@@ -1063,7 +1063,7 @@ registerAutoDuelVehicle({
         gearboxes: [{ id: 'dq381-7dsg-fwd', isDefault: true }],
         buyerFitGroup: 'tsi-204',
         dossierGroup: 'standard-chassis',
-        isDefault: false,
+        isDefault: true,
         fuelType: 'petrol',
         hp: 204,
         drivetrain: 'FWD',
@@ -1766,7 +1766,7 @@ registerAutoDuelVehicle({
     '2.0-tdi-193-4x4': '11/2023–Present'
   },
   inDepth: {
-    defaultEngineId: '1.5-tsi-iv-204',
+    defaultEngineId: '2.0-tsi-204',
     defaultGroupKey: 'phev-iv',
     verdict: {
       en: 'The **Škoda Superb IV Combi (3Y)** is the undisputed **value-and-space flagship** of Europe\'s non-luxury estate market, pairing a cavernous **690 L boot** and chauffeur-grade rear legroom with physical **Smart Dials** and a crisp **13-inch MIB4** screen. Its **1.5 TSI iV (204 HP)** plug-in hybrid sets a new benchmark with a **25.7 kWh battery** good for **85–100 km of electric commuting** and **50 kW DC fast charging**.\n\nBuyers who cannot plug in at home should opt for the **2.0 TDI (150 HP or 193 HP 4x4)** for effortless **1,200+ km** autobahn range, or the **2.0 TSI 265 4x4** for **5.7 s** grand-touring pace. Choose **Selection** or **Laurin & Klement** with **DCC Pro** adaptive dampers for near-executive luxury at mainstream running costs.',

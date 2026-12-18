@@ -11,7 +11,7 @@ Its purpose is to give the user a quick, intuitive and reliable comparison of tw
 - **Showroom Contender Grid:** Instant search across make, model, engine code, gearbox type (`Automatic` / `Manual` / `DSG` / `e-CVT`), HP/price/year ranges, and powertrain attributes, paired with body-type filter pills, sort modes, lineup-average (`Ø`) index badges, and quick `C1`/`C2` lock-in or single-car `Inspect`.
 - **3-Column Fused Compare Arena:** Side-by-side contender viewports (`Car 1` | `Fused Center Console` | `Car 2`) with dedicated Engine and `Manual` / `Automatic` Gearbox selectors covering `5` pillars, `19` sub-ratings, and `40` technical spec rows — including same-model engine duels.
 - **Priority Equalizer & Weighted Pillars (`0.25×`–`2.0×`):** Intra-pillar weights reflect real ownership stakes (e.g., Engine `45%` & Gearbox `25%` inside Reliability; Maintenance/Repair `35%` & Fuel `30%` inside Running Costs), while interactive pillar sliders dynamically recalculate the exact `1×` weighted 5-pillar average (`0.0–10.0`) and `F` to `S+` index classes.
-- **Single-Car Vehicle Stage:** 5-angle interactive turntable (`Front`, `Front-Side`, `Side`, `Side-Rear`, `Rear`), `5–12` OEM factory paint slider, Engine & Gearbox selectors (`218` engines across `26` models), and a **7-Tab In-Depth Ownership Dossier** (`Overview & Verdict`, `5-Pillar Rating`, `Technical Specs`, `Trims & Interior`, `Reliability & Issues`, `Running Costs`, `Market & Pricing`).
+- **Single-Car Vehicle Stage:** 5-angle interactive turntable (`Front`, `Front-Side`, `Side`, `Side-Rear`, `Rear`), `5–12` OEM factory paint slider, Engine & Gearbox selectors (`219` engines across `27` models), and a **7-Tab In-Depth Ownership Dossier** (`Overview & Verdict`, `5-Pillar Rating`, `Technical Specs`, `Trims & Interior`, `Reliability & Issues`, `Running Costs`, `Market & Pricing`).
 - **Engineering Dossiers & Market Curves (`€`):** 4-way keyboard-navigable datasheets (`↑`/`↓` across 19 sub-ratings, `←`/`→` switching `C1`/`C2`), `Before You Buy` checklists, `0–250,000 km` service roadmaps, `routine`/`critical` repair guides, Buyer Fit cards, and interactive MSRP-to-used depreciation curves.
 - **Trilingual & Dual Studio Themes:** Seamless switching across **English (`EN`)**, **German (`DE`)**, and **Russian (`RU`)**, styled in `Dark` and `Light` themes with fluid `clamp(...)` viewport scaling.
 
@@ -47,7 +47,7 @@ flowchart LR
 
 ---
 
-## Included Vehicle Roster (26 Models • 218 Engines • 130 Studio WebPs + 26 Thumbs)
+## Included Vehicle Roster (27 Models • 219 Engines • 135 Studio WebPs + 27 Thumbs)
 
 | # | Model | Body Type | Powertrains Covered |
 | :--- | :--- | :--- | :--- |
@@ -77,6 +77,7 @@ flowchart LR
 | **24** | **2016–2024 Renault Mégane IV (BFB)** | Hatchback | `1.6 SCe`, `1.2 TCe`, `1.3 TCe (115/140/160 HP)`, `1.6 TCe 205 GT`, `1.6 E-Tech PHEV`, `1.5 dCi / Blue dCi`, `1.6 dCi (130/165 GT)` |
 | **25** | **2012–2020 SEAT Leon III (5F)** | Hatchback | `1.0 TSI`, `1.2 TSI`, `1.4 TSI / ACT`, `1.5 TSI EVO`, `1.8 / 2.0 TSI FR`, `1.4 / 1.5 TGI CNG`, `1.6 TDI`, `2.0 TDI (150/184 HP)` |
 | **26** | **2001–2008 Honda Jazz (GD)** | Subcompact | `1.2 i-DSI (78 HP)`, `1.4 i-DSI (83 HP, 5-MT / CVT-7)` |
+| **27** | **2016–2018 Ford Focus RS (Mk3)** | Hot-Hatch | `2.3 EcoBoost (350 HP, AWD, 6-MT)` |
 
 ---
 
@@ -90,6 +91,7 @@ For local development and CI quality checks (dev-only tooling, not shipped to th
 
 ## Changelog
 
+* **v1.7.1 (18.12.2026):** Added **2016–2018 Ford Focus RS (Mk3 / DYB)** in both Everyday Mode (`#27`) and Enthusiast Mode (`#04`) — Nitrous Blue Metallic (`B4`), `2.3L EcoBoost • 350 HP` (`6-MT MMT6`, active torque-vectoring AWD), 5-stage Enthusiast tuning ladder (`Stock 350 HP` → `Stage 4 550 HP`), 6 OEM paints, and 3 EU trims incl. 2018 Blue & Black / Red Edition (Quaife LSD).
 * **v1.7 (17.12.2026):** Added **2001–2008 Honda Jazz (GD)** (2004–2008 Facelift ES 5-door, Sirius Blue Metallic `B-528M`, 2 i-DSI engines, `5-MT` & `CVT-7` gearboxes, 8 OEM paints, 4 EU trims).
 * **v1.6.6 (13.12.2026):** Added **2012–2020 SEAT Leon III (5F)** (2017–2020 Facelift Xcellence 5-door, Nevada White Metallic `2Y / LS9R`, 19 non-Cupra engines 100% backed by `data/engines/vag-*.js`, 8 OEM gearboxes, 9 OEM paints, 5 EU trims), extracted 5 more shared MQB VAG engines (`vag-1.2-tsi-86`, `vag-1.5-tsi-130`, `vag-1.6-tdi-90`, `vag-1.8-tsi-180`, `vag-2.0-tsi-190-gen3b`), and tightened `/add-car` prompt-first handoff.
 * **v1.6.5 (13.12.2026):** Added **2016–2024 Renault Mégane IV (BFB)** (2020 Phase 2 Facelift Intens/Techno 5-door, Cosmos Blue `RPR`, 11 non-R.S. engines incl. GT 4Control & E-Tech PHEV, 7 OEM gearboxes, 9 OEM paints, 6 EU trims) and diacritic/apostrophe-insensitive Showroom search (`megane`, `skoda`, `ceed`).

@@ -47,11 +47,21 @@
 .smash-car-tile:hover {
   transform: translateY(-3px);
   z-index: 2;
-  border-color: var(--topbar-c1);
-  box-shadow: 0 12px 28px rgb(0 180 255 / 16%);
+  border-color: var(--topbar-lime);
+  box-shadow: 0 12px 28px rgb(204 246 0 / 14%);
 }
 
-#smash-car-grid.target-p2 .smash-car-tile:hover {
+html[data-theme='light'] .smash-car-tile:hover {
+  border-color: var(--topbar-c1);
+  box-shadow: 0 12px 28px rgb(2 132 199 / 16%);
+}
+
+#smash-car-grid.is-duel-pick-mode .smash-car-tile:hover {
+  border-color: var(--p1-accent);
+  box-shadow: 0 12px 28px rgb(0 180 255 / 18%);
+}
+
+#smash-car-grid.is-duel-pick-mode.target-p2 .smash-car-tile:hover {
   border-color: var(--p2-accent);
   box-shadow: 0 12px 28px rgb(255 140 0 / 20%);
 }
@@ -369,6 +379,26 @@ html[data-theme='light'] .forza-index-block .fib-score {
   border-color: var(--topbar-c1);
   color: var(--topbar-c1-ink);
   transform: skewX(-8deg) translateY(-1px);
+}
+
+.catalog-duel-pill {
+  border-left: 3px solid var(--p1-accent);
+}
+
+.catalog-duel-pill:hover {
+  background: var(--p1-accent);
+  border-color: var(--p1-accent);
+  color: var(--p1-badge-text);
+}
+
+#smash-car-grid.target-p2 .catalog-duel-pill {
+  border-left-color: var(--p2-accent);
+}
+
+#smash-car-grid.target-p2 .catalog-duel-pill:hover {
+  background: var(--p2-accent);
+  border-color: var(--p2-accent);
+  color: var(--p2-badge-text);
 }
 
 /* Compare Tab Left (bottom-right) & Right (bottom-left) In-Depth Pills */

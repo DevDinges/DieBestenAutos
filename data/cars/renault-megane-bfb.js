@@ -14,7 +14,7 @@ registerAutoDuelVehicle({
     rarityLabel: { en: 'STYLISH COMPACT', de: 'DESIGN-KOMPAKT', ru: 'СТИЛЬНЫЙ ХЭТЧ' },
     drivetrain: 'FWD',
     image: 'assets/renault-megane-bfb.webp',
-    defaultEngineId: '1.3-tce-140',
+    defaultEngineId: '1.6-sce-115',
 
     sharedSpecs: {
       rustProtection: '@rustGood',
@@ -1379,7 +1379,7 @@ registerAutoDuelVehicle({
         gearboxes: [{ id: '5-mt', isDefault: true }],
         buyerFitGroup: 'na-petrol',
         dossierGroup: 'bfb-chassis',
-        isDefault: false,
+        isDefault: true,
         fuelType: 'petrol',
         hp: 115,
         drivetrain: 'FWD',
@@ -2082,7 +2082,7 @@ registerAutoDuelVehicle({
         ],
         buyerFitGroup: 'tce-13',
         dossierGroup: 'bfb-chassis',
-        isDefault: true,
+        isDefault: false,
         fuelType: 'petrol',
         hp: 140,
         drivetrain: 'FWD',
@@ -3968,7 +3968,7 @@ registerAutoDuelVehicle({
     '1.6-dci-165-gt': '09/2016–08/2018'
   },
   inDepth: {
-    defaultEngineId: '1.3-tce-140',
+    defaultEngineId: '1.6-sce-115',
     defaultGroupKey: 'tce-13',
     verdict: {
       en: 'One of the **best-looking and most comfortable compact hatchbacks** of its era, pairing signature C-shaped LED lighting and plush suspension with strong value on the used market. The **2020 Phase 2 facelift** fixed the early cabin’s biggest gripe by replacing clumsy R-Link 2 touch menus with responsive **Easy Link** software and tactile rotary climate dials.\n\nWhile rear legroom trails a VW Golf VII and thick C-pillars make a reversing camera worthwhile, the powertrain choice determines ownership happiness. Strictly avoid the trouble-prone **1.2 TCe 130** and choose the Mercedes co-developed **1.3 TCe 140** (petrol sweet spot), the **1.5 dCi / Blue dCi** for long motorway commutes, or a **GT 4Control** for razor-sharp cornering agility.',

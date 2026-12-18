@@ -128,6 +128,7 @@ function initEngineSelectorMenus() {
     isRankingView = false;
     isVehicleView = false;
     smashPickerForceOpen = true;
+    smashDuelPickMode = true;
     updateArena();
   };
   const swapLeftBtn = document.getElementById('swap-car-left-btn');

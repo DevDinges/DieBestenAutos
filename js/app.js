@@ -101,6 +101,7 @@ function applyStaticTranslations() {
   if (typeof renderWeightEqualizer === 'function') renderWeightEqualizer();
   if (typeof syncTourHelpButton === 'function') syncTourHelpButton();
   applyCarRequestTranslations(ui);
+  applyMobileWarningTranslations(ui);
   renderHomeLanding();
 }
 
@@ -282,6 +283,7 @@ function restoreHistoryState(event) {
     vehicleViewGearboxId = st.vehicleViewGearboxId || null;
 
     applyRestoredViewFlags(st);
+    smashDuelPickMode = false;
     lastHistoryKey = getHistoryStateKey(getCurrentHistorySnapshot(null));
     updateArena();
   } finally {
@@ -299,6 +301,7 @@ function openRankingView() {
   isHomeView = false;
   isVehicleView = false;
   isRankingView = true;
+  smashDuelPickMode = false;
   updateArena();
 }
 
@@ -490,6 +493,7 @@ function initTopNav() {
     isRankingView = false;
     isVehicleView = false;
     smashPickerForceOpen = true;
+    smashDuelPickMode = false;
     updateArena();
   };
 
@@ -515,6 +519,7 @@ function initTopNav() {
       isRankingView = false;
       isVehicleView = false;
       smashPickerForceOpen = false;
+      smashDuelPickMode = false;
       updateArena();
     });
   }
@@ -557,14 +562,18 @@ function closeAllMenusAndModals(skipHistory = false) {
   });
 }
 
-function initGarageDoorIntro() {
+function initGarageDoorIntro(onComplete) {
   const door = document.getElementById('garage-door-intro');
-  if (!door) return;
+  if (!door) {
+    if (typeof onComplete === 'function') onComplete();
+    return;
+  }
   const prefersReduced =
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) {
     door.classList.add('is-complete');
+    if (typeof onComplete === 'function') onComplete();
     return;
   }
   let finished = false;
@@ -572,6 +581,7 @@ function initGarageDoorIntro() {
     if (finished) return;
     finished = true;
     door.classList.add('is-complete');
+    if (typeof onComplete === 'function') onComplete();
   };
   requestAnimationFrame(() => {
     door.classList.add('is-charging');
@@ -631,15 +641,24 @@ function handleGlobalKeydown(e) {
     if (handleDossierKeyNav(e)) return;
   }
   const isInput = e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName);
-  const anyModalOpen = ['stat-dossier-modal', 'engine-picker-modal', 'car-request-modal'].some(
-    isElementOpen
-  );
+  const anyModalOpen = [
+    'stat-dossier-modal',
+    'engine-picker-modal',
+    'car-request-modal',
+    'mobile-warning-modal'
+  ].some(isElementOpen);
   if (isVehicleView && !isInput && !anyModalOpen && arrowDelta) {
     e.preventDefault();
     stepVehicleAngle(arrowDelta);
     return;
   }
-  if (e.key === 'Escape') closeAllMenusAndModals();
+  if (e.key === 'Escape') {
+    if (isElementOpen('mobile-warning-modal')) {
+      dismissMobileWarningModal(true);
+      return;
+    }
+    closeAllMenusAndModals();
+  }
 }
 
 function bindHomeAndBrandHandlers() {
@@ -650,6 +669,7 @@ function bindHomeAndBrandHandlers() {
       isRankingView = false;
       isVehicleView = false;
       smashPickerForceOpen = false;
+      smashDuelPickMode = false;
       updateArena();
     });
   }
@@ -694,6 +714,7 @@ function bindHomeAndBrandHandlers() {
     selectedLeftGearboxId = null;
     selectedRightGearboxId = null;
     smashPickerForceOpen = false;
+    smashDuelPickMode = false;
     activeRosterTarget = 'p1';
     const smashStage = document.getElementById('smash-picker-stage');
     if (smashStage) smashStage.scrollTop = 0;
@@ -788,8 +809,68 @@ function bindModalAndLightboxEvents() {
   }
 }
 
+let mobileWarningBarClosed = false;
+
+function isMobileOrTabletVisitor() {
+  if (window.innerWidth <= 1024) return true;
+  if (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches)
+    return true;
+  const ua = navigator.userAgent || '';
+  if (/Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Tablet|Mobile/i.test(ua)) return true;
+  return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+}
+
+function applyMobileWarningTranslations(ui) {
+  setElText('mobile-warning-badge', ui.mobileWarnBadge);
+  setElText('mobile-warning-title', ui.mobileWarnTitle);
+  setElText('mobile-warning-text', ui.mobileWarnBody);
+  setElText('mobile-warning-cta-btn', ui.mobileWarnCta);
+  setElText('mobile-warning-bar-text', ui.mobileWarnBar);
+  setElAriaLabel('mobile-warning-close-btn', ui.mobileWarnClose);
+  setElAriaLabel('mobile-warning-bar-close-btn', ui.mobileWarnClose);
+}
+
+function openMobileWarningModal() {
+  const modal = document.getElementById('mobile-warning-modal');
+  const bar = document.getElementById('mobile-warning-bar');
+  if (!modal) return;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  if (bar) bar.hidden = true;
+}
+
+function dismissMobileWarningModal(showBar = true) {
+  const modal = document.getElementById('mobile-warning-modal');
+  if (!modal || !modal.classList.contains('open')) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  const bar = document.getElementById('mobile-warning-bar');
+  if (showBar && bar && !mobileWarningBarClosed) bar.hidden = false;
+}
+
+function initMobileWarning() {
+  const ctaBtn = document.getElementById('mobile-warning-cta-btn');
+  const closeBtn = document.getElementById('mobile-warning-close-btn');
+  const backdrop = document.getElementById('mobile-warning-backdrop');
+  const barCloseBtn = document.getElementById('mobile-warning-bar-close-btn');
+
+  if (ctaBtn) ctaBtn.addEventListener('click', () => dismissMobileWarningModal(true));
+  if (closeBtn) closeBtn.addEventListener('click', () => dismissMobileWarningModal(true));
+  if (backdrop) backdrop.addEventListener('click', () => dismissMobileWarningModal(true));
+  if (barCloseBtn) {
+    barCloseBtn.addEventListener('click', () => {
+      mobileWarningBarClosed = true;
+      const bar = document.getElementById('mobile-warning-bar');
+      if (bar) bar.hidden = true;
+    });
+  }
+}
+
 function initAutoDuel() {
-  initGarageDoorIntro();
+  initMobileWarning();
+  initGarageDoorIntro(() => {
+    if (isMobileOrTabletVisitor()) openMobileWarningModal();
+  });
   initTopNav();
   initCatalogControls();
   initHudUtilityMenus();

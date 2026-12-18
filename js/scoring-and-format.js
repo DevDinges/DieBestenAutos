@@ -358,7 +358,9 @@ function getGearboxReliabilityMeta(candidateCar, ui = {}) {
   const scoreText = score.toFixed(score === 10 ? 0 : 1);
   const entry = ENGINE_REL_TIERS.find((item) => score >= item.min);
   const isHealthy = entry.tier === 'healthy';
-  const label = ui[isHealthy ? 'gearboxRelTileLabel' : entry.labelKey] || (isHealthy ? 'GEARBOX' : entry.fallbackLabel);
+  const label =
+    ui[isHealthy ? 'gearboxRelTileLabel' : entry.labelKey] ||
+    (isHealthy ? 'GEARBOX' : entry.fallbackLabel);
   const gbTipKey = GEARBOX_TIP_KEYS[entry.tipKey] || 'gearboxRelTooltipHealthy';
 
   return {

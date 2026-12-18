@@ -23,12 +23,12 @@
   <meta name="twitter:description" content="Gebrauchtwagen, Motoren &amp; Getriebe im Direktduell — 5 Kategorien, 19 Bewertungen, Schwachstellen &amp; Reparaturkosten." />
   <meta name="twitter:image" content="https://diebestenautos.de/og-preview.jpg" />
   <link rel="stylesheet" href="css/tokens-base.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/topbar-hud.css?v=20261217v1" />
+  <link rel="stylesheet" href="css/topbar-hud.css?v=20261218v2" />
   <link rel="stylesheet" href="css/base-components.css?v=20261217v1" />
   <link rel="stylesheet" href="css/pillar-accordion.css?v=20261217v1" />
   <link rel="stylesheet" href="css/home-landing.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/home-catalog.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/home-cards.css?v=20261217v1" />
+  <link rel="stylesheet" href="css/home-catalog.css?v=20261218v1" />
+  <link rel="stylesheet" href="css/home-cards.css?v=20261218v1" />
   <link rel="stylesheet" href="css/page-tour.css?v=20261217v1" />
   <link rel="stylesheet" href="css/duel-arena.css?v=20261217v2" />
   <link rel="stylesheet" href="css/duel-clash.css?v=20261217v10" />
@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="css/popovers-hud.css?v=20261217v1" />
   <link rel="stylesheet" href="css/modal-dossier.css?v=20261217v1" />
   <link rel="stylesheet" href="css/modal-equalizer.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/modals-popovers.css?v=20261217v1" />
+  <link rel="stylesheet" href="css/modals-popovers.css?v=20261218v1" />
   <link rel="stylesheet" href="css/vehicle-hero.css?v=20261217v2" />
   <link rel="stylesheet" href="css/vehicle-tabs.css?v=20261217v3" />
   <link rel="stylesheet" href="css/vehicle-reliability-costs.css?v=20261217v1" />
@@ -93,7 +93,7 @@
           </svg>
         </div>
       </div>
-      <div class="door-wordmark door-wordmark-right">AUTOS</div>
+      <div class="door-wordmark door-wordmark-right">AUTOS<span class="home-hero-tld-dot">.</span><span class="home-hero-tld-de">DE</span></div>
     </div>
     <div class="door-center-seam"></div>
   </div>
@@ -130,8 +130,8 @@
       <div class="topbar-center">
         <button type="button" class="brand-btn" id="hud-brand-home-btn" title="Return to Homepage">
           <span class="brand-wordmark">
-            <span class="brand-name">DIE <span class="brand-accent">BESTEN</span> AUTOS</span>
-            <span class="brand-sub" id="brand-subtitle">COMPARISON PORTAL</span>
+            <span class="brand-name">DIE <span class="brand-accent">BESTEN</span> AUTOS<span class="home-hero-tld-dot">.</span><span class="home-hero-tld-de">DE</span></span>
+            <span class="brand-sub" id="brand-subtitle">DEIN VERGLEICHSPORTAL</span>
           </span>
         </button>
       </div>
@@ -316,12 +316,12 @@
                   href="https://github.com/DevDinges/DieBestenAutos"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Early Access Version 1.7 — GitHub Repository"
+                  aria-label="Early Access Version 1.7.1 — GitHub Repository"
                 >
                   <span class="home-kicker-dot" aria-hidden="true"></span>
                   <span class="home-kicker-label" id="home-kicker-label">EARLY ACCESS</span>
                   <span class="home-kicker-sep" aria-hidden="true">·</span>
-                  <span class="home-kicker-version">V1.7</span>
+                  <span class="home-kicker-version">V1.7.1</span>
                   <span class="home-kicker-arrow" aria-hidden="true">↗</span>
                 </a>
                 <div class="home-version-tooltip" id="home-version-tooltip" role="tooltip">
@@ -330,7 +330,7 @@
               </div>
 
               <div class="home-hero-lockup">
-                <h1 class="home-hero-title" id="home-title">DIE <span class="brand-accent">BESTEN</span> AUTOS</h1>
+                <h1 class="home-hero-title" id="home-title">DIE <span class="brand-accent">BESTEN</span> AUTOS<span class="home-hero-tld-dot">.</span><span class="home-hero-tld-de">DE</span></h1>
                 <p class="home-hero-intro" id="home-intro">Your vehicle comparison portal to find the best car for you.
 Here you'll find: vehicle details, head-to-head duels, budget-based Top 10, personalized recommendations, an enthusiast mode, and much more!</p>
               </div>
@@ -365,7 +365,7 @@ Here you'll find: vehicle details, head-to-head duels, budget-based Top 10, pers
                       </svg>
                       <span class="home-start-btn-text" id="home-upcoming-ranking">TOP 10 RANKING</span>
                     </span>
-                    <span class="home-btn-meta" id="home-upcoming-ranking-sub">OVERALL BEST • BEST ENGINES • BY BUDGET</span>
+                    <span class="home-btn-meta" id="home-upcoming-ranking-sub">OVERALL BEST • BEST ENGINES • SORT BY PRICE</span>
                   </span>
                 </button>
               </div>
@@ -427,8 +427,11 @@ Here you'll find: vehicle details, head-to-head duels, budget-based Top 10, pers
       <div class="smash-picker-stage is-hidden" id="smash-picker-stage" aria-hidden="true">
         <div class="smash-picker-header">
           <div class="smash-title-row">
-            <h2 class="smash-title" id="smash-title">CHOOSE YOUR CONTENDERS</h2>
-            <span class="smash-hint" id="smash-hint">Click a car below to assign</span>
+            <h2 class="smash-title" id="smash-title">AUTOHAUS</h2>
+            <div class="smash-hint-row">
+              <span class="smash-hint" id="smash-hint">Klicke auf ein Auto für Details – oder auf „Duell“ für den Direktvergleich</span>
+              <button type="button" class="smash-pick-cancel-btn" id="smash-pick-cancel-btn" hidden>Abbrechen</button>
+            </div>
           </div>
           <button type="button" class="stage-weights-cta-btn" id="smash-weights-cta-btn" data-open-weights-cta="true">
             <svg class="stage-weights-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -837,30 +840,88 @@ Here you'll find: vehicle details, head-to-head duels, budget-based Top 10, pers
     </div>
   </div>
 
-  <script src="data/manifest.js?v=20261205v1"></script>
+  <!-- Mobile & Tablet Desktop-Recommended Warning Pop-up & Bottom Bar -->
+  <div
+    class="mobile-warning-modal"
+    id="mobile-warning-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="mobile-warning-title"
+  >
+    <div class="mobile-warning-backdrop" id="mobile-warning-backdrop"></div>
+    <div class="mobile-warning-dialog">
+      <div class="mobile-warning-header">
+        <span class="mobile-warning-badge" id="mobile-warning-badge">HINWEIS · DESKTOP EMPFOHLEN</span>
+        <button
+          type="button"
+          class="mobile-warning-close"
+          id="mobile-warning-close-btn"
+          aria-label="Hinweis schließen"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="mobile-warning-body">
+        <div class="mobile-warning-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <h2 class="mobile-warning-title" id="mobile-warning-title">Für PC &amp; Desktop optimiert</h2>
+        <p class="mobile-warning-text" id="mobile-warning-text">
+          Die besten Autos.de ist aktuell noch nicht für Smartphones und Tablets optimiert. Für das beste Erlebnis – inklusive Duelle, Detailansichten und Top 10 – nutze die Seite bitte am PC. Die volle Mobile-Optimierung folgt mit Version 2.0.
+        </p>
+        <div class="mobile-warning-actions">
+          <button type="button" class="mobile-warning-cta" id="mobile-warning-cta-btn">Trotzdem fortfahren</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-warning-bar" id="mobile-warning-bar" role="status" aria-live="polite" hidden>
+    <svg class="mobile-warning-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+      <line x1="8" y1="21" x2="16" y2="21"></line>
+      <line x1="12" y1="17" x2="12" y2="21"></line>
+    </svg>
+    <span class="mobile-warning-bar-text" id="mobile-warning-bar-text">Desktop empfohlen · Mobile-Optimierung folgt mit V2.0</span>
+    <button
+      type="button"
+      class="mobile-warning-bar-close"
+      id="mobile-warning-bar-close-btn"
+      aria-label="Hinweis schließen"
+    >
+      ✕
+    </button>
+  </div>
+
+  <script src="data/manifest.js?v=20261218v2"></script>
   <script src="data/enthusiast-manifest.js?v=20261202v1"></script>
-  <script src="js/i18n-en.js?v=20261217v8"></script>
-  <script src="js/i18n-de.js?v=20261217v8"></script>
-  <script src="js/i18n-ru.js?v=20261217v8"></script>
+  <script src="js/i18n-en.js?v=20261218v4"></script>
+  <script src="js/i18n-de.js?v=20261218v4"></script>
+  <script src="js/i18n-ru.js?v=20261218v4"></script>
   <script src="js/schema-pillars.js?v=20261217v1"></script>
   <script src="js/schema-enthusiast.js?v=20261217v1"></script>
   <script src="js/schema-specs.js?v=20261217v1"></script>
   <script src="js/schema-dossier-presets.js?v=20261217v1"></script>
   <script src="js/schema-dossier-presets-ext.js?v=20261217v1"></script>
   <script src="js/schema-glossary.js?v=20261217v1"></script>
-  <script src="js/state-hydration.js?v=20261217v1"></script>
+  <script src="js/state-hydration.js?v=20261218v1"></script>
   <script src="js/scoring-and-format.js?v=20261217v8"></script>
-  <script src="js/home-catalog.js?v=20261217v1"></script>
-  <script src="js/page-tour.js?v=20261217v1"></script>
+  <script src="js/home-catalog.js?v=20261218v3"></script>
+  <script src="js/page-tour.js?v=20261218v1"></script>
   <script src="js/duel-dossier-data.js?v=20261217v1"></script>
   <script src="js/duel-arena.js?v=20261217v3"></script>
   <script src="js/duel-dossier-modal.js?v=20261217v1"></script>
-  <script src="js/vehicle-hero.js?v=20261217v5"></script>
+  <script src="js/vehicle-hero.js?v=20261218v2"></script>
   <script src="js/vehicle-specs-trims.js?v=20261217v1"></script>
   <script src="js/vehicle-tabs.js?v=20261217v1"></script>
   <script src="js/top10-data.js?v=20261217v1"></script>
   <script src="js/top10-ranking.js?v=20261217v1"></script>
-  <script src="js/hud-popovers.js?v=20261217v6"></script>
-  <script src="js/app.js?v=20261217v1"></script>
+  <script src="js/hud-popovers.js?v=20261218v1"></script>
+  <script src="js/app.js?v=20261218v2"></script>
 </body>
 </html>

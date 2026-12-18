@@ -205,6 +205,31 @@ function Get-EngineLibSubStats([string]$ref) {
   return [JsManifestParser]::ParseObject($libEp['subStats'])
 }
 
+function Get-EngineCodeSearch([System.Collections.Generic.Dictionary[string, string]]$subMap) {
+  if (-not $subMap -or -not $subMap.ContainsKey('powertrainDurability')) { return '' }
+  $pd = [JsManifestParser]::ParseObject($subMap['powertrainDurability'])
+  if (-not $pd.ContainsKey('specBreakdown')) { return '' }
+  $sb = [JsManifestParser]::ParseObject($pd['specBreakdown'])
+  if (-not $sb.ContainsKey('engineName')) { return '' }
+  $en = [JsManifestParser]::ParseObject($sb['engineName'])
+  if (-not $en.ContainsKey('specs')) { return '' }
+  $parts = New-Object System.Collections.Generic.List[string]
+  foreach ($spRaw in [JsManifestParser]::ParseArrayObjects($en['specs'])) {
+    $sp = [JsManifestParser]::ParseObject($spRaw)
+    $k = if ($sp.ContainsKey('k')) { $sp['k'].Trim("'", '"') } else { '' }
+    if ($k -ne 'engineCode' -or -not $sp.ContainsKey('v')) { continue }
+    $vRaw = $sp['v']
+    if ($vRaw.StartsWith('{')) {
+      $vo = [JsManifestParser]::ParseObject($vRaw)
+      $vTxt = if ($vo.ContainsKey('en')) { $vo['en'].Trim("'", '"') } else { '' }
+    } else {
+      $vTxt = $vRaw.Trim("'", '"')
+    }
+    if ($vTxt) { $parts.Add($vTxt) }
+  }
+  return (($parts -join ' ') -replace "'", '' -replace '\s+', ' ').Trim().ToLowerInvariant()
+}
+
 $carFiles = @(Get-ChildItem -LiteralPath $carsDir -Filter '*.js' -File | Where-Object { -not $_.Name.StartsWith('_') } | Sort-Object { $_.Name } -CaseSensitive)
 if ($carFiles.Count -eq 0) {
   throw "No vehicle files found in $carsDir"
@@ -296,6 +321,10 @@ foreach ($cf in $carFiles) {
     if ($ep.ContainsKey('engineRef')) {
       $libSubMap = Get-EngineLibSubStats ($ep['engineRef'].Trim("'", '"'))
       foreach ($lk in @($libSubMap.Keys)) { $subMap[$lk] = $libSubMap[$lk] }
+    }
+    $engCodeStr = Get-EngineCodeSearch $subMap
+    if ($engCodeStr) {
+      $engLines.Add("        engineCodeSearch: '$engCodeStr'")
     }
     $sharedDeltas = if ($defSharedGb -and $defSharedGb.ContainsKey('subStatDeltas')) { [JsManifestParser]::ParseObject($defSharedGb['subStatDeltas']) } else { @{} }
     $engDeltas = if ($defEngGb -and $defEngGb.ContainsKey('subStatDeltas')) { [JsManifestParser]::ParseObject($defEngGb['subStatDeltas']) } else { @{} }

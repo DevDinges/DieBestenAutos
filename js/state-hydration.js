@@ -159,6 +159,7 @@ let selectedRightGearboxId = null;
 let selectedLeftStageId = 'stock';
 let selectedRightStageId = 'stock';
 let smashPickerForceOpen = false;
+let smashDuelPickMode = false;
 let smashAlignmentTimer = null;
 let smashLockInTimer = null;
 let duelClashTimer = null;
@@ -868,6 +869,7 @@ function enterShowroomAfterModeSwitch() {
   isVehicleView = false;
   isRankingView = false;
   smashPickerForceOpen = true;
+  smashDuelPickMode = false;
   const smashStage = document.getElementById('smash-picker-stage');
   if (smashStage) smashStage.scrollTop = 0;
 }
@@ -907,6 +909,7 @@ function restoreDuelAfterModeSwitch(carryLeftId, carryRightId, hasCar) {
   isVehicleView = false;
   isRankingView = false;
   smashPickerForceOpen = false;
+  smashDuelPickMode = false;
   ensureVehiclesLoaded([selectedLeftId, selectedRightId]);
 }
 
