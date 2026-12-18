@@ -5,7 +5,6 @@ registerAutoDuelVehicle({
     number: '11',
     carType: 'suv',
     gridOrder: 11,
-    popularity: 14,
     gridLabel: 'Kia Sportage',
     yearMake: '2010-2015 KIA',
     shortTitle: 'SPORTAGE (SL)',
@@ -2265,7 +2264,7 @@ registerAutoDuelVehicle({
             score: 5.6,
             repairGuide: {
               routine: [
-                { when: { en: 'Every 60,000 km', de: 'Alle 60.000 km', ru: 'Каждые 60 000 км' }, action: { en: 'Change 6-AT fluid + AWD transfer/rear diff oil & grease AWD splines', de: '6-Gang-Automatiköl + Allradöle wechseln & Verteilerverzahnung fetten', ru: 'Замена масла в 6-АКПП и редукторах + смазка шлицов раздатки' }, cost: '€240–390' },
+                { when: { en: 'Every 60,000 km', de: 'Alle 60.000 km', ru: 'Каждые 60 000 км' }, action: { en: 'Change AWD transfer/rear diff oil & grease AWD splines', de: 'Allradöle wechseln & Allrad-Verzahnung fetten', ru: 'Замена масла в редукторах AWD и смазка шлицов раздатки' }, cost: '€150–250' },
                 { when: { en: 'Every 90,000 km', de: 'Alle 90.000 km', ru: 'Каждые 90 000 км' }, action: { en: 'Replace spark plugs, coolant & serpentine drive belt', de: 'Zündkerzen, Kühlmittel & Keilrippenriemen erneuern', ru: 'Замена свечей, антифриза и приводного ремня' }, cost: '€190–290' }
               ],
               critical: [
@@ -2761,7 +2760,7 @@ registerAutoDuelVehicle({
             score: 5.8,
             repairGuide: {
               routine: [
-                { when: { en: 'Every 60,000 km', de: 'Alle 60.000 km', ru: 'Каждые 60 000 км' }, action: { en: 'Change 6-AT fluid + AWD transfer/diff oil & re-grease AWD splines', de: '6-AT-Öl + Allradöle wechseln & Allrad-Verzahnung fetten', ru: 'Замена масла в 6-АКПП и редукторах + смазка шлицов раздатки' }, cost: '€240–390' },
+                { when: { en: 'Every 60,000 km', de: 'Alle 60.000 km', ru: 'Каждые 60 000 км' }, action: { en: 'Change AWD transfer/diff oil & re-grease AWD splines', de: 'Allradöle wechseln & Allrad-Verzahnung fetten', ru: 'Замена масла в редукторах AWD и смазка шлицов раздатки' }, cost: '€150–250' },
                 { when: { en: 'Every 90,000 km', de: 'Alle 90.000 km', ru: 'Каждые 90 000 км' }, action: { en: 'Replace iridium spark plugs & flush cooling system', de: 'Iridium-Zündkerzen wechseln & Kühlmittel erneuern', ru: 'Замена иридиевых свечей и обновление антифриза' }, cost: '€180–270' }
               ],
               critical: [
@@ -3768,7 +3767,7 @@ registerAutoDuelVehicle({
             score: 7.9,
             repairGuide: {
               routine: [
-                { when: { en: 'Every 60,000 km', de: 'Alle 60.000 km', ru: 'Каждые 60 000 км' }, action: { en: 'Change 6-AT fluid + AWD transfer/diff oil & re-grease AWD splines', de: '6-AT-Öl + Allradöle wechseln & Allrad-Verzahnung fetten', ru: 'Замена масла в 6-АКПП и редукторах + смазка шлицов раздатки' }, cost: '€240–390' },
+                { when: { en: 'Every 60,000 km', de: 'Alle 60.000 km', ru: 'Каждые 60 000 км' }, action: { en: 'Change AWD transfer/diff oil & re-grease AWD splines', de: 'Allradöle wechseln & Allrad-Verzahnung fetten', ru: 'Замена масла в редукторах AWD и смазка шлицов раздатки' }, cost: '€150–250' },
                 { when: { en: 'Every 60,000 km', de: 'Alle 60.000 km', ru: 'Каждые 60 000 км' }, action: { en: 'Replace diesel fuel filter & inspect auxiliary belt / crank pulley', de: 'Dieselfilter wechseln & Kurbelwellen-Riemenscheibe prüfen', ru: 'Замена топливного фильтра и проверка демпферного шкива коленвала' }, cost: '€120–190' }
               ],
               critical: [
@@ -4285,7 +4284,7 @@ registerAutoDuelVehicle({
             score: 7.1,
             repairGuide: {
               routine: [
-                { when: { en: 'Every 60,000 km', de: 'Alle 60.000 km', ru: 'Каждые 60 000 км' }, action: { en: 'Change 6-AT fluid + AWD transfer/diff oil & re-grease AWD splines', de: '6-AT-Öl + Allradöle wechseln & Allrad-Verzahnung fetten', ru: 'Замена масла в 6-АКПП и редукторах + смазка шлицов раздатки' }, cost: '€260–410' },
+                { when: { en: 'Every 60,000 km', de: 'Alle 60.000 km', ru: 'Каждые 60 000 км' }, action: { en: 'Change AWD transfer/diff oil & re-grease AWD splines', de: 'Allradöle wechseln & Allrad-Verzahnung fetten', ru: 'Замена масла в редукторах AWD и смазка шлицов раздатки' }, cost: '€160–260' },
                 { when: { en: 'Every 60,000 km', de: 'Alle 60.000 km', ru: 'Каждые 60 000 км' }, action: { en: 'Replace diesel fuel filter & inspect VGT turbo actuator linkage', de: 'Dieselfilter wechseln & VTG-Turbolader-Gestänge prüfen', ru: 'Замена топливного фильтра и проверка актуатора турбины VGT' }, cost: '€130–200' }
               ],
               critical: [

@@ -371,8 +371,18 @@ function applyRosterAndMetadata(def, targetRoster, preserveExistingPaints) {
   const id = def.roster.id;
   if (Array.isArray(targetRoster)) {
     const idx = targetRoster.findIndex((car) => car.id === id);
-    if (idx >= 0) targetRoster[idx] = def.roster;
-    else targetRoster.push(def.roster);
+    if (idx >= 0) {
+      if (
+        def.roster.popularity == null &&
+        targetRoster[idx] &&
+        targetRoster[idx].popularity != null
+      ) {
+        def.roster.popularity = targetRoster[idx].popularity;
+      }
+      targetRoster[idx] = def.roster;
+    } else {
+      targetRoster.push(def.roster);
+    }
   }
   if (typeof CAR_AVAILABLE_ANGLES !== 'undefined' && def.angles)
     CAR_AVAILABLE_ANGLES[id] = def.angles;

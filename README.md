@@ -47,7 +47,7 @@ flowchart LR
 
 ---
 
-## Included Vehicle Roster (27 Models • 219 Engines • 135 Studio WebPs + 27 Thumbs)
+## Included Vehicle Roster (29 Models • 244 Engines • 145 Studio WebPs + 29 Thumbs)
 
 | # | Model | Body Type | Powertrains Covered |
 | :--- | :--- | :--- | :--- |
@@ -78,6 +78,8 @@ flowchart LR
 | **25** | **2012–2020 SEAT Leon III (5F)** | Hatchback | `1.0 TSI`, `1.2 TSI`, `1.4 TSI / ACT`, `1.5 TSI EVO`, `1.8 / 2.0 TSI FR`, `1.4 / 1.5 TGI CNG`, `1.6 TDI`, `2.0 TDI (150/184 HP)` |
 | **26** | **2001–2008 Honda Jazz (GD)** | Subcompact | `1.2 i-DSI (78 HP)`, `1.4 i-DSI (83 HP, 5-MT / CVT-7)` |
 | **27** | **2016–2018 Ford Focus RS (Mk3)** | Hot-Hatch | `2.3 EcoBoost (350 HP, AWD, 6-MT)` |
+| **28** | **2005–2011 BMW 3 Series (E90)** | Sedan | `316i–335i (N43/N46/N52/N53/N54/N55)`, `316d–335d (M47/N47/M57/N57)` |
+| **29** | **2007–2013 BMW M3 (E92)** | Coupé | `4.0 V8 S65 (420 HP, 7-DKG / 6-MT)`, `4.4 V8 GTS (450 HP, 7-DKG)` |
 
 ---
 
@@ -91,6 +93,7 @@ For local development and CI quality checks (dev-only tooling, not shipped to th
 
 ## Changelog
 
+* **v1.7.3 (18.12.2026):** Added **2005–2011 BMW 3 Series (E90)** (`#28`, full 23-engine European lineup from `316i`/`316d` to `335i`/`335d`) and **2007–2013 BMW M3 (E92)** in both Everyday Mode (`#29`, Coupé filter) and Enthusiast Mode (`#05`, `S65B40` 420 HP & `S65B44 GTS` 450 HP); centralized showroom rankings in `data/popularity.json`; fixed warning badges leaking into Reliability `+ Pluspunkte`; deduplicated `M-DKG` & `ZF 6HP` routine service items; refined E90 LCI verdict copy; and rebuilt 29-car static SEO pages + 32-URL `sitemap.xml`.
 * **v1.7.2 (18.12.2026):** Major Google Search / SEO & preview upgrade — pure-vector `DBA` favicon suite (`favicon.svg`, `favicon.ico`, `48/96/192/512` PNGs, `apple-touch-icon.png`, `site.webmanifest`), `WebSite`/`Organization`/`WebApplication` JSON-LD, non-truncated German `<title>` & `<meta name="description">`, static German hero fallback copy, refreshed `og-preview.jpg`, URL hash deep-link routing (`#showroom`, `#top10`, `#vehicle/<id>`, `#duel/<id>`, `#compare/<c1>+<c2>`), auto-generated styled static pages (`/autos/`, 27 car dossiers, `/top-10/`) with 30-URL `sitemap.xml`, slim footer discovery links (`Alle Autos` · `Top 10`), and popularity-ordered homepage marquee.
 * **v1.7.1 (18.12.2026):** Added **2016–2018 Ford Focus RS (Mk3 / DYB)** in both Everyday Mode (`#27`) and Enthusiast Mode (`#04`) — Nitrous Blue Metallic (`B4`), `2.3L EcoBoost • 350 HP` (`6-MT MMT6`, active torque-vectoring AWD), 5-stage Enthusiast tuning ladder (`Stock 350 HP` → `Stage 4 550 HP`), 6 OEM paints, and 3 EU trims incl. 2018 Blue & Black / Red Edition (Quaife LSD).
 * **v1.7 (17.12.2026):** Added **2001–2008 Honda Jazz (GD)** (2004–2008 Facelift ES 5-door, Sirius Blue Metallic `B-528M`, 2 i-DSI engines, `5-MT` & `CVT-7` gearboxes, 8 OEM paints, 4 EU trims).

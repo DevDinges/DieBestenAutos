@@ -4,7 +4,6 @@ registerAutoDuelVehicle({
     number: '21',
     carType: 'roadster',
     gridOrder: 21,
-    popularity: 22,
     gridLabel: 'Mazda MX-5 (ND)',
     yearMake: '2015-2026 MAZDA',
     shortTitle: 'MX-5 (ND)',

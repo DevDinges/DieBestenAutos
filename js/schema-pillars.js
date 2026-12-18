@@ -535,4 +535,12 @@ const SHARED_BUYER_FIT_CARDS = {
   }
 };
 
-const CAR_TYPE_ORDER = ['subcompact', 'hatchback', 'hot-hatch', 'sedan', 'suv', 'roadster'];
+const CAR_TYPE_ORDER = [
+  'subcompact',
+  'hatchback',
+  'hot-hatch',
+  'sedan',
+  'suv',
+  'roadster',
+  'coupe'
+];

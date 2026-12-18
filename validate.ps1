@@ -1,4 +1,4 @@
-﻿param(
+param(
   [switch]$Quiet
 )
 
@@ -327,8 +327,7 @@ public static class JsInDepthValidator {
         HashSet<string> validTechKeys,
         HashSet<string> globalBuyerFitKeys,
         Dictionary<string, string> numberOwners,
-        Dictionary<int, string> gridOrderOwners,
-        Dictionary<int, string> popularityOwners
+        Dictionary<int, string> gridOrderOwners
     ) {
         var errs = new List<string>();
         int idx = carSource.IndexOf("registerAutoDuelVehicle", StringComparison.Ordinal);
@@ -358,17 +357,12 @@ public static class JsInDepthValidator {
             gridOrderOwners[gridOrd] = cid;
         }
 
-        int popRank;
-        if (!roster.ContainsKey("popularity") || !int.TryParse(roster["popularity"].Trim(), out popRank) || popRank <= 0) {
-            errs.Add(cid + ": invalid roster.popularity");
-        } else if (popularityOwners.ContainsKey(popRank)) {
-            errs.Add(cid + ": duplicate roster.popularity " + popRank + " (already used by " + popularityOwners[popRank] + ")");
-        } else {
-            popularityOwners[popRank] = cid;
+        if (roster.ContainsKey("popularity")) {
+            errs.Add(cid + ": remove per-car roster.popularity (managed centrally in data/popularity.json)");
         }
 
         string carType = roster.ContainsKey("carType") ? Unquote(roster["carType"]) : "";
-        var allowedTypes = new HashSet<string>(new[] { "subcompact", "hatchback", "hot-hatch", "sedan", "suv", "roadster" });
+        var allowedTypes = new HashSet<string>(new[] { "subcompact", "hatchback", "hot-hatch", "sedan", "suv", "roadster", "coupe" });
         if (!allowedTypes.Contains(carType)) errs.Add(cid + ": invalid carType '" + carType + "'");
 
         string drive = roster.ContainsKey("drivetrain") ? Unquote(roster["drivetrain"]) : "";
@@ -1104,7 +1098,6 @@ try {
 
   $numberOwners = New-Object 'System.Collections.Generic.Dictionary[string,string]' ([System.StringComparer]::Ordinal)
   $gridOrderOwners = New-Object 'System.Collections.Generic.Dictionary[int,string]'
-  $popularityOwners = New-Object 'System.Collections.Generic.Dictionary[int,string]'
   [JsInDepthValidator]::CountFullCarSchemaChecks = 0
   $deepSchemaFailCount = 0
 
@@ -1148,7 +1141,7 @@ try {
       foreach ($ie in $inDepthErrs) {
         Add-Fail "InDepth schema: $ie"
       }
-      $fullErrs = [JsInDepthValidator]::CheckFullCarSchema($carRaw, $cid, $specRowKeys, $subStatKeys, $validAtTokens, $validTechKeys, $globalBfKeys, $numberOwners, $gridOrderOwners, $popularityOwners)
+      $fullErrs = [JsInDepthValidator]::CheckFullCarSchema($carRaw, $cid, $specRowKeys, $subStatKeys, $validAtTokens, $validTechKeys, $globalBfKeys, $numberOwners, $gridOrderOwners)
       foreach ($fe in $fullErrs) {
         Add-Fail "Car schema v2: $fe"
         $deepSchemaFailCount++
@@ -1205,8 +1198,7 @@ try {
     foreach ($te in [JsInDepthValidator]::Check($tplRaw, '_template')) { $tplErrs.Add($te) }
     $tplNumOwners = New-Object 'System.Collections.Generic.Dictionary[string,string]'
     $tplGridOwners = New-Object 'System.Collections.Generic.Dictionary[int,string]'
-    $tplPopOwners = New-Object 'System.Collections.Generic.Dictionary[int,string]'
-    foreach ($tfe in [JsInDepthValidator]::CheckFullCarSchema($tplRaw, '<brand>-<model>-<chassis>', $specRowKeys, $subStatKeys, $validAtTokens, $validTechKeys, $globalBfKeys, $tplNumOwners, $tplGridOwners, $tplPopOwners)) { $tplErrs.Add($tfe) }
+    foreach ($tfe in [JsInDepthValidator]::CheckFullCarSchema($tplRaw, '<brand>-<model>-<chassis>', $specRowKeys, $subStatKeys, $validAtTokens, $validTechKeys, $globalBfKeys, $tplNumOwners, $tplGridOwners)) { $tplErrs.Add($tfe) }
     if ($tplErrs.Count -gt 0) {
       foreach ($te in $tplErrs) { Add-Fail "Template _template.js schema drift: $te" }
     } else {
@@ -1223,6 +1215,46 @@ try {
     Add-Fail "./data/manifest.js contains malformed ENGINE_DATE_FALLBACKS or literal escapes"
   } else {
     Add-Pass "./data/manifest.js structure & date keys clean"
+  }
+
+  # 6b. Central popularity ranking parity (data/popularity.json)
+  $popPath = './data/popularity.json'
+  if (-not (Test-Path -LiteralPath $popPath)) {
+    Add-Fail "Missing ./data/popularity.json"
+  } else {
+    $popBytesCheck = [IO.File]::ReadAllBytes($popPath)
+    if ($popBytesCheck.Length -ge 3 -and $popBytesCheck[0] -eq 0xEF -and $popBytesCheck[1] -eq 0xBB -and $popBytesCheck[2] -eq 0xBF) {
+      Add-Fail "UTF-8 BOM detected (re-save without BOM): $popPath"
+    }
+    try {
+      $popObj = ([IO.File]::ReadAllText($popPath, [Text.Encoding]::UTF8)) | ConvertFrom-Json
+      $popErrs = New-Object System.Collections.Generic.List[string]
+      $enthExpectedIds = @($enthCarFiles | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($_.Name) })
+
+      foreach ($spec in @(
+        @{ Name = 'standard'; Expected = @($rosterIds); Actual = @($popObj.standard) },
+        @{ Name = 'enthusiast'; Expected = @($enthExpectedIds); Actual = @($popObj.enthusiast) }
+      )) {
+        $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+        $expSet = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+        foreach ($eid in $spec.Expected) { [void]$expSet.Add([string]$eid) }
+        foreach ($aid in $spec.Actual) {
+          $s = [string]$aid
+          if (-not $seen.Add($s)) { $popErrs.Add("$($spec.Name): duplicate '$s'") }
+          if (-not $expSet.Contains($s)) { $popErrs.Add("$($spec.Name): unknown/orphan '$s'") }
+        }
+        foreach ($eid in $spec.Expected) {
+          if (-not $seen.Contains([string]$eid)) { $popErrs.Add("$($spec.Name): missing '$eid'") }
+        }
+      }
+      if ($popErrs.Count -gt 0) {
+        Add-Fail "data/popularity.json parity issues: $($popErrs -join '; ')"
+      } else {
+        Add-Pass "data/popularity.json matches all $($rosterIds.Count) Standard and $($enthExpectedIds.Count) Enthusiast cars (1:1, zero duplicates)"
+      }
+    } catch {
+      Add-Fail "Failed to parse ./data/popularity.json: $($_.Exception.Message)"
+    }
   }
 
   # 7. Translation & dossier hygiene

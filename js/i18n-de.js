@@ -529,7 +529,8 @@ VEHICLE_TABS_I18N.de = {
     'hot-hatch': 'vs. Kompaktsportler-Schnitt',
     sedan: 'vs. Mittelklasse-Schnitt',
     suv: 'vs. Kompakt-SUV-Klassenschnitt',
-    roadster: 'vs. Roadster-Klassenschnitt'
+    roadster: 'vs. Roadster-Klassenschnitt',
+    coupe: 'vs. Coupé-Klassenschnitt'
   },
   costsClassAvgLabel: 'Klassen-Richtwert',
   costsRatingsTitle: 'Unterhaltskosten im Detail',

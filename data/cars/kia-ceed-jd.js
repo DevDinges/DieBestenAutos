@@ -5,7 +5,6 @@ registerAutoDuelVehicle({
     number: '23',
     carType: 'hatchback',
     gridOrder: 23,
-    popularity: 17,
     gridLabel: 'Kia Cee’d (JD)',
     yearMake: '2012-2018 KIA',
     shortTitle: 'CEE’D (JD)',

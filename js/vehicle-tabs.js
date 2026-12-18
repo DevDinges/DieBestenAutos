@@ -349,7 +349,7 @@ function getRelDossierInputs(car, grp) {
   const ptDossier = getSubStatDossier(car, relKey) || {};
   const firstBadge = getSubStatBadges(ptSub, currentLang)[0] || getSubStatBadges(ptSub, 'en')[0];
   const boosters = [...(ptDossier.strengths || [])];
-  if (firstBadge && boosters.length < 3) boosters.push(firstBadge);
+  if (firstBadge && boosters.length === 0 && ptScore >= 7.0) boosters.push(firstBadge);
   const guideSub = car.subStats ? car.subStats[guideKey] : null;
   return {
     ptScore,
@@ -460,7 +460,8 @@ const SEGMENT_COST_BASELINES = {
   'hot-hatch': { fuelL100: 8.8, tax: 210, ins: 880, service: 520 },
   sedan: { fuelL100: 7.8, tax: 175, ins: 690, service: 390 },
   suv: { fuelL100: 8.4, tax: 195, ins: 680, service: 380 },
-  roadster: { fuelL100: 7.4, tax: 155, ins: 720, service: 380 }
+  roadster: { fuelL100: 7.4, tax: 155, ins: 720, service: 380 },
+  coupe: { fuelL100: 9.6, tax: 260, ins: 980, service: 560 }
 };
 
 function computeVehicleAnnualCostMetrics(car, cost) {

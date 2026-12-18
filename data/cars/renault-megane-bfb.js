@@ -5,7 +5,6 @@ registerAutoDuelVehicle({
     number: '24',
     carType: 'hatchback',
     gridOrder: 24,
-    popularity: 12,
     gridLabel: 'Renault Mégane IV',
     yearMake: '2016-2024 RENAULT',
     shortTitle: 'MÉGANE IV',

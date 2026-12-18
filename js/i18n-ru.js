@@ -521,7 +521,8 @@ VEHICLE_TABS_I18N.ru = {
     'hot-hatch': 'vs. средний хот-хэтч',
     sedan: 'vs. средний D-класс',
     suv: 'vs. средний компакт-кроссовер',
-    roadster: 'vs. средний родстер'
+    roadster: 'vs. средний родстер',
+    coupe: 'vs. среднее купе'
   },
   costsClassAvgLabel: 'База класса',
   costsRatingsTitle: 'Оценки стоимости владения',

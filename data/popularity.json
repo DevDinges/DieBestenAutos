@@ -1,0 +1,40 @@
+{
+  "standard": [
+    "vw-golf-5g",
+    "audi-a3-8v",
+    "bmw-3-series-e90",
+    "mercedes-c-class-w204",
+    "vw-golf-gti-5g",
+    "skoda-octavia-nx",
+    "audi-a3-8p",
+    "seat-leon-5f",
+    "skoda-superb-3y",
+    "ford-mondeo-ba7",
+    "cupra-leon-kl",
+    "bmw-m3-e92",
+    "toyota-auris-e180",
+    "renault-megane-bfb",
+    "honda-civic-fk",
+    "kia-sportage-sl",
+    "mazda-6-gj",
+    "toyota-rav4-xa30",
+    "kia-ceed-jd",
+    "honda-crv-re",
+    "mazda-6-gh",
+    "toyota-avensis-t27",
+    "honda-jazz-ge",
+    "mazda-mx5-nd",
+    "honda-civic-type-r-fk2",
+    "ford-focus-rs-dyb",
+    "honda-accord-cu",
+    "peugeot-308-gti-t9",
+    "honda-jazz-gd"
+  ],
+  "enthusiast": [
+    "bmw-m3-e92",
+    "ford-focus-rs-dyb",
+    "mazda-mx5-nd",
+    "honda-civic-type-r-fk2",
+    "peugeot-308-gti-t9"
+  ]
+}

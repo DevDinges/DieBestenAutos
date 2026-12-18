@@ -11,7 +11,7 @@
 - **Themes & Labels:** Always style with CSS variables from `css/tokens-base.css` supporting the 2-mode Dark/Light toggle (`dark`, `light`) in the Top HUD; always label contenders **`C1`** / **`C2`** (never `P1` / `P2`).
 - **Trilingual (`en` / `de` / `ru`):** `de` is the site's primary focus language (UI copy proposals in `/grill-me` / option prompts lead with the German text, while keeping `en`/`ru` translated in sync). Always translate every UI label, tooltip, badge, trait, and dossier into `en`, `de`, and `ru`; in German, always use **`Kofferraum`** (never `Boot`), **`Sportfahrwerk`** (never `Track`, and never leak `Sportfahrwerk` into English), **`Steuer & Versicherung`** (never `Typ`), **`Reihenvierzylinder`** (never `Inline-4`), **`Sauger`** (never `NA`), **`hochklappbare Sitze`** (never `Magic Seats`), and **`Kompaktwagen`** (never `Kompakten`).
 
-## 2. Current Roster (`CAR_ROSTER` — 27 Cars, 135 Assets)
+## 2. Current Roster (`CAR_ROSTER` — 29 Cars, 145 Assets)
 1. `#01` `toyota-auris-e180` (`hatchback`, `gridOrder: 1`) — `Toyota Auris`
 2. `#02` `honda-civic-fk` (`hatchback`, `gridOrder: 2`) — `Honda Civic`
 3. `#03` `honda-civic-type-r-fk2` (`hot-hatch`, `gridOrder: 3`) — `Honda Civic Type-R`
@@ -39,9 +39,11 @@
 25. `#25` `seat-leon-5f` (`hatchback`, `gridOrder: 25`) — `SEAT Leon III (5F)`
 26. `#26` `honda-jazz-gd` (`subcompact`, `gridOrder: 26`) — `Honda Jazz (GD)`
 27. `#27` `ford-focus-rs-dyb` (`hot-hatch`, `gridOrder: 27`) — `Ford Focus RS`
+28. `#28` `bmw-3-series-e90` (`sedan`, `gridOrder: 28`) — `BMW 3 Series (E90)`
+29. `#29` `bmw-m3-e92` (`coupe`, `gridOrder: 29`) — `BMW M3 (E92)`
 
 ## 3. Vehicle Schema & Asset Invariants (`data/cars/<id>.js`)
-- **Metadata:** Always set `id` (`<brand>-<model>-<chassis>`), zero-padded `number`, `carType` (`subcompact | hatchback | hot-hatch | sedan | suv | roadster`), `gridOrder`, `gridLabel`, `yearMake`, `shortTitle`, and `fullName`. Use `data/cars/_template.js` + `.agents/skills/add-car/SKILL.md` (`/add-car`), get the next free slot via `powershell -ExecutionPolicy Bypass -File ./scripts/build-manifest.ps1 -NextSlot`, and rebuild `data/manifest.js` via `powershell -ExecutionPolicy Bypass -File ./scripts/build-manifest.ps1` after any `data/cars/*.js` change.
+- **Metadata:** Always set `id` (`<brand>-<model>-<chassis>`), zero-padded `number`, `carType` (`subcompact | hatchback | hot-hatch | sedan | suv | roadster | coupe`), `gridOrder`, `gridLabel`, `yearMake`, `shortTitle`, and `fullName`. Use `data/cars/_template.js` + `.agents/skills/add-car/SKILL.md` (`/add-car`), get the next free slot via `powershell -ExecutionPolicy Bypass -File ./scripts/build-manifest.ps1 -NextSlot`, place `<id>` at its true German-market rank inside `data/popularity.json` (`standard[]` / `enthusiast[]` — never put `popularity:` in `data/cars/*.js`), and rebuild `data/manifest.js` via `powershell -ExecutionPolicy Bypass -File ./scripts/build-manifest.ps1` after any `data/cars/*.js` or `data/popularity.json` change.
 - **Engines:** Always set `fuelType` (`petrol | diesel | hybrid`) and numeric `hp` on every engine; keep trait wording non-technical. Always use language-neutral OEM engine designations in `engineBadge` (e.g., `'2.0L SKYACTIV-G • 184 HP'`, `'1.4L TFSI • 125 HP'`) — never put English words like `'Petrol'`, `'Gasoline'`, or `'NA'` in `engineBadge` (the fuel badge is rendered separately and only `'HP'` is localized).
 - **All 19 `subStats` Keys & Calibrated `0–10` Rubric (Required on Every Engine):**
   - Intra-pillar `100%` weights live on `STAT_PILLARS[].subRatings[].weight` (`30/30/25/15`, `45/25/15/15`, `40/25/20/15`, `30/25/25/20`, `40/40/20`). Score `0.0–10.0` across the full rubric (`6.0–7.4` = class average, `2.0–4.4` = major `€3k–€6k` failure risk, `9.5–10.0` = benchmark) and never embed `(X.X/10)` in headlines:

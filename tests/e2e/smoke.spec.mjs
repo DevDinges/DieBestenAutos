@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -245,15 +246,21 @@ test('homepage marquee splits unique popularity ranks odd-left / even-right with
   const leftNames = await leftSets.first().locator('.home-marquee-name').allTextContents();
   const rightNames = await rightSets.first().locator('.home-marquee-name').allTextContents();
 
-  expect(leftNames).toHaveLength(14);
-  expect(rightNames).toHaveLength(13);
-  expect(leftNames.slice(-3).reverse()).toEqual([
-    'VW Golf VII',
-    'Mercedes C-Class',
-    'Škoda Octavia IV'
-  ]);
-  expect(leftNames[0]).toBe('Honda Jazz (GD)');
-  expect(rightNames.slice(0, 3)).toEqual(['Audi A3 (8V)', 'VW Golf VII GTI / R', 'Audi A3 (8P)']);
+  const { standard: popularityRanks } = JSON.parse(
+    fs.readFileSync(path.resolve('data/popularity.json'), 'utf8')
+  );
+  const labelById = await page.evaluate(() =>
+    // eslint-disable-next-line no-undef
+    Object.fromEntries(CAR_ROSTER.map((c) => [c.id, c.gridLabel || c.shortTitle]))
+  );
+  const expectedLeft = popularityRanks.filter((_, i) => i % 2 === 0).map((id) => labelById[id]);
+  const expectedRight = popularityRanks.filter((_, i) => i % 2 === 1).map((id) => labelById[id]);
+
+  expect(leftNames).toHaveLength(expectedLeft.length);
+  expect(rightNames).toHaveLength(expectedRight.length);
+  expect(leftNames.slice(-3).reverse()).toEqual(expectedLeft.slice(0, 3));
+  expect(leftNames[0]).toBe(expectedLeft[expectedLeft.length - 1]);
+  expect(rightNames.slice(0, 3)).toEqual(expectedRight.slice(0, 3));
 
   const leftAnchor = await page.locator('#home-marquee-left').evaluate((el) => {
     const track = el.querySelector('.home-marquee-track');

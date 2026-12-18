@@ -526,7 +526,8 @@ const VEHICLE_TABS_I18N = {
       'hot-hatch': 'vs. Hot-Hatch Class Avg.',
       sedan: 'vs. Mid-Size / Exec Class Avg.',
       suv: 'vs. Compact SUV Class Avg.',
-      roadster: 'vs. Roadster Class Avg.'
+      roadster: 'vs. Roadster Class Avg.',
+      coupe: 'vs. Coupé Class Avg.'
     },
     costsClassAvgLabel: 'Class baseline',
     costsRatingsTitle: 'Running Costs Sub-Ratings',

@@ -168,8 +168,34 @@ public static class JsManifestParser {
 $carsDir = Join-Path (Join-Path $repoRoot 'data') 'cars'
 $enthCarsDir = Join-Path (Join-Path $repoRoot 'data') 'enthusiast-cars'
 $enginesDir = Join-Path (Join-Path $repoRoot 'data') 'engines'
+$popularityPath = Join-Path (Join-Path $repoRoot 'data') 'popularity.json'
 if (-not (Test-Path -LiteralPath $carsDir)) {
   throw "Missing directory: $carsDir"
+}
+
+$standardPopMap = New-Object 'System.Collections.Generic.Dictionary[string,int]' ([System.StringComparer]::Ordinal)
+$enthusiastPopMap = New-Object 'System.Collections.Generic.Dictionary[string,int]' ([System.StringComparer]::Ordinal)
+$popBytes = $null
+if (Test-Path -LiteralPath $popularityPath) {
+  $popRaw = [IO.File]::ReadAllText($popularityPath, [Text.Encoding]::UTF8).Replace("`r`n", "`n")
+  $popBytes = $utf8NoBom.GetBytes($popRaw)
+  $popJson = $popRaw | ConvertFrom-Json
+  if ($popJson.standard) {
+    $rank = 1
+    foreach ($pidItem in $popJson.standard) {
+      $pidStr = [string]$pidItem
+      if (-not $standardPopMap.ContainsKey($pidStr)) { $standardPopMap[$pidStr] = $rank }
+      $rank++
+    }
+  }
+  if ($popJson.enthusiast) {
+    $rank = 1
+    foreach ($pidItem in $popJson.enthusiast) {
+      $pidStr = [string]$pidItem
+      if (-not $enthusiastPopMap.ContainsKey($pidStr)) { $enthusiastPopMap[$pidStr] = $rank }
+      $rank++
+    }
+  }
 }
 
 if ($NextSlot -and $Mode -eq 'enthusiast') {
@@ -350,7 +376,13 @@ foreach ($cf in $carFiles) {
 
   $carLines = New-Object System.Collections.Generic.List[string]
   foreach ($rk in @('id', 'number', 'carType', 'gridOrder', 'popularity', 'gridLabel', 'yearMake', 'shortTitle', 'fullName', 'drivetrain', 'image', 'imageFacing', 'defaultEngineId')) {
-    if ($rp.ContainsKey($rk) -and -not [string]::IsNullOrWhiteSpace($rp[$rk])) {
+    if ($rk -eq 'popularity') {
+      if ($standardPopMap.ContainsKey($idVal)) {
+        $carLines.Add("    popularity: $($standardPopMap[$idVal])")
+      } elseif ($rp.ContainsKey('popularity') -and -not [string]::IsNullOrWhiteSpace($rp['popularity'])) {
+        $carLines.Add("    popularity: $($rp['popularity'])")
+      }
+    } elseif ($rp.ContainsKey($rk) -and -not [string]::IsNullOrWhiteSpace($rp[$rk])) {
       $carLines.Add("    ${rk}: $($rp[$rk])")
     }
   }
@@ -391,6 +423,9 @@ if (Test-Path -LiteralPath $enginesDir) {
     $eb = $utf8NoBom.GetBytes($normEngText)
     $allBytesStream.Write($eb, 0, $eb.Length)
   }
+}
+if ($popBytes) {
+  $allBytesStream.Write($popBytes, 0, $popBytes.Length)
 }
 $hashBytes = $sha.ComputeHash($allBytesStream.ToArray())
 $versionHash = -join ($hashBytes[0..5] | ForEach-Object { $_.ToString('x2') })
@@ -539,7 +574,13 @@ if ($Mode -eq 'all' -or $Mode -eq 'enthusiast') {
 
     $carLines = New-Object System.Collections.Generic.List[string]
     foreach ($rk in @('id', 'number', 'carType', 'gridOrder', 'popularity', 'gridLabel', 'yearMake', 'shortTitle', 'fullName', 'drivetrain', 'image', 'imageFacing', 'defaultEngineId')) {
-      if ($rp.ContainsKey($rk) -and -not [string]::IsNullOrWhiteSpace($rp[$rk])) {
+      if ($rk -eq 'popularity') {
+        if ($enthusiastPopMap.ContainsKey($idVal)) {
+          $carLines.Add("    popularity: $($enthusiastPopMap[$idVal])")
+        } elseif ($rp.ContainsKey('popularity') -and -not [string]::IsNullOrWhiteSpace($rp['popularity'])) {
+          $carLines.Add("    popularity: $($rp['popularity'])")
+        }
+      } elseif ($rp.ContainsKey($rk) -and -not [string]::IsNullOrWhiteSpace($rp[$rk])) {
         $carLines.Add("    ${rk}: $($rp[$rk])")
       }
     }
@@ -554,6 +595,9 @@ if ($Mode -eq 'all' -or $Mode -eq 'enthusiast') {
     })
   }
 
+  if ($popBytes) {
+    $enthBytesStream.Write($popBytes, 0, $popBytes.Length)
+  }
   $enthHashBytes = $sha.ComputeHash($enthBytesStream.ToArray())
   $enthVersionHash = -join ($enthHashBytes[0..5] | ForEach-Object { $_.ToString('x2') })
   $sortedEnth = @($enthParsed | Sort-Object Num, Id)

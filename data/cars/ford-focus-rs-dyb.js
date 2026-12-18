@@ -5,7 +5,6 @@ registerAutoDuelVehicle({
     number: '27',
     carType: 'hot-hatch',
     gridOrder: 27,
-    popularity: 24,
     gridLabel: 'Ford Focus RS',
     yearMake: '2016-2018 FORD',
     shortTitle: 'FOCUS RS (Mk3)',

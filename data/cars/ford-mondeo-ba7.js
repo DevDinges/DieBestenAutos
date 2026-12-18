@@ -5,7 +5,6 @@ registerAutoDuelVehicle({
     number: '05',
     carType: 'sedan',
     gridOrder: 5,
-    popularity: 9,
     gridLabel: 'Ford Mondeo',
     yearMake: '2007-2014 FORD',
     shortTitle: 'MONDEO (BA7)',

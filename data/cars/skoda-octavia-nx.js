@@ -5,7 +5,6 @@ registerAutoDuelVehicle({
     number: '18',
     carType: 'sedan',
     gridOrder: 18,
-    popularity: 5,
     gridLabel: 'Škoda Octavia IV',
     yearMake: '2020-2026 ŠKODA',
     shortTitle: 'OCTAVIA IV (NX)',

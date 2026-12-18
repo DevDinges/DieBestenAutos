@@ -5,7 +5,6 @@ registerAutoDuelVehicle({
     number: '13',
     carType: 'sedan',
     gridOrder: 13,
-    popularity: 20,
     gridLabel: 'Toyota Avensis',
     yearMake: '2008-2018 TOYOTA',
     shortTitle: 'AVENSIS (T27)',
