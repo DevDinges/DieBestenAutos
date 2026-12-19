@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '10',
     carType: 'suv',
     gridOrder: 10,
-    gridLabel: 'Toyota RAV4',
+    gridLabel: 'Toyota RAV4 (XA30)',
     yearMake: '2006-2013 TOYOTA',
     shortTitle: 'RAV4 (XA30)',
     fullName: '2006-2013 Toyota RAV4 (XA30)',

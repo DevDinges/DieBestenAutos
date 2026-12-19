@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '04',
     carType: 'hot-hatch',
     gridOrder: 4,
-    gridLabel: 'Peugeot 308 GTi',
+    gridLabel: 'Peugeot 308 GTi (T9)',
     yearMake: '2015-2020 PEUGEOT',
     shortTitle: '308 GTi (T9)',
     fullName: '2015-2020 Peugeot 308 GTi (T9)',

@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '24',
     carType: 'hatchback',
     gridOrder: 24,
-    gridLabel: 'Renault Mégane IV',
+    gridLabel: 'Renault Mégane IV (BFB)',
     yearMake: '2016-2024 RENAULT',
     shortTitle: 'MÉGANE IV',
     fullName: '2016-2024 Renault Mégane IV',

@@ -251,7 +251,7 @@ test('homepage marquee splits unique popularity ranks odd-left / even-right with
   );
   const labelById = await page.evaluate(() =>
     // eslint-disable-next-line no-undef
-    Object.fromEntries(CAR_ROSTER.map((c) => [c.id, c.gridLabel || c.shortTitle]))
+    Object.fromEntries(CAR_ROSTER.map((c) => [c.id, getSmashGridLabel(c)]))
   );
   const expectedLeft = popularityRanks.filter((_, i) => i % 2 === 0).map((id) => labelById[id]);
   const expectedRight = popularityRanks.filter((_, i) => i % 2 === 1).map((id) => labelById[id]);

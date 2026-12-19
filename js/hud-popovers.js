@@ -2,14 +2,40 @@
 // AUTO DUEL — HUD Popovers, Tooltips, Weight Equalizer & Car Request Modal
 // ============================================================================
 
-function initSpecHoverTooltip() {
-  if (document.getElementById('spec-hover-tooltip')) return;
+function createSpecTooltipEl() {
   const tipEl = document.createElement('div');
   tipEl.id = 'spec-hover-tooltip';
   tipEl.className = 'spec-hover-tooltip';
   tipEl.setAttribute('role', 'tooltip');
   tipEl.setAttribute('aria-hidden', 'true');
   document.body.appendChild(tipEl);
+  return tipEl;
+}
+
+function positionSpecTooltipEl(tipEl, el) {
+  const rect = el.getBoundingClientRect();
+  const tipRect = tipEl.getBoundingClientRect();
+  const margin = 10;
+  const gap = 8;
+  const left = Math.max(
+    margin,
+    Math.min(
+      window.innerWidth - tipRect.width - margin,
+      rect.left + rect.width / 2 - tipRect.width / 2
+    )
+  );
+  let top = rect.top - tipRect.height - gap;
+  if (top < margin) top = rect.bottom + gap;
+  if (top + tipRect.height > window.innerHeight - margin) {
+    top = Math.max(margin, window.innerHeight - tipRect.height - margin);
+  }
+  tipEl.style.left = `${Math.round(left)}px`;
+  tipEl.style.top = `${Math.round(top)}px`;
+}
+
+function initSpecHoverTooltip() {
+  if (document.getElementById('spec-hover-tooltip')) return;
+  const tipEl = createSpecTooltipEl();
 
   let activeTarget = null;
   let showTimer = null;
@@ -20,22 +46,6 @@ function initSpecHoverTooltip() {
     activeTarget = null;
     tipEl.classList.remove('is-visible');
     tipEl.setAttribute('aria-hidden', 'true');
-  };
-
-  const positionTip = (el) => {
-    const rect = el.getBoundingClientRect();
-    const tipRect = tipEl.getBoundingClientRect();
-    const margin = 10;
-    const gap = 8;
-    let left = rect.left + rect.width / 2 - tipRect.width / 2;
-    left = Math.max(margin, Math.min(window.innerWidth - tipRect.width - margin, left));
-    let top = rect.top - tipRect.height - gap;
-    if (top < margin) top = rect.bottom + gap;
-    if (top + tipRect.height > window.innerHeight - margin) {
-      top = Math.max(margin, window.innerHeight - tipRect.height - margin);
-    }
-    tipEl.style.left = `${Math.round(left)}px`;
-    tipEl.style.top = `${Math.round(top)}px`;
   };
 
   const showTip = (el) => {
@@ -52,7 +62,7 @@ function initSpecHoverTooltip() {
     `;
     tipEl.setAttribute('aria-hidden', 'false');
     tipEl.classList.add('is-visible');
-    positionTip(el);
+    positionSpecTooltipEl(tipEl, el);
   };
 
   document.addEventListener('mouseover', (e) => {
@@ -80,7 +90,26 @@ function initSpecHoverTooltip() {
     hideTip();
   });
 
-  document.addEventListener('mousedown', hideTip, { passive: true });
+  const isTouchTipContext = () =>
+    window.innerWidth <= 1080 ||
+    Boolean(window.matchMedia && window.matchMedia('(hover: none)').matches);
+
+  document.addEventListener('click', (e) => {
+    if (!isTouchTipContext()) return;
+    const target = e.target.closest('[data-tip-body]');
+    if (!target || e.target.closest('[data-dossier-stat]')) {
+      if (activeTarget) hideTip();
+      return;
+    }
+    if (activeTarget === target && tipEl.classList.contains('is-visible')) return hideTip();
+    e.stopPropagation();
+    activeTarget = target;
+    showTip(target);
+  });
+
+  document.addEventListener('mousedown', (e) => {
+    if (!e.target.closest?.('[data-tip-body]')) hideTip();
+  });
   document.addEventListener('scroll', hideTip, { capture: true, passive: true });
 }
 

@@ -417,7 +417,6 @@ function buildVehicleHeroMarkup(baseCar, car, gallery, paints, idx, ui) {
       <div class="vehicle-turntable-stage" id="vehicle-turntable-stage">
         <img id="vehicle-turntable-img" src="${activeSlide.src}" alt="${escapeHtmlAttr(`${car.fullName} — ${activeSlide.label}`)}" class="${activeSlide.mirrored ? 'mirrored-car' : ''}" draggable="false" />
         <div class="vehicle-turntable-overlay-top">
-          <span class="vehicle-orbit-badge">⟳ ${ui.orbitBadge}</span>
           <button type="button" class="vehicle-fullscreen-btn" id="vehicle-fullscreen-btn">⤢ ${ui.fullscreenBtn}</button>
         </div>
       </div>
@@ -433,7 +432,7 @@ function buildVehicleHeroMarkup(baseCar, car, gallery, paints, idx, ui) {
       <div class="vehicle-rail-head">
         <div class="vehicle-rail-identity">
           <span class="vehicle-rail-kicker">${car.yearMake}</span>
-          <h1 class="vehicle-rail-title">${car.shortTitle}</h1>
+          <h1 class="vehicle-rail-title">${localizeCarDisplayTitle(car.shortTitle)}</h1>
           <div class="vehicle-rail-tags">
             <span class="vehicle-rail-tag">${getCarTypeLabel(getCarType(baseCar))}</span>
             <span class="vehicle-rail-tag">${car.drivetrain}</span>
@@ -494,6 +493,7 @@ function bindVehicleDropdowns() {
         vehicleViewEngineId = opt.getAttribute('data-eng-opt');
         vehicleViewGearboxId = null;
         renderVehicleView();
+        flashVehiclePowertrainTrigger('vehicle-engine-trigger');
       });
     });
   }
@@ -513,9 +513,19 @@ function bindVehicleDropdowns() {
         e.stopPropagation();
         vehicleViewGearboxId = opt.getAttribute('data-gb-opt');
         renderVehicleView();
+        flashVehiclePowertrainTrigger('vehicle-gearbox-trigger');
       });
     });
   }
+}
+
+function flashVehiclePowertrainTrigger(triggerId) {
+  const el = document.getElementById(triggerId);
+  if (!el) return;
+  el.classList.remove('is-powertrain-updated');
+  void el.offsetWidth;
+  el.classList.add('is-powertrain-updated');
+  setTimeout(() => el.classList.remove('is-powertrain-updated'), 500);
 }
 
 function bindVehiclePaintControls(paints, ui) {
@@ -691,6 +701,7 @@ function renderVehicleView() {
   bindVehiclePaintControls(paints, ui);
   bindVehicleCtaButtons(car);
   renderVehicleInDepthTabs(car);
+  if (typeof syncMobileSheetBackdrop === 'function') syncMobileSheetBackdrop();
   if (typeof maybeStartPageTour === 'function') maybeStartPageTour('vehicle');
 }
 

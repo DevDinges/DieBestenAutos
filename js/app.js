@@ -103,7 +103,7 @@ function applyStaticTranslations() {
   if (typeof renderWeightEqualizer === 'function') renderWeightEqualizer();
   if (typeof syncTourHelpButton === 'function') syncTourHelpButton();
   applyCarRequestTranslations(ui);
-  applyMobileWarningTranslations(ui);
+  if (typeof applyMobileStaticTranslations === 'function') applyMobileStaticTranslations(ui);
   renderHomeLanding();
 }
 
@@ -424,6 +424,7 @@ function renderActiveDuelMatchup() {
 
   renderCarTraitsTray(leftCar, 'traits-left');
   renderCarTraitsTray(rightCar, 'traits-right');
+  if (typeof syncMobileDuelArena === 'function') syncMobileDuelArena(leftCar, rightCar);
   syncCarViewportAlignment();
 
   if (smashAlignmentTimer) clearTimeout(smashAlignmentTimer);
@@ -442,6 +443,7 @@ function updateArena() {
   syncArenaStageClasses(flags, pendingCompareLoad);
   applyStaticTranslations();
   syncTopNavState();
+  if (typeof syncMobileShellState === 'function') syncMobileShellState();
   syncBrowserHistory();
   renderSmashPicker();
 
@@ -562,6 +564,13 @@ function closeAllMenusAndModals(skipHistory = false) {
     const menu = document.getElementById(menuId);
     if (btn && menu) setPopupOpen(btn, menu, false);
   });
+  if (typeof rankingOpenDropdown !== 'undefined') rankingOpenDropdown = null;
+  document.querySelectorAll('.ranking-budget-wrap.open, .ranking-dd-wrap.open').forEach((el) => {
+    el.classList.remove('open');
+    const trig = el.querySelector('[aria-expanded="true"]');
+    if (trig) trig.setAttribute('aria-expanded', 'false');
+  });
+  if (typeof closeMobileSheetsAndMenus === 'function') closeMobileSheetsAndMenus(skipHistory);
 }
 
 function initGarageDoorIntro(onComplete) {
@@ -573,7 +582,17 @@ function initGarageDoorIntro(onComplete) {
   const prefersReduced =
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) {
+  const isMobileIntro = window.innerWidth <= 768;
+  let mobileSeen = false;
+  if (isMobileIntro) {
+    try {
+      mobileSeen = sessionStorage.getItem('autoduel_intro_seen') === '1';
+      if (!mobileSeen) sessionStorage.setItem('autoduel_intro_seen', '1');
+    } catch (_err) {
+      mobileSeen = false;
+    }
+  }
+  if (prefersReduced || mobileSeen) {
     door.classList.add('is-complete');
     if (typeof onComplete === 'function') onComplete();
     return;
@@ -585,9 +604,11 @@ function initGarageDoorIntro(onComplete) {
     door.classList.add('is-complete');
     if (typeof onComplete === 'function') onComplete();
   };
+  const chargeDelayMs = isMobileIntro ? 240 : 680;
+  const safetyMs = isMobileIntro ? 1300 : 2900;
   requestAnimationFrame(() => {
     door.classList.add('is-charging');
-    setTimeout(() => door.classList.add('is-opening'), 680);
+    setTimeout(() => door.classList.add('is-opening'), chargeDelayMs);
   });
   const leftPanel = door.querySelector('.door-panel-left');
   if (leftPanel) {
@@ -595,7 +616,7 @@ function initGarageDoorIntro(onComplete) {
       if (e.propertyName === 'transform') finishDoor();
     });
   }
-  setTimeout(finishDoor, 2900);
+  setTimeout(finishDoor, safetyMs);
 }
 
 function handleDossierKeyNav(e) {
@@ -647,7 +668,7 @@ function handleGlobalKeydown(e) {
     'stat-dossier-modal',
     'engine-picker-modal',
     'car-request-modal',
-    'mobile-warning-modal'
+    'mobile-utility-sheet'
   ].some(isElementOpen);
   if (isVehicleView && !isInput && !anyModalOpen && arrowDelta) {
     e.preventDefault();
@@ -655,10 +676,6 @@ function handleGlobalKeydown(e) {
     return;
   }
   if (e.key === 'Escape') {
-    if (isElementOpen('mobile-warning-modal')) {
-      dismissMobileWarningModal(true);
-      return;
-    }
     closeAllMenusAndModals();
   }
 }
@@ -811,63 +828,6 @@ function bindModalAndLightboxEvents() {
   }
 }
 
-let mobileWarningBarClosed = false;
-
-function isMobileOrTabletVisitor() {
-  if (window.innerWidth <= 1024) return true;
-  if (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches)
-    return true;
-  const ua = navigator.userAgent || '';
-  if (/Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Tablet|Mobile/i.test(ua)) return true;
-  return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-}
-
-function applyMobileWarningTranslations(ui) {
-  setElText('mobile-warning-badge', ui.mobileWarnBadge);
-  setElText('mobile-warning-title', ui.mobileWarnTitle);
-  setElText('mobile-warning-text', ui.mobileWarnBody);
-  setElText('mobile-warning-cta-btn', ui.mobileWarnCta);
-  setElText('mobile-warning-bar-text', ui.mobileWarnBar);
-  setElAriaLabel('mobile-warning-close-btn', ui.mobileWarnClose);
-  setElAriaLabel('mobile-warning-bar-close-btn', ui.mobileWarnClose);
-}
-
-function openMobileWarningModal() {
-  const modal = document.getElementById('mobile-warning-modal');
-  const bar = document.getElementById('mobile-warning-bar');
-  if (!modal) return;
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
-  if (bar) bar.hidden = true;
-}
-
-function dismissMobileWarningModal(showBar = true) {
-  const modal = document.getElementById('mobile-warning-modal');
-  if (!modal || !modal.classList.contains('open')) return;
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
-  const bar = document.getElementById('mobile-warning-bar');
-  if (showBar && bar && !mobileWarningBarClosed) bar.hidden = false;
-}
-
-function initMobileWarning() {
-  const ctaBtn = document.getElementById('mobile-warning-cta-btn');
-  const closeBtn = document.getElementById('mobile-warning-close-btn');
-  const backdrop = document.getElementById('mobile-warning-backdrop');
-  const barCloseBtn = document.getElementById('mobile-warning-bar-close-btn');
-
-  if (ctaBtn) ctaBtn.addEventListener('click', () => dismissMobileWarningModal(true));
-  if (closeBtn) closeBtn.addEventListener('click', () => dismissMobileWarningModal(true));
-  if (backdrop) backdrop.addEventListener('click', () => dismissMobileWarningModal(true));
-  if (barCloseBtn) {
-    barCloseBtn.addEventListener('click', () => {
-      mobileWarningBarClosed = true;
-      const bar = document.getElementById('mobile-warning-bar');
-      if (bar) bar.hidden = true;
-    });
-  }
-}
-
 function resolveHashCar(rawId) {
   try {
     return getBaseCarById(normalizeCarId(decodeURIComponent(String(rawId || '').trim())));
@@ -938,11 +898,8 @@ function applyInitialHashRoute() {
 }
 
 function initAutoDuel() {
-  initMobileWarning();
   applyInitialHashRoute();
-  initGarageDoorIntro(() => {
-    if (isMobileOrTabletVisitor()) openMobileWarningModal();
-  });
+  initGarageDoorIntro();
   initTopNav();
   initCatalogControls();
   initHudUtilityMenus();
@@ -951,6 +908,7 @@ function initAutoDuel() {
   initWeightEqualizerMenu();
   bindHomeAndBrandHandlers();
   bindModalAndLightboxEvents();
+  if (typeof initMobileShell === 'function') initMobileShell();
 
   document.addEventListener('keydown', handleGlobalKeydown);
   window.addEventListener('resize', syncCarViewportAlignment);

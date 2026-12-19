@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '01',
     carType: 'hatchback',
     gridOrder: 1,
-    gridLabel: 'Toyota Auris',
+    gridLabel: 'Toyota Auris (E180)',
     yearMake: '2012-2019 TOYOTA',
     shortTitle: 'AURIS (E180)',
     fullName: '2012-2019 Toyota Auris (E180)',

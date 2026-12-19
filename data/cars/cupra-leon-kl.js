@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '20',
     carType: 'sedan',
     gridOrder: 20,
-    gridLabel: 'Cupra Leon ST',
+    gridLabel: 'Cupra Leon ST (KL)',
     yearMake: '2020-2026 CUPRA',
     shortTitle: 'LEON ST (KL)',
     fullName: '2020-2026 Cupra Leon Sportstourer (KL)',

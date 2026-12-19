@@ -4,8 +4,23 @@
 
 // Update Static HUD Text for Current Language
 
+function localizeCarDisplayTitle(rawTitle) {
+  const str = String(rawTitle || '');
+  if (currentLang === 'de') {
+    return str
+      .replace(/\b3 SERIES\b/g, '3ER')
+      .replace(/\b3 Series\b/g, '3er')
+      .replace(/\bC-CLASS\b/g, 'C-KLASSE')
+      .replace(/\bC-Class\b/g, 'C-Klasse');
+  }
+  if (currentLang === 'ru') {
+    return str.replace(/\b3 SERIES\b/g, '3 СЕРИИ').replace(/\b3 Series\b/g, '3 серии');
+  }
+  return str;
+}
+
 function getSmashGridLabel(baseCar) {
-  return baseCar.gridLabel || baseCar.shortTitle || baseCar.fullName;
+  return localizeCarDisplayTitle(baseCar.gridLabel || baseCar.shortTitle || baseCar.fullName);
 }
 
 function getCarAlphabeticalSortKey(baseCar) {

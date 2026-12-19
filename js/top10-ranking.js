@@ -331,7 +331,7 @@ function buildRankingBoardsBarHtml(boards, activeBoard, ui) {
           </div>
           <div class="ranking-budget-stepper-row">
             <button type="button" class="ranking-budget-step-btn" data-ranking-budget-step="-1000">−1k</button>
-            <label class="ranking-budget-input-wrap"><span>€</span><input type="number" class="ranking-budget-input" id="ranking-budget-input" min="1000" max="500000" step="1000" value="${rankingMaxPrice > 0 ? rankingMaxPrice : ''}" placeholder="Any" /></label>
+            <label class="ranking-budget-input-wrap"><span>€</span><input type="number" class="ranking-budget-input" id="ranking-budget-input" min="1000" max="500000" step="1000" value="${rankingMaxPrice > 0 ? rankingMaxPrice : ''}" placeholder="${escapeHtmlAttr(ui.rankingBudgetPlaceholder)}" /></label>
             <button type="button" class="ranking-budget-step-btn" data-ranking-budget-step="1000">+1k</button>
           </div>
           <div class="ranking-budget-presets">${presetsHtml}</div>

@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '18',
     carType: 'sedan',
     gridOrder: 18,
-    gridLabel: 'Škoda Octavia IV',
+    gridLabel: 'Škoda Octavia IV (NX)',
     yearMake: '2020-2026 ŠKODA',
     shortTitle: 'OCTAVIA IV (NX)',
     fullName: '2020-2026 Škoda Octavia IV Combi (NX)',

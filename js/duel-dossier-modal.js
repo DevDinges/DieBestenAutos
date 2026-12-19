@@ -299,6 +299,7 @@ function updateDossierNavPills(statKey) {
     document.getElementById('dossier-nav-next-text'),
     idx < list.length - 1 ? list[idx + 1] : null
   );
+  if (typeof syncMobileDossierNav === 'function') syncMobileDossierNav(idx, list.length);
 }
 
 function stepStatDossier(delta) {
@@ -808,6 +809,7 @@ function buildFusedPriceBreakdownHtml(leftCar, rightCar, ui) {
         <span class="fused-price-car-tag fused-price-car-c1">${leftCar.shortTitle}</span>
         <span class="price-popover-header-title">${ui.priceTitle}</span>
         <span class="fused-price-car-tag fused-price-car-c2">${rightCar.shortTitle}</span>
+        <button type="button" class="fused-price-close-btn" data-close-price-popover="true" aria-label="${escapeHtmlAttr(ui.closeBtn)}">✕</button>
       </div>
       <div class="fused-price-grid">
         <div class="fused-price-row" data-dep-row="msrp"><span class="price-metric-val fused-pm-left" data-dep-val-side="left">${formatEuroAmount(l.msrp)}</span><span class="price-metric-label fused-pm-label">${ui.priceMsrpLabel}</span><span class="price-metric-val fused-pm-right" data-dep-val-side="right">${formatEuroAmount(r.msrp)}</span></div>
@@ -892,20 +894,22 @@ function bindFusedPricePopoverEvents() {
   const hintText = t().priceCurveHint;
   document.querySelectorAll('[data-fused-dep-scope]').forEach((scope) => {
     scope.querySelectorAll('.fused-dep-point, .fused-dep-hit').forEach((el) => {
-      el.addEventListener('mouseenter', () =>
+      const show = () =>
         applyFusedDepHighlight(
           scope,
           el.getAttribute('data-dep-key'),
           el.getAttribute('data-dep-side'),
           hintText
-        )
-      );
+        );
+      el.addEventListener('mouseenter', show);
+      el.addEventListener('click', show);
       el.addEventListener('mouseleave', () => applyFusedDepHighlight(scope, null, null, hintText));
     });
     scope.querySelectorAll('[data-dep-row]').forEach((row) => {
-      row.addEventListener('mouseenter', () =>
-        applyFusedDepHighlight(scope, row.getAttribute('data-dep-row'), 'both', hintText)
-      );
+      const showRow = () =>
+        applyFusedDepHighlight(scope, row.getAttribute('data-dep-row'), 'both', hintText);
+      row.addEventListener('mouseenter', showRow);
+      row.addEventListener('click', showRow);
       row.addEventListener('mouseleave', () => applyFusedDepHighlight(scope, null, null, hintText));
     });
   });

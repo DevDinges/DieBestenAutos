@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '03',
     carType: 'hot-hatch',
     gridOrder: 3,
-    gridLabel: 'Honda Civic Type-R',
+    gridLabel: 'Honda Civic Type-R (FK2)',
     yearMake: '2015-2017 HONDA',
     shortTitle: 'CIVIC TYPE R (FK2)',
     fullName: '2015-2017 Honda Civic Type R (FK2)',

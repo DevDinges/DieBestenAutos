@@ -2,7 +2,7 @@
 <html lang="de" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Die besten Autos: Gebrauchtwagen-Vergleich &amp; Top 10</title>
   <meta name="description" content="Autos, Motoren &amp; Getriebe im Direktduell: 5 Kategorien, 19 Bewertungen, typische Schwachstellen, Reparaturkosten &amp; eigene Gewichtung — kostenlos." />
   <meta name="theme-color" content="#151b24" />
@@ -94,6 +94,8 @@
   <link rel="stylesheet" href="css/vehicle-trims-specs.css?v=20261217v1" />
   <link rel="stylesheet" href="css/top10-ranking.css?v=20261217v1" />
   <link rel="stylesheet" href="css/top10-list.css?v=20261217v1" />
+  <link rel="stylesheet" href="css/mobile-shell.css?v=20261219v3" />
+  <link rel="stylesheet" href="css/mobile-views.css?v=20261219v3" />
 </head>
 <body class="is-home-view">
   <!-- Armored Split-Door Intro Overlay (Plays on initial load/refresh) -->
@@ -150,6 +152,30 @@
   <!-- Top Navigation Bar (Redesigned 3-Zone Motorsport HUD) -->
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
+      <div class="mobile-topbar-left" id="mobile-topbar-left">
+        <button
+          type="button"
+          class="hud-pill-btn mobile-hud-icon-btn"
+          id="mobile-back-btn"
+          aria-label="Zurück"
+        >
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="hud-pill-btn mobile-hud-icon-btn"
+          id="mobile-tour-btn"
+          aria-label="Seiten-Tutorial starten"
+        >
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M9.4 9.2a2.7 2.7 0 0 1 5.1.9c0 1.7-2.5 2.2-2.5 3.8"></path>
+            <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </button>
+      </div>
       <div class="topbar-left">
         <nav class="stage-nav" aria-label="Primary Views">
           <button type="button" class="stage-nav-btn" id="nav-catalog-btn" data-nav="catalog">
@@ -341,6 +367,23 @@
             <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none"></circle>
           </svg>
         </button>
+
+        <!-- Mobile & Tablet Utility Menu Trigger -->
+        <button
+          type="button"
+          class="hud-pill-btn mobile-menu-trigger"
+          id="mobile-menu-btn"
+          aria-haspopup="dialog"
+          aria-controls="mobile-utility-sheet"
+          aria-expanded="false"
+        >
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <span class="mobile-menu-btn-label" id="mobile-menu-btn-label">Menü</span>
+        </button>
       </div>
     </div>
   </header>
@@ -451,15 +494,17 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
                     <span class="home-upcoming-title" id="home-upcoming-suggestion">AUTOFINDER</span>
                   </div>
 
-                  <div class="home-upcoming-tile is-mobile" aria-disabled="true">
+                  <div class="home-upcoming-tile is-mobile is-more" aria-disabled="true">
                     <span class="home-upcoming-icon" aria-hidden="true">
                       <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="9" y="4" width="14" height="24" rx="2.5" />
-                        <line x1="13.5" y1="7.5" x2="18.5" y2="7.5" />
-                        <circle cx="16" cy="24" r="1" fill="currentColor" stroke="none" />
+                        <rect x="5" y="5" width="9" height="9" rx="2" />
+                        <rect x="18" y="5" width="9" height="9" rx="2" />
+                        <rect x="5" y="18" width="9" height="9" rx="2" />
+                        <line x1="22.5" y1="18.5" x2="22.5" y2="26.5" />
+                        <line x1="18.5" y1="22.5" x2="26.5" y2="22.5" />
                       </svg>
                     </span>
-                    <span class="home-upcoming-title" id="home-upcoming-mystery">MOBILE-OPTIMIERUNG</span>
+                    <span class="home-upcoming-title" id="home-upcoming-mystery">WEITERE FEATURES</span>
                   </div>
                 </div>
               </div>
@@ -498,7 +543,7 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
           <div class="smash-slots-bar" id="smash-slots-bar"></div>
         </div>
 
-        <div class="catalog-controls-bar" id="catalog-controls-bar">
+        <div class="catalog-controls-bar is-drawer-open" id="catalog-controls-bar">
           <div class="search-field-wrap" id="catalog-search-wrap">
             <button
               type="button"
@@ -516,28 +561,46 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
             <div class="search-help-popover" id="catalog-search-help-popover" role="dialog" aria-hidden="true"></div>
           </div>
 
-          <div class="catalog-brand-wrap">
-            <div class="sort-custom-wrap brand-custom-wrap" id="catalog-brand-dropdown">
-              <button type="button" class="sort-custom-trigger brand-custom-trigger" id="catalog-brand-trigger" aria-label="Brand" aria-expanded="false">
-                <span id="catalog-brand-current">All Brands</span>
-                <span class="sort-chevron">▾</span>
-              </button>
-              <div class="sort-custom-menu brand-custom-menu" id="catalog-brand-menu" role="listbox"></div>
+          <button
+            type="button"
+            class="mobile-filter-toggle-btn"
+            id="catalog-mobile-filter-btn"
+            aria-expanded="true"
+            aria-controls="catalog-mobile-drawer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="7" y1="12" x2="17" y2="12"></line>
+              <line x1="10" y1="18" x2="14" y2="18"></line>
+            </svg>
+            <span id="catalog-mobile-filter-label">Filter &amp; Sortierung</span>
+            <span class="mobile-filter-badge" id="catalog-mobile-filter-badge" hidden>0</span>
+          </button>
+
+          <div class="catalog-mobile-drawer" id="catalog-mobile-drawer">
+            <div class="catalog-brand-wrap">
+              <div class="sort-custom-wrap brand-custom-wrap" id="catalog-brand-dropdown">
+                <button type="button" class="sort-custom-trigger brand-custom-trigger" id="catalog-brand-trigger" aria-label="Brand" aria-expanded="false">
+                  <span id="catalog-brand-current">All Brands</span>
+                  <span class="sort-chevron">▾</span>
+                </button>
+                <div class="sort-custom-menu brand-custom-menu" id="catalog-brand-menu" role="listbox"></div>
+              </div>
             </div>
-          </div>
 
-          <div class="catalog-filter-pills-wrap" id="catalog-filter-pills-wrap">
-            <div class="catalog-filter-pills" id="catalog-filter-pills" role="tablist" aria-label="Filter by body type"></div>
-          </div>
+            <div class="catalog-filter-pills-wrap" id="catalog-filter-pills-wrap">
+              <div class="catalog-filter-pills" id="catalog-filter-pills" role="tablist" aria-label="Filter by body type"></div>
+            </div>
 
-          <div class="catalog-sort-wrap">
-            <span class="sort-label" id="catalog-sort-label">Sort</span>
-            <div class="sort-custom-wrap" id="catalog-sort-dropdown">
-              <button type="button" class="sort-custom-trigger" id="catalog-sort-trigger" aria-expanded="false">
-                <span id="catalog-sort-current">Popularity</span>
-                <span class="sort-chevron">▾</span>
-              </button>
-              <div class="sort-custom-menu" id="catalog-sort-menu" role="listbox"></div>
+            <div class="catalog-sort-wrap">
+              <span class="sort-label" id="catalog-sort-label">Sort</span>
+              <div class="sort-custom-wrap" id="catalog-sort-dropdown">
+                <button type="button" class="sort-custom-trigger" id="catalog-sort-trigger" aria-expanded="false">
+                  <span id="catalog-sort-current">Popularity</span>
+                  <span class="sort-chevron">▾</span>
+                </button>
+                <div class="sort-custom-menu" id="catalog-sort-menu" role="listbox"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -565,6 +628,9 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
           </section>
         </div>
       </div>
+
+      <!-- Mobile Sticky C1 vs C2 Score Bar -->
+      <div class="mobile-duel-sticky-bar" id="mobile-duel-sticky-bar" aria-hidden="true"></div>
 
       <!-- Left Car Visual -->
       <div class="car-viewport viewport-left" id="viewport-left">
@@ -623,6 +689,9 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
         <!-- Remarkable Positive & Negative Traits directly under Left Car Picture -->
         <div class="car-traits-tray" id="traits-left"></div>
       </div>
+
+      <!-- Mobile Collapsible Pros, Cons & Buyer Fit Drawer -->
+      <div class="mobile-duel-traits-wrap" id="mobile-duel-traits-wrap"></div>
 
       <!-- Center Fused Stats Console -->
       <div class="center-console-col">
@@ -719,6 +788,9 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
         </button>
       </div>
       <div class="lightbox-image-frame">
+        <img id="lightbox-img" src="" alt="Full car showcase view" />
+      </div>
+      <div class="lightbox-footer-bar">
         <button
           type="button"
           class="lightbox-nav-btn lightbox-prev-btn"
@@ -727,7 +799,10 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
         >
           ‹
         </button>
-        <img id="lightbox-img" src="" alt="Full car showcase view" />
+        <div class="lightbox-angle-bar">
+          <span class="lightbox-angle-label" id="lightbox-angle-label">Front-Side</span>
+          <div class="lightbox-dots" id="lightbox-dots"></div>
+        </div>
         <button
           type="button"
           class="lightbox-nav-btn lightbox-next-btn"
@@ -736,10 +811,6 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
         >
           ›
         </button>
-        <div class="lightbox-angle-bar">
-          <span class="lightbox-angle-label" id="lightbox-angle-label">Front-Side</span>
-          <div class="lightbox-dots" id="lightbox-dots"></div>
-        </div>
       </div>
     </div>
   </div>
@@ -764,6 +835,17 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
 
       <div class="stat-dossier-body" id="stat-dossier-body">
         <!-- Rendered dynamically by app.js -->
+      </div>
+      <div class="dossier-mobile-nav-bar" id="dossier-mobile-nav-bar">
+        <button type="button" class="dossier-mobile-step-btn" id="dossier-mobile-prev">
+          <span aria-hidden="true">◀</span>
+          <span id="dossier-mobile-prev-label">Vorherige</span>
+        </button>
+        <span class="dossier-mobile-step-pos" id="dossier-mobile-step-pos"></span>
+        <button type="button" class="dossier-mobile-step-btn" id="dossier-mobile-next">
+          <span id="dossier-mobile-next-label">Nächste</span>
+          <span aria-hidden="true">▶</span>
+        </button>
       </div>
     </div>
     <button type="button" class="dossier-nav-pill dossier-nav-next is-hidden" id="dossier-nav-next" aria-label="Next rating dossier">
@@ -893,63 +975,119 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
     </div>
   </div>
 
-  <!-- Mobile & Tablet Desktop-Recommended Warning Pop-up & Bottom Bar -->
+  <!-- Mobile Bottom Sheet Backdrop & Utility Menu Sheet -->
+  <div class="mobile-sheet-backdrop" id="mobile-sheet-backdrop" aria-hidden="true"></div>
+
   <div
-    class="mobile-warning-modal"
-    id="mobile-warning-modal"
+    class="mobile-utility-sheet"
+    id="mobile-utility-sheet"
     role="dialog"
     aria-modal="true"
     aria-hidden="true"
-    aria-labelledby="mobile-warning-title"
+    aria-labelledby="mobile-utility-title"
   >
-    <div class="mobile-warning-backdrop" id="mobile-warning-backdrop"></div>
-    <div class="mobile-warning-dialog">
-      <div class="mobile-warning-header">
-        <span class="mobile-warning-badge" id="mobile-warning-badge">HINWEIS · DESKTOP EMPFOHLEN</span>
-        <button
-          type="button"
-          class="mobile-warning-close"
-          id="mobile-warning-close-btn"
-          aria-label="Hinweis schließen"
-        >
-          ✕
+    <div class="mobile-sheet-handle" aria-hidden="true"></div>
+    <div class="mobile-utility-header">
+      <span class="mobile-utility-title" id="mobile-utility-title">MENÜ &amp; EINSTELLUNGEN</span>
+      <button type="button" class="mobile-utility-close" id="mobile-utility-close-btn" aria-label="Menü schließen">✕</button>
+    </div>
+    <div class="mobile-utility-body">
+      <div class="mobile-utility-row">
+        <span class="mobile-utility-label" id="mobile-lang-label">Sprache</span>
+        <div class="lang-switcher mobile-lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-choice="en">EN</button>
+          <button type="button" class="lang-btn active" data-lang-choice="de">DE</button>
+          <button type="button" class="lang-btn" data-lang-choice="ru">RU</button>
+        </div>
+      </div>
+      <div class="mobile-utility-row">
+        <span class="mobile-utility-label" id="mobile-theme-label">Darstellung</span>
+        <button type="button" class="mobile-utility-action-pill" id="mobile-theme-toggle-btn">
+          <span id="mobile-theme-state-label">Dunkel</span>
         </button>
       </div>
-      <div class="mobile-warning-body">
-        <div class="mobile-warning-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="17" x2="12" y2="21"></line>
+      <div class="mobile-utility-actions">
+        <button type="button" class="mobile-utility-item" id="mobile-menu-classes-btn">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
           </svg>
-        </div>
-        <h2 class="mobile-warning-title" id="mobile-warning-title">Für PC &amp; Desktop optimiert</h2>
-        <p class="mobile-warning-text" id="mobile-warning-text">
-          Die besten Autos.de ist aktuell noch nicht für Smartphones und Tablets optimiert. Für das beste Erlebnis – inklusive Duelle, Detailansichten und Top 10 – nutze die Seite bitte am PC. Die volle Mobile-Optimierung folgt mit Version 2.0.
-        </p>
-        <div class="mobile-warning-actions">
-          <button type="button" class="mobile-warning-cta" id="mobile-warning-cta-btn">Trotzdem fortfahren</button>
-        </div>
+          <span id="mobile-menu-classes-label">Index-Klassen</span>
+        </button>
+        <button type="button" class="mobile-utility-item" id="mobile-menu-request-btn">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span id="mobile-menu-request-label">Auto vorschlagen</span>
+        </button>
       </div>
+      <nav class="mobile-utility-legal" aria-label="Legal">
+        <a href="autos/" id="mobile-legal-catalog">Alle Autos</a>
+        <span aria-hidden="true">·</span>
+        <a href="top-10/" id="mobile-legal-top10">Top 10</a>
+        <span aria-hidden="true">·</span>
+        <a href="impressum.html" id="mobile-legal-impressum">Impressum</a>
+        <span aria-hidden="true">·</span>
+        <a href="datenschutz.html" id="mobile-legal-privacy">Datenschutz</a>
+      </nav>
     </div>
   </div>
 
-  <div class="mobile-warning-bar" id="mobile-warning-bar" role="status" aria-live="polite" hidden>
-    <svg class="mobile-warning-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-      <line x1="8" y1="21" x2="16" y2="21"></line>
-      <line x1="12" y1="17" x2="12" y2="21"></line>
-    </svg>
-    <span class="mobile-warning-bar-text" id="mobile-warning-bar-text">Desktop empfohlen · Mobile-Optimierung folgt mit V2.0</span>
-    <button
-      type="button"
-      class="mobile-warning-bar-close"
-      id="mobile-warning-bar-close-btn"
-      aria-label="Hinweis schließen"
-    >
-      ✕
+  <!-- Mobile Scroll-to-Top Button (Autohaus only) -->
+  <button type="button" class="mobile-scroll-top-btn" id="mobile-catalog-top-btn" hidden aria-label="Nach oben">
+    <span aria-hidden="true">↑</span>
+    <span id="mobile-catalog-top-label">Nach oben</span>
+  </button>
+
+  <!-- Mobile Compare Toast Hint -->
+  <div class="mobile-compare-toast" id="mobile-compare-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Floating C1/C2 Duel Dock (Autohaus & Top 10) -->
+  <div class="mobile-duel-dock" id="mobile-duel-dock" hidden></div>
+
+  <!-- Thumb-Friendly Bottom Tab Bar (Smartphones <= 768px) -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-nav-tab" data-mobile-nav="catalog" id="mobile-nav-catalog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+      </svg>
+      <span class="mobile-nav-label" id="mobile-nav-catalog-label">Autohaus</span>
+      <span class="mobile-nav-count" id="mobile-nav-catalog-count">29</span>
     </button>
-  </div>
+    <button type="button" class="mobile-nav-tab" data-mobile-nav="showroom" id="mobile-nav-showroom">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 17h14M6 17l1.5-5.5a2 2 0 0 1 1.9-1.5h5.2a2 2 0 0 1 1.9 1.5L18 17"></path>
+        <circle cx="7.5" cy="17.5" r="1.8"></circle>
+        <circle cx="16.5" cy="17.5" r="1.8"></circle>
+      </svg>
+      <span class="mobile-nav-label" id="mobile-nav-showroom-label">Fahrzeug</span>
+    </button>
+    <button type="button" class="mobile-nav-tab" data-mobile-nav="compare" id="mobile-nav-compare">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="mobile-nav-cmp-left" d="M8 6H4v12h4"></path>
+        <path class="mobile-nav-cmp-right" d="M16 6h4v12h-4"></path>
+        <line class="mobile-nav-cmp-mid" x1="12" y1="4" x2="12" y2="20"></line>
+      </svg>
+      <span class="mobile-nav-label" id="mobile-nav-compare-label">Vergleich</span>
+      <span class="mobile-nav-dot" id="mobile-nav-compare-dot" hidden></span>
+    </button>
+    <button type="button" class="mobile-nav-tab" data-mobile-nav="ranking" id="mobile-nav-ranking">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 20h16"></path>
+        <rect x="4" y="13" width="4" height="7"></rect>
+        <rect x="10" y="7" width="4" height="13"></rect>
+        <rect x="16" y="10" width="4" height="10"></rect>
+      </svg>
+      <span class="mobile-nav-label" id="mobile-nav-ranking-label">Top 10</span>
+    </button>
+  </nav>
 
   <script src="data/manifest.js?v=20261218v3"></script>
   <script src="data/enthusiast-manifest.js?v=20261202v1"></script>
@@ -976,6 +1114,7 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
   <script src="js/top10-data.js?v=20261217v1"></script>
   <script src="js/top10-ranking.js?v=20261217v1"></script>
   <script src="js/hud-popovers.js?v=20261218v1"></script>
+  <script src="js/mobile-ux.js?v=20261219v1"></script>
   <script src="js/app.js?v=20261218v3"></script>
 </body>
 </html>

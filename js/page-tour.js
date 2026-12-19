@@ -56,14 +56,22 @@ function getShowroomTourSteps(ui) {
   ];
 }
 
+function resolveVisibleRankingWeightsTarget(boardsBar) {
+  const cta = document.getElementById('ranking-weights-cta-btn');
+  if (cta && cta.offsetParent !== null) {
+    return { el: cta, extraEl: document.querySelector('#ranking-stage .ranking-overall-btn') };
+  }
+  return { el: document.getElementById('weight-menu-toggle-btn') || boardsBar, extraEl: null };
+}
+
 function getRankingTourSteps(ui) {
   const boardsBar = document.querySelector('#ranking-stage .ranking-boards-bar');
   const filtersBar = document.querySelector('#ranking-stage .ranking-filters-bar');
-  const weightsBtn = document.getElementById('ranking-weights-cta-btn');
   const firstEntry =
     document.querySelector('#ranking-stage .ranking-podium-card') ||
     document.querySelector('#ranking-stage .ranking-list-row');
   if (!boardsBar || !firstEntry) return [];
+  const weightTarget = resolveVisibleRankingWeightsTarget(boardsBar);
   return [
     {
       el: boardsBar,
@@ -76,8 +84,8 @@ function getRankingTourSteps(ui) {
       body: ui.tourRankingStep2Body || ''
     },
     {
-      el: weightsBtn || boardsBar,
-      extraEl: weightsBtn ? document.querySelector('#ranking-stage .ranking-overall-btn') : null,
+      el: weightTarget.el,
+      extraEl: weightTarget.extraEl,
       title: ui.tourRankingStep3Title || 'Priority Weights & Overall Score',
       body: ui.tourRankingStep3Body || ''
     },
@@ -127,7 +135,7 @@ function getVehicleTourSteps(ui) {
   const steps = [
     {
       el: turntableCard,
-      title: ui.tourVehicleStep1Title || '360° Turntable & Angles',
+      title: ui.tourVehicleStep1Title || 'Vehicle Angles & Perspectives',
       body: ui.tourVehicleStep1Body || ''
     },
     {
@@ -163,15 +171,16 @@ function getPageTourSteps(page = activeTourPage, includeHelp = activeTourInclude
   const ui = t();
   const builder = TOUR_STEP_BUILDERS[page];
   const steps = builder ? builder(ui) : [];
-  if (includeHelp && steps.length) {
-    const helpBtn = document.getElementById('tour-help-btn');
-    if (helpBtn) {
-      steps.push({
-        el: helpBtn,
-        title: ui.tourHelpStepTitle || 'Reopen Tutorial Anytime',
-        body: ui.tourHelpStepBody || ''
-      });
-    }
+  const helpBtn =
+    window.innerWidth <= 1080
+      ? document.getElementById('mobile-tour-btn')
+      : document.getElementById('tour-help-btn');
+  if (includeHelp && steps.length && helpBtn && helpBtn.offsetParent !== null) {
+    steps.push({
+      el: helpBtn,
+      title: ui.tourHelpStepTitle || 'Reopen Tutorial Anytime',
+      body: ui.tourHelpStepBody || ''
+    });
   }
   return steps;
 }
@@ -215,6 +224,29 @@ function updateSecondaryTourSpot(overlay, extraEl, primaryBox) {
   setMaskCutRect(maskCut2, extraBox);
 }
 
+function computeTourCardPlacement(box, cardW, cardH) {
+  const margin = 14;
+  const isPhone = window.innerWidth <= 768;
+  const topSafe = isPhone ? 60 : margin;
+  const bottomEdge = isPhone ? 72 : margin;
+  const bottomSafe = window.innerHeight - cardH - bottomEdge;
+  const spaceAbove = box.top - topSafe;
+  const spaceBelow = window.innerHeight - bottomEdge - (box.top + box.height);
+  const placeAbove = spaceAbove >= spaceBelow && spaceAbove > 46;
+  const rawArrowTop = placeAbove ? box.top - 28 : box.top + box.height + 6;
+  const rawCardTop = placeAbove ? box.top - cardH - 34 : box.top + box.height + 34;
+  const centeredLeft = box.left + box.width / 2 - cardW / 2;
+  return {
+    arrowChar: placeAbove ? '▼' : '▲',
+    arrowLeft: Math.round(box.left + box.width / 2),
+    arrowTop: Math.round(Math.max(topSafe - 6, Math.min(window.innerHeight - 28, rawArrowTop))),
+    cardLeft: Math.round(
+      Math.max(margin, Math.min(window.innerWidth - cardW - margin, centeredLeft))
+    ),
+    cardTop: Math.round(Math.max(topSafe, Math.min(Math.max(topSafe, bottomSafe), rawCardTop)))
+  };
+}
+
 function positionShowroomTour() {
   if (!showroomTourActive) return;
   const current = getPageTourSteps()[activeTourStep];
@@ -229,22 +261,12 @@ function positionShowroomTour() {
   updateSecondaryTourSpot(overlay, current.extraEl || null, box);
 
   const cardRect = card.getBoundingClientRect();
-  const cardW = cardRect.width || 310;
-  const cardH = cardRect.height || 165;
-  const margin = 14;
-  const placeAbove = box.top > cardH + 46;
-  const arrowTop = placeAbove ? box.top - 28 : box.top + box.height + 6;
-  arrow.textContent = placeAbove ? '▼' : '▲';
-  arrow.style.left = `${Math.round(box.left + box.width / 2)}px`;
-  arrow.style.top = `${Math.round(arrowTop)}px`;
-
-  let cardTop = placeAbove ? box.top - cardH - 34 : box.top + box.height + 34;
-  cardTop = Math.max(margin, Math.min(window.innerHeight - cardH - margin, cardTop));
-  let cardLeft = box.left + box.width / 2 - cardW / 2;
-  cardLeft = Math.max(margin, Math.min(window.innerWidth - cardW - margin, cardLeft));
-
-  card.style.left = `${Math.round(cardLeft)}px`;
-  card.style.top = `${Math.round(cardTop)}px`;
+  const pos = computeTourCardPlacement(box, cardRect.width || 310, cardRect.height || 165);
+  arrow.textContent = pos.arrowChar;
+  arrow.style.left = `${pos.arrowLeft}px`;
+  arrow.style.top = `${pos.arrowTop}px`;
+  card.style.left = `${pos.cardLeft}px`;
+  card.style.top = `${pos.cardTop}px`;
 }
 
 function updateTourNavigationButtons(ui, stepIdx, totalSteps) {
@@ -274,7 +296,7 @@ function renderShowroomTourStep() {
     closeShowroomTour(false);
     return;
   }
-  stepObj.el.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+  stepObj.el.scrollIntoView({ behavior: 'auto', block: 'center', inline: 'nearest' });
 
   const stepLabel = document.getElementById('showroom-tour-step');
   const titleEl = document.getElementById('showroom-tour-title');
@@ -296,7 +318,10 @@ function renderShowroomTourStep() {
       )
       .join('');
   }
-  requestAnimationFrame(positionShowroomTour);
+  requestAnimationFrame(() => requestAnimationFrame(positionShowroomTour));
+  setTimeout(() => {
+    if (showroomTourActive) positionShowroomTour();
+  }, 120);
 }
 
 function closeShowroomTour(markDone = true) {
@@ -387,6 +412,13 @@ function wireShowroomTourEvents(overlay) {
   window.addEventListener('resize', () => {
     if (showroomTourActive) positionShowroomTour();
   });
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (showroomTourActive) positionShowroomTour();
+    },
+    { passive: true }
+  );
 }
 
 function preparePageTourLaunch(page, force = false) {
@@ -431,6 +463,7 @@ function openPageTour(page, force = false) {
 }
 
 function maybeStartPageTour(page) {
+  if (window.innerWidth <= 768) return;
   const prep = preparePageTourLaunch(page, false);
   if (!prep) return;
   if (showroomTourActive && activeTourPage === page) {

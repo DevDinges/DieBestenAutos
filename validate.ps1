@@ -766,7 +766,9 @@ try {
     './css/vehicle-market-ratings.css',
     './css/vehicle-trims-specs.css',
     './css/top10-ranking.css',
-    './css/top10-list.css'
+    './css/top10-list.css',
+    './css/mobile-shell.css',
+    './css/mobile-views.css'
   )
   $appJsModules = @(
     './js/i18n-en.js',
@@ -792,6 +794,7 @@ try {
     './js/top10-data.js',
     './js/top10-ranking.js',
     './js/hud-popovers.js',
+    './js/mobile-ux.js',
     './js/app.js'
   )
   $templateFile = './data/cars/_template.js'

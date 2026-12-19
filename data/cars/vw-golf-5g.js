@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '16',
     carType: 'hatchback',
     gridOrder: 16,
-    gridLabel: 'VW Golf VII',
+    gridLabel: 'VW Golf VII (5G)',
     yearMake: '2012-2020 VOLKSWAGEN',
     shortTitle: 'GOLF VII (5G)',
     fullName: '2012-2020 Volkswagen Golf VII (5G)',

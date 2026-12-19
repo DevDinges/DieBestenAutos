@@ -446,7 +446,10 @@ function buildRankingEntry(baseCar, eng, gb, fuelCat, pillars, useTuned) {
   const entry = {
     carId: baseCar.id,
     number: baseCar.number,
-    gridLabel: baseCar.gridLabel || baseCar.shortTitle,
+    gridLabel:
+      typeof getSmashGridLabel === 'function'
+        ? getSmashGridLabel(baseCar)
+        : baseCar.gridLabel || baseCar.shortTitle,
     yearMake: baseCar.yearMake,
     carType: baseCar.carType,
     imageFacing: baseCar.imageFacing || 'right',

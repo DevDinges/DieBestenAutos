@@ -1,0 +1,971 @@
+/* ============================================================================
+   AUTO DUEL — Mobile & Tablet View Layouts (Home, Autohaus, Duel, Vehicle, Top 10)
+   ============================================================================ */
+
+/* =====================================================
+   DUEL ARENA: 50/50 SPLIT HERO & FULL-WIDTH CONSOLE (<= 1080px)
+   ===================================================== */
+@media (width <= 1080px) {
+  .versus-arena:not(.awaiting-selection) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 10px 28px;
+    align-items: start;
+  }
+
+  .mobile-duel-sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--mobile-topbar-h);
+    z-index: 45;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    padding: 7px 12px;
+    background: var(--popover-bg);
+    border-bottom: 1.5px solid var(--panel-border);
+    box-shadow: 0 8px 18px rgb(0 0 0 / 35%);
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+  }
+
+  .mobile-duel-sticky-bar.is-stuck-visible {
+    display: flex;
+  }
+
+  .mobile-sticky-side {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .mobile-sticky-side.is-c2 {
+    justify-content: flex-end;
+  }
+
+  .mobile-sticky-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-sticky-score {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--forza-lime);
+    flex-shrink: 0;
+  }
+
+  .mobile-sticky-vs {
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 800;
+    font-style: italic;
+    color: var(--text-dim);
+    flex-shrink: 0;
+  }
+
+  .car-viewport {
+    padding: 8px;
+    gap: 7px;
+    border-radius: 6px;
+    border: 1px solid var(--panel-border);
+    background: var(--catalog-surface);
+    overflow: visible;
+    align-items: stretch;
+  }
+
+  .viewport-left {
+    grid-column: 1;
+    grid-row: 1;
+    border-top: 2.5px solid var(--p1-accent);
+  }
+
+  .viewport-right {
+    grid-column: 2;
+    grid-row: 1;
+    border-top: 2.5px solid var(--p2-accent);
+  }
+
+  .car-number-watermark,
+  .car-traits-tray {
+    display: none;
+  }
+
+  .viewport-caption,
+  .viewport-caption.caption-right {
+    position: static;
+    width: 100%;
+    left: auto;
+    right: auto;
+    top: auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 5px;
+    align-items: center;
+    order: 2;
+  }
+
+  .viewport-caption.caption-right {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .viewport-caption .caption-tag {
+    min-height: 26px;
+    padding: 2px 8px;
+    font-size: 0.78rem;
+    grid-row: 1;
+  }
+
+  .viewport-caption:not(.caption-right) .caption-tag {
+    grid-column: 1;
+  }
+
+  .viewport-caption.caption-right .caption-tag {
+    grid-column: 2;
+  }
+
+  .viewport-caption .swap-car-btn {
+    grid-row: 1;
+    min-height: 26px;
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    justify-content: center;
+  }
+
+  .viewport-caption:not(.caption-right) .swap-car-btn {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .viewport-caption.caption-right .swap-car-btn {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .viewport-caption .engine-selector-wrapper,
+  .viewport-caption .gearbox-selector-wrapper {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .viewport-caption .caption-spec.engine-select-btn,
+  .viewport-caption .caption-spec.gearbox-select-btn {
+    width: 100%;
+    min-height: 30px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+
+  .gearbox-btn-text {
+    max-width: none;
+    flex: 1;
+    text-align: left;
+  }
+
+  .car-image-wrapper {
+    order: 1;
+    aspect-ratio: 16 / 10;
+    max-height: none;
+    border-radius: 4px;
+  }
+
+  .expand-car-btn,
+  .duel-indepth-pill {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    padding: 3px 7px;
+    font-size: 0.68rem;
+    bottom: 6px;
+  }
+
+  .expand-car-btn span:not(.expand-icon),
+  .duel-indepth-pill span:last-child {
+    display: none;
+  }
+
+  .expand-car-btn {
+    left: 6px;
+  }
+
+  .viewport-right .expand-car-btn {
+    left: auto;
+    right: 6px;
+  }
+
+  .duel-indepth-left {
+    right: 6px;
+  }
+
+  .duel-indepth-right {
+    left: 6px;
+  }
+
+  /* Collapsible Mobile Pros, Cons & Buyer Fit Drawer */
+  .mobile-duel-traits-wrap {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mobile-traits-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--panel-border);
+    background: var(--catalog-surface);
+    color: var(--text-main);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .mobile-traits-chevron {
+    color: var(--forza-lime);
+  }
+
+  .mobile-traits-drawer {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    background: var(--catalog-surface);
+    border: 1px solid var(--panel-border);
+  }
+
+  .mobile-traits-drawer.is-open {
+    display: flex;
+  }
+
+  .mobile-traits-tabs {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .mobile-traits-tab {
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--panel-border);
+    background: var(--control-bg);
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .mobile-traits-tab.is-c1.active {
+    border-color: var(--p1-accent);
+    color: var(--p1-accent);
+  }
+
+  .mobile-traits-tab.is-c2.active {
+    border-color: var(--p2-accent);
+    color: var(--p2-accent);
+  }
+
+  .mobile-traits-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .mobile-traits-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .mobile-traits-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mobile-traits-car {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .mobile-traits-fit-btn {
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--forza-lime);
+    background: color-mix(in srgb, var(--forza-lime) 12%, transparent);
+    color: var(--topbar-lime-brand);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* Full-Width Center Stats Console Below Hero */
+  .center-console-col {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    height: auto;
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+  }
+
+  .center-console-col .stat-column-center {
+    padding: 8px;
+    overflow: visible;
+  }
+
+  .forza-stats-card,
+  .fused-scroll-shell,
+  .stats-rows-list {
+    overflow: visible;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .fused-scrollbar {
+    display: none;
+  }
+
+  /* Fix Duel Clash Overlay Positioning on Scrollable Viewports */
+  .duel-clash-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 160;
+  }
+
+  /* Homepage Horizontal Left-to-Right Marquee Below Monolith */
+  @keyframes home-marquee-ltr {
+    0% {
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .home-landing-stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-arena-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    width: 100%;
+    gap: 0;
+  }
+
+  .home-center-monolith {
+    order: 1;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    max-height: none;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+  }
+
+  .home-marquee-wing.is-right {
+    display: none;
+  }
+
+  .home-marquee-wing.is-left {
+    order: 2;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    padding: 12px 0;
+    margin-top: 0;
+  }
+
+  .home-marquee-wing.is-left .home-bg-marquee {
+    padding: 0;
+    height: auto;
+    justify-content: flex-start;
+    align-items: center;
+    opacity: 0.88;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  .home-marquee-wing.is-left .home-marquee-track {
+    width: max-content;
+    max-width: none;
+    flex-direction: row;
+    animation: home-marquee-ltr 46s linear infinite;
+  }
+
+  .home-marquee-wing.is-left .home-marquee-set {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    padding: 0 12px 0 0;
+  }
+
+  .home-marquee-wing.is-left .home-marquee-tile {
+    width: 164px;
+    flex-shrink: 0;
+    border-right-width: 1px;
+    border-bottom: 2px solid color-mix(in srgb, var(--p1-accent) 55%, transparent);
+  }
+
+  .home-marquee-wing.is-left .home-marquee-nameplate {
+    padding: 6px 9px;
+  }
+
+  .home-marquee-wing.is-left .home-marquee-name {
+    font-size: 0.78rem;
+  }
+}
+
+/* =====================================================
+   SMARTPHONE VIEW LAYOUTS (<= 768px)
+   ===================================================== */
+@media (width <= 768px) {
+  /* Homepage Compact Layout */
+  .home-center-monolith {
+    padding: 20px 14px 28px;
+    gap: 18px;
+  }
+
+  .home-hero-title {
+    font-size: clamp(1.9rem, 8.8vw, 2.6rem);
+  }
+
+  .home-hero-intro {
+    font-size: 0.9rem;
+  }
+
+  .home-upcoming-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .home-upcoming-tile {
+    padding: 10px 6px;
+  }
+
+  .home-upcoming-tile .home-upcoming-title {
+    font-size: 0.66rem;
+  }
+
+  /* Duel C2 Order (Engine Top, Gearbox Bottom) & Mirrored Buttons */
+  .viewport-caption.caption-right .engine-selector-wrapper {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .viewport-caption.caption-right .gearbox-selector-wrapper {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+
+  .viewport-caption.caption-right .caption-spec.engine-select-btn,
+  .viewport-caption.caption-right .caption-spec.gearbox-select-btn {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .viewport-caption.caption-right .engine-btn-text {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .viewport-caption.caption-right .gearbox-btn-text {
+    text-align: right;
+  }
+
+  /* Uniform 4-Line Matchup Banner (Rating+Name / Year+Brand / Drive / Tag) */
+  .fused-matchup-badges {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .fused-matchup-left .fused-matchup-badges {
+    align-items: flex-start;
+  }
+
+  .fused-matchup-right .fused-matchup-badges {
+    align-items: flex-end;
+  }
+
+  .fused-matchup-drive {
+    order: 1;
+  }
+
+  .fused-matchup-rarity {
+    order: 2;
+  }
+
+  /* Compact Vertical Duel Clash Overlay on Phones */
+  .duel-clash-contenders {
+    grid-template-columns: 1fr;
+    width: min(330px, 90vw);
+    gap: 8px;
+    justify-items: center;
+  }
+
+  .duel-clash-card {
+    width: 100%;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .duel-clash-img {
+    max-height: 112px;
+  }
+
+  .duel-clash-crest {
+    width: 54px;
+    height: 54px;
+  }
+
+  .duel-clash-vs {
+    font-size: 1.3rem;
+  }
+
+  /* Vehicle Markt & Preise KPI Card Order */
+  .v-market-stats-grid > .v-market-kpi-card:nth-child(1) {
+    order: 1;
+  }
+
+  .v-market-stats-grid > .v-market-kpi-card:nth-child(3) {
+    order: 2;
+  }
+
+  .v-market-stats-grid > .v-market-kpi-card:nth-child(5) {
+    order: 3;
+  }
+
+  .v-market-stats-grid > .v-market-kpi-card:nth-child(4) {
+    order: 4;
+  }
+
+  .v-market-stats-grid > .v-market-kpi-card:nth-child(2) {
+    order: 5;
+  }
+
+  .v-market-stats-grid > .v-market-kpi-card:nth-child(6) {
+    order: 6;
+  }
+
+  /* Top 10 List Rows Styled as Full-Width Podium Cards on Phones */
+  .ranking-list-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--panel-border);
+    background: var(--catalog-surface);
+  }
+
+  .ranking-row-actions {
+    display: contents;
+  }
+
+  .ranking-row-rank {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    width: auto;
+    padding: 2px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--panel-border);
+    background: var(--control-bg);
+    font-size: 0.9rem;
+  }
+
+  .ranking-row-actions .roster-class-pill {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .ranking-row-thumb-wrap {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: 4px;
+  }
+
+  .ranking-row-main {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    min-width: 0;
+  }
+
+  .ranking-row-title-line {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .ranking-row-title {
+    font-size: 1.15rem;
+  }
+
+  .ranking-row-metric {
+    grid-column: 1;
+    grid-row: 4;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ranking-row-actions .ranking-duel-btn {
+    grid-column: 2;
+    grid-row: 4;
+    justify-self: end;
+  }
+
+  /* Autohaus Collapsible Controls */
+  .smash-picker-stage {
+    padding: 12px 12px 24px;
+    gap: 10px;
+  }
+
+  #smash-weights-cta-btn,
+  #smash-slots-bar {
+    display: none;
+  }
+
+  .catalog-controls-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .search-field-wrap {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .mobile-filter-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 8px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--topbar-border-strong);
+    background: var(--topbar-inset);
+    color: var(--text-main);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .mobile-filter-toggle-btn svg {
+    width: 15px;
+    height: 15px;
+    color: var(--forza-lime);
+  }
+
+  .mobile-filter-badge {
+    min-width: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--forza-lime);
+    color: var(--forza-lime-text);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 15px;
+  }
+
+  .mobile-filter-badge[hidden] {
+    display: none;
+  }
+
+  .catalog-mobile-drawer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .catalog-controls-bar:not(.is-drawer-open) .catalog-brand-wrap,
+  .catalog-controls-bar:not(.is-drawer-open) .catalog-sort-wrap {
+    display: none;
+  }
+
+  .catalog-controls-bar.is-drawer-open .catalog-brand-wrap,
+  .catalog-controls-bar.is-drawer-open .catalog-sort-wrap {
+    display: flex;
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+    order: 2;
+  }
+
+  .catalog-mobile-drawer .sort-custom-wrap,
+  .catalog-mobile-drawer .brand-custom-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .catalog-mobile-drawer .sort-label {
+    display: none;
+  }
+
+  .catalog-filter-pills-wrap {
+    order: 1;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  /* Vehicle Detail Compact Turntable & Sticky Tabs */
+  .vehicle-stage {
+    padding: 12px 12px 24px;
+  }
+
+  .vehicle-turntable-card {
+    min-height: 0;
+  }
+
+  .vehicle-turntable-stage {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    max-height: 250px;
+  }
+
+  .vehicle-angles-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .vehicle-angles-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vehicle-angle-pill {
+    flex-shrink: 0;
+  }
+
+  .vehicle-telemetry-rail {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .vehicle-rail-title {
+    font-size: 24px;
+  }
+
+  .vehicle-rail-watermark {
+    font-size: 56px;
+  }
+
+  .vehicle-indepth-shell {
+    overflow: visible;
+  }
+
+  .vehicle-tabs-bar {
+    position: sticky;
+    top: var(--mobile-topbar-h);
+    z-index: 25;
+    scrollbar-width: none;
+  }
+
+  .vehicle-tabs-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Top 10 Compact Boards Bar */
+  .ranking-stage {
+    padding: 12px 12px 24px;
+  }
+
+  #ranking-weights-cta-btn,
+  .ranking-contenders-slot {
+    display: none;
+  }
+
+  .ranking-boards-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ranking-boards-divider {
+    display: none;
+  }
+
+  .ranking-overall-btn,
+  .ranking-budget-wrap {
+    order: 1;
+  }
+
+  .ranking-overall-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .ranking-boards-slider {
+    order: 3;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .ranking-filters-bar {
+    gap: 8px;
+  }
+
+  .ranking-filters-bar .ranking-dd-wrap:last-of-type .ranking-dd-menu {
+    left: auto;
+    right: 0;
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* =====================================================
+   NARROW PHONES (<= 639px / <= 600px / <= 480px)
+   ===================================================== */
+@media (width <= 639px) {
+  .mobile-traits-tabs {
+    display: grid;
+  }
+
+  .mobile-traits-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mobile-traits-panel:not(.is-active) {
+    display: none;
+  }
+
+  .v-trim-matrix-table th:first-child,
+  .v-trim-matrix-table td:first-child {
+    min-width: 132px;
+    max-width: 148px;
+    font-size: 11.5px;
+    padding: 8px;
+  }
+
+  .v-trim-matrix-table th:not(:first-child),
+  .v-trim-matrix-table td:not(:first-child) {
+    min-width: 96px;
+    padding: 8px;
+  }
+}
+
+@media (width <= 600px) {
+  .smash-car-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .catalog-inspect-pill.catalog-duel-pill {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  .smash-tile-clear {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+
+  .swap-car-btn .swap-car-label {
+    display: none;
+  }
+}
+
+@media (width <= 480px) {
+  .fused-matchup-banner {
+    grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+    padding: 6px;
+  }
+
+  .fused-matchup-title-row .car-model-title {
+    font-size: 0.96rem;
+  }
+
+  .fused-matchup-badges {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .fused-spec-row {
+    grid-template-columns: minmax(0, 1fr) 74px minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .fused-spec-label {
+    font-size: 0.58rem;
+  }
+
+  .fused-spec-val {
+    font-size: 0.64rem;
+    padding: 2px 4px;
+  }
+
+  .fused-summary-row {
+    grid-template-columns: minmax(0, 1fr) 106px minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .fused-sum-val {
+    font-size: 0.8rem;
+  }
+
+  .fused-total-main {
+    grid-template-columns: 78px minmax(0, 1fr) 78px;
+  }
+
+  .fused-overall-center-label {
+    font-size: 0.72rem;
+  }
+}
+
+@media (width <= 359px) {
+  .home-upcoming-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

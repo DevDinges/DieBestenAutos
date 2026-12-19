@@ -132,6 +132,7 @@ function finishDuelRevealPhase(overlay) {
 
   isRankingView = false;
   smashPickerForceOpen = false;
+  window.scrollTo({ top: 0, behavior: 'auto' });
   updateArena();
 
   const versusArena = document.getElementById('versus-arena');
@@ -339,6 +340,17 @@ function bindStatColumnEvents() {
         .querySelectorAll('.price-info-anchor.is-open')
         .forEach((el) => el.classList.remove('is-open'));
       if (!wasOpen) anchor.classList.add('is-open');
+      if (typeof syncMobileSheetBackdrop === 'function') syncMobileSheetBackdrop();
+    });
+  });
+
+  document.querySelectorAll('[data-close-price-popover]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document
+        .querySelectorAll('.price-info-anchor.is-open')
+        .forEach((el) => el.classList.remove('is-open'));
+      if (typeof syncMobileSheetBackdrop === 'function') syncMobileSheetBackdrop();
     });
   });
 
@@ -374,10 +386,11 @@ function buildFusedMatchupBannerHtml(leftCar, rightCar, ui) {
     const rarityHtml = rarityText
       ? `<span class="rarity-badge fused-matchup-rarity">${rarityText}</span>`
       : '';
+    const displayShortTitle = localizeCarDisplayTitle(car.shortTitle);
     const titleRow =
       side === 'left'
-        ? `<div class="car-model-title">${car.shortTitle}</div>${piBadgeHtml}`
-        : `${piBadgeHtml}<div class="car-model-title">${car.shortTitle}</div>`;
+        ? `<div class="car-model-title">${displayShortTitle}</div>${piBadgeHtml}`
+        : `${piBadgeHtml}<div class="car-model-title">${displayShortTitle}</div>`;
     const badgesRow = side === 'left' ? `${rarityHtml}${dtHtml}` : `${dtHtml}${rarityHtml}`;
 
     return `
@@ -931,6 +944,16 @@ function syncCarViewportAlignment() {
   if (viewportLeft && viewportRight) {
     viewportLeft.style.paddingTop = '';
     viewportRight.style.paddingTop = '';
+  }
+
+  if (window.innerWidth <= 1080) {
+    [traitsLeft, traitsRight].forEach((el) => {
+      el.style.height = '';
+      el.style.minHeight = '';
+      el.style.maxHeight = '';
+      el.style.overflowY = '';
+    });
+    return;
   }
 
   let maxH = 240;

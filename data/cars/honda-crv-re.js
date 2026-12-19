@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '06',
     carType: 'suv',
     gridOrder: 6,
-    gridLabel: 'Honda CR-V',
+    gridLabel: 'Honda CR-V (RE)',
     yearMake: '2006-2012 HONDA',
     shortTitle: 'CR-V (RE)',
     fullName: '2006-2012 Honda CR-V (RE)',

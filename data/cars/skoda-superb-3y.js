@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '19',
     carType: 'sedan',
     gridOrder: 19,
-    gridLabel: 'Škoda Superb IV',
+    gridLabel: 'Škoda Superb IV (3Y)',
     yearMake: '2023-2026 ŠKODA',
     shortTitle: 'SUPERB IV (3Y)',
     fullName: '2023-2026 Škoda Superb IV Combi (3Y)',

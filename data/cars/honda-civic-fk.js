@@ -5,7 +5,7 @@ registerAutoDuelVehicle({
     number: '02',
     carType: 'hatchback',
     gridOrder: 2,
-    gridLabel: 'Honda Civic',
+    gridLabel: 'Honda Civic (FK)',
     yearMake: '2011-2017 HONDA',
     shortTitle: 'CIVIC (FK)',
     fullName: '2011-2017 Honda Civic (FK)',
