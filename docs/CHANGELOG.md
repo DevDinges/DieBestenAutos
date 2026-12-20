@@ -1,6 +1,6 @@
 # Änderungsprotokoll — Die besten Autos
 
-[← Zurück zur Übersicht (README.md)](./README.md)
+[← Zurück zur Übersicht (README.md)](../README.md)
 
 * **v1.8 (20.12.2026):** Vollständige Smartphone- & Tablet-Optimierung (`≤ 1080 px` / `≤ 768 px`) — neue Mobil-Shell mit fixer kompakter Topbar, unterer Navigationsleiste (`Autohaus`, `Vergleich`, `Top 10`), Utility- & Filter-Drawer sowie Bottom-Sheets mit Backdrop und Schließen-Buttons (Motor, Getriebe, Budget, Modellwechsel, Markt & Preis); 50/50-Duell-Header mit bündiger fixierter Score-Leiste, einklappbarer Eigenschafts-Ansicht (`C1`/`C2`) und zweizeiligen Antriebs-Auslösern; einheitliche mobile Top-10-Karten, einklappbare Werkslackierungen in der Detailansicht, Wisch-/Button-Navigation im Technik-Dossier, `dvh`-/Safe-Area-Unterstützung, Session-`?`-Tutorial-Hinweis sowie überarbeitete „Auto vorschlagen“-Box mit Forza-Lime-Button und tap-freundlichem `OEM`-Tooltip.
 * **v1.7.3 (18.12.2026):** **2005–2011 BMW 3er (E90)** (`#28`, vollständige europäische 23-Motoren-Palette vom `316i`/`316d` bis zum `335i`/`335d`) und **2007–2013 BMW M3 (E92)** sowohl im Alltags-Modus (`#29`, Coupé-Filter) als auch im Enthusiasten-Modus (`#05`, `S65B40` 420 PS & `S65B44 GTS` 450 PS) hinzugefügt; Autohaus-Rankings zentral in `data/popularity.json` ausgelagert; Warn-Badges aus den Zuverlässigkeits-Pluspunkten entfernt; doppelte Routine-Servicepunkte bei `M-DKG` & `ZF 6HP` bereinigt; Fazit-Text des E90 LCI verfeinert sowie statische SEO-Seiten (29 Fahrzeuge) und `sitemap.xml` (32 URLs) neu generiert.

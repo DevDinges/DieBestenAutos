@@ -2,7 +2,7 @@
 
 **[Live-Demo starten → diebestenautos.de](https://diebestenautos.de/)**
 
-![Die besten Autos — Vorschau](./og-preview.jpg)
+![Die besten Autos — Vorschau](./assets/brand/og-preview.jpg)
 
 Interaktive Web-Anwendung für direkte Fahrzeugvergleiche und datengestützte Gebrauchtwagen-Analysen — umgesetzt als Zero-Build-Anwendung mit Vanilla HTML, CSS und JavaScript.  
 Ziel ist ein schneller, intuitiver und verlässlicher Vergleich zweier Fahrzeuge (oder desselben Modells mit unterschiedlichen Motorisierungen) im Versus-/Duell-Design über ein übersichtliches 5-Säulen-System mit 19 Einzelwertungen. Die **Detailansicht** liefert zudem für jedes Fahrzeug eine tiefe Einzelfahrzeug-Analyse mit technischen Daten, Ausstattungslinien, OEM-Werkslackierungen sowie Datenbasis u. a. von TÜV, ADAC und WhatCar.
@@ -26,7 +26,7 @@ Ziel ist ein schneller, intuitiver und verlässlicher Vergleich zweier Fahrzeuge
 
 - **Frontend:** Zero-Build Vanilla HTML5, modulares CSS3 (Design-Tokens, Hell-/Dunkel-Themes, Mobil-/Tablet-Layouts) und Vanilla JavaScript ohne externe Laufzeit-Abhängigkeiten oder Bundler.
 - **SEO & Community-Backend:** Statisch generierte Fahrzeug- & Top-10-Seiten (`/autos/`, `/top-10/`), `JSON-LD`-Strukturdaten, `sitemap.xml`, URL-Hash-Deep-Links und ein `Cloudflare Worker` für Fahrzeugvorschläge aus der Community.
-- **Qualitätssicherung & CI:** Dev- und CI-Pipeline (`npm run check` & GitHub Actions) mit `ESLint`, `Stylelint`, `Prettier`, `jscpd` (`0` Code-Duplikate), Node-Unit-Tests, `Playwright`-E2E-Tests (`http://` + `file://`) sowie eigenem Schema- & Asset-Validator (`validate.ps1`). Details zu Konventionen und Modulgrenzen in [`STANDARDS.md`](./STANDARDS.md).
+- **Qualitätssicherung & CI:** Dev- und CI-Pipeline (`npm run check` & GitHub Actions) mit `ESLint`, `Stylelint`, `Prettier`, `jscpd` (`0` Code-Duplikate), Node-Unit-Tests, `Playwright`-E2E-Tests (`http://` + `file://`) sowie eigenem Schema- & Asset-Validator (`validate.ps1`). Details zu Konventionen und Modulgrenzen in [`STANDARDS.md`](./docs/STANDARDS.md).
 
 ---
 
@@ -90,4 +90,4 @@ Für lokale Entwicklung und CI-Qualitätsprüfungen (ausschließlich Dev-Tooling
 
 ## Änderungsprotokoll
 
-Die vollständige Versionshistorie (inkl. **v1.8** mit Smartphone- & Tablet-Optimierung) befindet sich in **[`CHANGELOG.md`](./CHANGELOG.md)**.
+Die vollständige Versionshistorie (inkl. **v1.8** mit Smartphone- & Tablet-Optimierung) befindet sich in **[`CHANGELOG.md`](./docs/CHANGELOG.md)**.

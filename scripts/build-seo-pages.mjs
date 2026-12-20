@@ -175,11 +175,11 @@ function writePage(relPath, html) {
 function renderFaviconLinks(rootRel) {
   return [
     `<link rel="icon" href="${rootRel}favicon.ico" sizes="48x48" />`,
-    `<link rel="icon" type="image/svg+xml" href="${rootRel}favicon.svg" />`,
-    `<link rel="icon" type="image/png" sizes="48x48" href="${rootRel}favicon-48x48.png" />`,
-    `<link rel="icon" type="image/png" sizes="96x96" href="${rootRel}favicon-96x96.png" />`,
-    `<link rel="icon" type="image/png" sizes="192x192" href="${rootRel}favicon-192x192.png" />`,
-    `<link rel="apple-touch-icon" sizes="180x180" href="${rootRel}apple-touch-icon.png" />`,
+    `<link rel="icon" type="image/svg+xml" href="${rootRel}assets/brand/favicon.svg" />`,
+    `<link rel="icon" type="image/png" sizes="48x48" href="${rootRel}assets/brand/favicon-48x48.png" />`,
+    `<link rel="icon" type="image/png" sizes="96x96" href="${rootRel}assets/brand/favicon-96x96.png" />`,
+    `<link rel="icon" type="image/png" sizes="192x192" href="${rootRel}assets/brand/favicon-192x192.png" />`,
+    `<link rel="apple-touch-icon" sizes="180x180" href="${rootRel}assets/brand/apple-touch-icon.png" />`,
     `<link rel="manifest" href="${rootRel}site.webmanifest" />`
   ].join('\n  ');
 }
@@ -758,7 +758,7 @@ function generateCatalogPage(models) {
     title,
     description,
     canonicalUrl,
-    ogImage: `${SITE_URL}/og-preview.jpg`,
+    ogImage: `${SITE_URL}/assets/brand/og-preview.jpg`,
     ogImageAlt: 'Die besten Autos — Alle Gebrauchtwagen im Vergleich',
     jsonLd,
     bodyHtml
@@ -863,7 +863,7 @@ ${boardsHtml}`;
     title,
     description,
     canonicalUrl,
-    ogImage: `${SITE_URL}/og-preview.jpg`,
+    ogImage: `${SITE_URL}/assets/brand/og-preview.jpg`,
     ogImageAlt: 'Die besten Autos — Top 10 Gebrauchtwagen-Ranking',
     jsonLd,
     bodyHtml

@@ -5,6 +5,9 @@ import { chromium } from '@playwright/test';
 import { createStaticServer } from '../tests/e2e/static-server.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// favicon.ico stays in the repo root (browsers request /favicon.ico by default);
+// every other brand asset lives in assets/brand/.
+const BRAND_DIR = path.join(ROOT_DIR, 'assets', 'brand');
 
 function buildIcoFromPngBuffers(entries) {
   const headerSize = 6;
@@ -100,7 +103,7 @@ async function captureOgPreview(browser, baseURL) {
   });
   await page.waitForTimeout(300);
   await page.screenshot({
-    path: path.join(ROOT_DIR, 'og-preview.jpg'),
+    path: path.join(BRAND_DIR, 'og-preview.jpg'),
     type: 'jpeg',
     quality: 90
   });
@@ -108,7 +111,7 @@ async function captureOgPreview(browser, baseURL) {
 }
 
 async function main() {
-  const svgMarkup = fs.readFileSync(path.join(ROOT_DIR, 'favicon.svg'), 'utf8');
+  const svgMarkup = fs.readFileSync(path.join(BRAND_DIR, 'favicon.svg'), 'utf8');
   const server = createStaticServer();
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const addr = server.address();
@@ -125,18 +128,18 @@ async function main() {
       const data = await renderSvgToPng(browser, svgMarkup, size);
       icoEntries.push({ size, data });
       if (size === 48) {
-        fs.writeFileSync(path.join(ROOT_DIR, 'favicon-48x48.png'), data);
+        fs.writeFileSync(path.join(BRAND_DIR, 'favicon-48x48.png'), data);
       }
     }
     fs.writeFileSync(path.join(ROOT_DIR, 'favicon.ico'), buildIcoFromPngBuffers(icoEntries));
 
     for (const size of [96, 192, 512]) {
       const png = await renderSvgToPng(browser, svgMarkup, size);
-      fs.writeFileSync(path.join(ROOT_DIR, `favicon-${size}x${size}.png`), png);
+      fs.writeFileSync(path.join(BRAND_DIR, `favicon-${size}x${size}.png`), png);
     }
 
     const appleIcon = await renderSvgToPng(browser, svgMarkup, 180, { background: '#141923' });
-    fs.writeFileSync(path.join(ROOT_DIR, 'apple-touch-icon.png'), appleIcon);
+    fs.writeFileSync(path.join(BRAND_DIR, 'apple-touch-icon.png'), appleIcon);
 
     console.log('Capturing og-preview.jpg...');
     await captureOgPreview(browser, baseURL);
