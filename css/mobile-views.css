@@ -19,13 +19,13 @@
     left: 0;
     right: 0;
     top: var(--mobile-topbar-h);
-    z-index: 45;
+    z-index: 89;
     display: none;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
     margin: 0;
-    padding: 7px 12px;
+    padding: 11px 14px;
     background: var(--popover-bg);
     border-bottom: 1.5px solid var(--panel-border);
     box-shadow: 0 8px 18px rgb(0 0 0 / 35%);
@@ -40,11 +40,11 @@
   .mobile-sticky-side {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     min-width: 0;
     flex: 1;
     font-family: var(--font-display);
-    font-size: 0.88rem;
+    font-size: clamp(1.05rem, 4.4vw, 1.3rem);
     font-weight: 800;
     color: var(--text-main);
   }
@@ -61,7 +61,7 @@
 
   .mobile-sticky-score {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: clamp(0.95rem, 3.8vw, 1.15rem);
     font-weight: 800;
     color: var(--forza-lime);
     flex-shrink: 0;
@@ -69,7 +69,7 @@
 
   .mobile-sticky-vs {
     font-family: var(--font-display);
-    font-size: 0.76rem;
+    font-size: clamp(0.92rem, 3.6vw, 1.12rem);
     font-weight: 800;
     font-style: italic;
     color: var(--text-dim);
@@ -456,6 +456,30 @@
   .home-marquee-wing.is-left .home-marquee-name {
     font-size: 0.78rem;
   }
+
+  /* Autohaus Header: Square Icon-Only "+" Car Request Button (<= 1080px) */
+  .smash-picker-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .smash-title-row {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .mobile-catalog-request-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    flex-shrink: 0;
+  }
 }
 
 /* =====================================================
@@ -589,76 +613,7 @@
     order: 6;
   }
 
-  /* Top 10 List Rows Styled as Full-Width Podium Cards on Phones */
-  .ranking-list-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-    border-radius: 6px;
-    border: 1px solid var(--panel-border);
-    background: var(--catalog-surface);
-  }
-
-  .ranking-row-actions {
-    display: contents;
-  }
-
-  .ranking-row-rank {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: start;
-    width: auto;
-    padding: 2px 9px;
-    border-radius: 4px;
-    border: 1px solid var(--panel-border);
-    background: var(--control-bg);
-    font-size: 0.9rem;
-  }
-
-  .ranking-row-actions .roster-class-pill {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-  }
-
-  .ranking-row-thumb-wrap {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    border-radius: 4px;
-  }
-
-  .ranking-row-main {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    min-width: 0;
-  }
-
-  .ranking-row-title-line {
-    flex-wrap: wrap;
-    gap: 4px 8px;
-  }
-
-  .ranking-row-title {
-    font-size: 1.15rem;
-  }
-
-  .ranking-row-metric {
-    grid-column: 1;
-    grid-row: 4;
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .ranking-row-actions .ranking-duel-btn {
-    grid-column: 2;
-    grid-row: 4;
-    justify-self: end;
-  }
+  /* Top 10 Unified Card Grid handles all ranks (#1-#10+) */
 
   /* Autohaus Collapsible Controls */
   .smash-picker-stage {
@@ -795,6 +750,112 @@
     gap: 12px;
   }
 
+  /* Larger 2-Line Engine & Gearbox Triggers on Smartphones */
+  #vehicle-engine-trigger,
+  #vehicle-gearbox-trigger {
+    min-height: 62px;
+    padding: 11px 12px;
+    gap: 10px;
+    border-left-width: 4px;
+  }
+
+  #vehicle-engine-trigger .engine-trigger-sub,
+  #vehicle-gearbox-trigger .engine-trigger-sub {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--p1-accent);
+  }
+
+  #vehicle-engine-trigger .engine-chevron,
+  #vehicle-gearbox-trigger .engine-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    border: 1px solid var(--topbar-border-strong);
+    background: var(--control-bg);
+    color: var(--forza-lime);
+    font-size: 13px;
+  }
+
+  html[data-theme='light'] #vehicle-engine-trigger .engine-chevron,
+  html[data-theme='light'] #vehicle-gearbox-trigger .engine-chevron {
+    color: var(--p1-accent);
+  }
+
+  /* Collapsible 1-Line Paint Palette Toggle on Smartphones */
+  .paint-mobile-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--topbar-border-subtle);
+    background: var(--topbar-inset);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .paint-mobile-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    border: 1px solid var(--topbar-border-strong);
+    flex-shrink: 0;
+  }
+
+  .paint-mobile-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .paint-mobile-count {
+    color: var(--text-dim);
+    flex-shrink: 0;
+  }
+
+  .paint-mobile-chevron {
+    flex-shrink: 0;
+    transition: transform 0.16s ease;
+  }
+
+  .vehicle-paint-block.is-expanded .paint-mobile-chevron {
+    transform: rotate(180deg);
+    color: var(--p1-accent);
+  }
+
+  .paint-collapsible-body {
+    display: none;
+  }
+
+  .vehicle-paint-block.is-expanded .paint-collapsible-body {
+    display: block;
+    margin-top: 8px;
+  }
+
+  .vehicle-paint-block.is-expanded
+    .paint-collapsible-body
+    .vehicle-rail-section-label
+    > span:first-child {
+    display: none;
+  }
+
   .vehicle-rail-title {
     font-size: 24px;
   }
@@ -857,9 +918,7 @@
     gap: 8px;
   }
 
-  .ranking-filters-bar .ranking-dd-wrap:last-of-type .ranking-dd-menu {
-    left: auto;
-    right: 0;
+  .ranking-dd-menu {
     max-width: calc(100vw - 24px);
   }
 }

@@ -108,13 +108,16 @@ function buildVehicleEngineDropdownHtml(baseCar, selectedEngineId) {
   return `
     <div class="engine-custom-wrap" id="vehicle-engine-dropdown">
       <button type="button" class="engine-custom-trigger" id="vehicle-engine-trigger" aria-expanded="false">
-        <span class="engine-trigger-main">
-          <span class="engine-fuel-tag fuel-${activeCat}">${catLabels[activeCat] || activeCat}</span>
-          <span class="engine-trigger-label">${formatPowerUnit(activeEng.engineBadge)}${activeDate ? `<span class="engine-date-tag">${activeDate}</span>` : ''}</span>
-          ${isDef ? `<span class="engine-star-lime" title="${escapeHtmlAttr(ui.defaultEngineTitle)}">★</span>` : ''}
-          ${triggerWarnHtml}
+        <span class="engine-trigger-stack">
+          <span class="engine-trigger-main">
+            <span class="engine-fuel-tag fuel-${activeCat}">${catLabels[activeCat] || activeCat}</span>
+            <span class="engine-trigger-label">${formatPowerUnit(activeEng.engineBadge)}${activeDate ? `<span class="engine-date-tag">${activeDate}</span>` : ''}</span>
+            ${isDef ? `<span class="engine-star-lime" title="${escapeHtmlAttr(ui.defaultEngineTitle)}">★</span>` : ''}
+            ${triggerWarnHtml}
+          </span>
+          <span class="engine-trigger-sub">${ui.mobileTapToSwitch}</span>
         </span>
-        <span class="engine-chevron">▾</span>
+        <span class="engine-chevron" aria-hidden="true">▾</span>
       </button>
       <div class="engine-custom-menu" role="listbox">${menuHtml}</div>
     </div>
@@ -147,13 +150,16 @@ function buildVehicleGearboxDropdownHtml(baseCar, resolvedCar, selectedGearboxId
   return `
     <div class="engine-custom-wrap" id="vehicle-gearbox-dropdown">
       <button type="button" class="engine-custom-trigger" id="vehicle-gearbox-trigger" aria-expanded="false">
-        <span class="engine-trigger-main">
-          ${getGearboxIconSvg(activeGb.category)}
-          <span class="engine-trigger-label">${resolveGearboxText(activeGb.label)}</span>
-          ${isDef ? `<span class="engine-star-lime" title="${escapeHtmlAttr(ui.defaultGearboxTitle)}">★</span>` : ''}
-          ${gbStatusHtml}
+        <span class="engine-trigger-stack">
+          <span class="engine-trigger-main">
+            ${getGearboxIconSvg(activeGb.category)}
+            <span class="engine-trigger-label">${resolveGearboxText(activeGb.label)}</span>
+            ${isDef ? `<span class="engine-star-lime" title="${escapeHtmlAttr(ui.defaultGearboxTitle)}">★</span>` : ''}
+            ${gbStatusHtml}
+          </span>
+          <span class="engine-trigger-sub">${ui.mobileTapToSwitch}</span>
         </span>
-        <span class="engine-chevron">▾</span>
+        <span class="engine-chevron" aria-hidden="true">▾</span>
       </button>
       <div class="engine-custom-menu" role="listbox">${menuHtml}</div>
     </div>
@@ -359,19 +365,27 @@ function buildVehiclePaintBlockHtml(paints, activePaint, ui) {
     .join('');
 
   return `
-    <div class="vehicle-paint-block">
-      <div class="vehicle-rail-section-label">
-        <span>${ui.paintLabel}</span>
-        <span class="paint-code-tag" id="vehicle-paint-code">${ui.paintOemCode}: ${activePaint.code}</span>
-      </div>
-      <div class="paint-slider-shell">
-        ${showArrows ? `<button type="button" class="paint-slider-btn" data-paint-scroll="-1" aria-label="${escapeHtmlAttr(ui.ariaScrollPaintsLeft)}">‹</button>` : ''}
-        <div class="paint-swatches-row" id="vehicle-paint-swatches">${swatchesHtml}</div>
-        ${showArrows ? `<button type="button" class="paint-slider-btn" data-paint-scroll="1" aria-label="${escapeHtmlAttr(ui.ariaScrollPaintsRight)}">›</button>` : ''}
-      </div>
-      <div class="paint-active-meta">
-        <span id="vehicle-paint-name">${activePaint.name}</span>
-        <span class="paint-count-pill" id="vehicle-paint-count">${vehicleViewPaintIdx + 1}/${paints.length}</span>
+    <div class="vehicle-paint-block" id="vehicle-paint-block">
+      <button type="button" class="paint-mobile-toggle" id="vehicle-paint-mobile-toggle" aria-expanded="false" aria-controls="vehicle-paint-collapsible">
+        <span class="paint-mobile-dot" id="vehicle-paint-mobile-dot" style="background:${activePaint.hex}" aria-hidden="true"></span>
+        <span class="paint-mobile-label">${ui.paintLabel}</span>
+        <span class="paint-mobile-count" id="vehicle-paint-mobile-count">${vehicleViewPaintIdx + 1}/${paints.length}</span>
+        <span class="paint-mobile-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="paint-collapsible-body" id="vehicle-paint-collapsible">
+        <div class="vehicle-rail-section-label">
+          <span>${ui.paintLabel}</span>
+          <span class="paint-code-tag" id="vehicle-paint-code">${ui.paintOemCode}: ${activePaint.code}</span>
+        </div>
+        <div class="paint-slider-shell">
+          ${showArrows ? `<button type="button" class="paint-slider-btn" data-paint-scroll="-1" aria-label="${escapeHtmlAttr(ui.ariaScrollPaintsLeft)}">‹</button>` : ''}
+          <div class="paint-swatches-row" id="vehicle-paint-swatches">${swatchesHtml}</div>
+          ${showArrows ? `<button type="button" class="paint-slider-btn" data-paint-scroll="1" aria-label="${escapeHtmlAttr(ui.ariaScrollPaintsRight)}">›</button>` : ''}
+        </div>
+        <div class="paint-active-meta">
+          <span id="vehicle-paint-name">${activePaint.name}</span>
+          <span class="paint-count-pill" id="vehicle-paint-count">${vehicleViewPaintIdx + 1}/${paints.length}</span>
+        </div>
       </div>
     </div>
   `;
@@ -529,6 +543,14 @@ function flashVehiclePowertrainTrigger(triggerId) {
 }
 
 function bindVehiclePaintControls(paints, ui) {
+  const paintBlock = document.getElementById('vehicle-paint-block');
+  const mobileToggle = document.getElementById('vehicle-paint-mobile-toggle');
+  if (paintBlock && mobileToggle) {
+    mobileToggle.addEventListener('click', () => {
+      const expanded = paintBlock.classList.toggle('is-expanded');
+      mobileToggle.setAttribute('aria-expanded', String(expanded));
+    });
+  }
   const paintTrack = document.getElementById('vehicle-paint-swatches');
   const paintPrevBtn = document.querySelector('[data-paint-scroll="-1"]');
   const paintNextBtn = document.querySelector('[data-paint-scroll="1"]');
@@ -574,6 +596,10 @@ function bindVehiclePaintControls(paints, ui) {
       if (codeEl) codeEl.textContent = `${ui.paintOemCode}: ${chosen.code}`;
       if (nameEl) nameEl.textContent = chosen.name;
       if (countEl) countEl.textContent = `${nextIdx + 1}/${paints.length}`;
+      const mobileDotEl = document.getElementById('vehicle-paint-mobile-dot');
+      const mobileCountEl = document.getElementById('vehicle-paint-mobile-count');
+      if (mobileDotEl) mobileDotEl.style.background = chosen.hex;
+      if (mobileCountEl) mobileCountEl.textContent = `${nextIdx + 1}/${paints.length}`;
       applyAmbientPaintGlow(chosen.glow);
       btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
     });

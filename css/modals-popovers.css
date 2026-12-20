@@ -91,7 +91,7 @@ html[data-theme='light'] .dossier-market-table .dossier-tech-val.is-win {
   position: relative;
   z-index: 2;
   width: min(94vw, 600px);
-  max-height: 90vh;
+  max-height: 88dvh;
   display: flex;
   flex-direction: column;
   background: var(--popover-bg);
@@ -165,7 +165,11 @@ html[data-theme='light'] .dossier-market-table .dossier-tech-val.is-win {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 .car-request-required-box {
@@ -209,7 +213,7 @@ html[data-theme='light'] .car-request-required-box {
 }
 
 .car-request-vehicles-scroll.has-extra {
-  max-height: min(44vh, 330px);
+  max-height: min(40dvh, 330px);
   overflow-y: auto;
   padding-right: 6px;
 }
@@ -427,7 +431,9 @@ html[data-theme='light'] .car-request-extra-card[data-vehicle-slot='3'] input:fo
 }
 
 .car-req-oem-hint:hover::after,
-.car-req-oem-hint:focus-visible::after {
+.car-req-oem-hint:focus::after,
+.car-req-oem-hint:focus-visible::after,
+.car-req-oem-hint.is-open::after {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -467,9 +473,9 @@ html[data-theme='light'] .car-request-extra-card[data-vehicle-slot='3'] .car-req
 .car-request-add-btn {
   padding: 7px 13px;
   border-radius: 4px;
-  border: 1px dashed var(--control-border);
-  background: transparent;
-  color: var(--p1-accent);
+  border: 1px dashed color-mix(in srgb, var(--forza-lime) 68%, transparent);
+  background: color-mix(in srgb, var(--forza-lime) 10%, transparent);
+  color: var(--forza-lime);
   font-family: var(--font-display);
   font-size: 0.84rem;
   font-weight: 700;
@@ -483,9 +489,20 @@ html[data-theme='light'] .car-request-extra-card[data-vehicle-slot='3'] .car-req
 }
 
 .car-request-add-btn:hover {
-  border-color: var(--p1-accent);
+  border-color: var(--forza-lime);
   border-style: solid;
-  background: rgb(0 180 255 / 8%);
+  background: color-mix(in srgb, var(--forza-lime) 18%, transparent);
+}
+
+html[data-theme='light'] .car-request-add-btn {
+  border-color: color-mix(in srgb, var(--topbar-lime-brand) 68%, transparent);
+  background: color-mix(in srgb, var(--topbar-lime-brand) 10%, transparent);
+  color: var(--topbar-lime-brand);
+}
+
+html[data-theme='light'] .car-request-add-btn:hover {
+  border-color: var(--topbar-lime-brand);
+  background: color-mix(in srgb, var(--topbar-lime-brand) 18%, transparent);
 }
 
 .car-request-add-btn[hidden] {
@@ -514,6 +531,22 @@ html[data-theme='light'] .car-request-extra-card[data-vehicle-slot='3'] .car-req
   .car-request-grid,
   .car-request-grid-3 {
     grid-template-columns: 1fr;
+  }
+
+  .car-request-field {
+    position: relative;
+  }
+
+  .car-req-oem-hint {
+    position: static;
+  }
+
+  .car-req-oem-hint::after {
+    left: 0;
+    right: auto;
+    bottom: calc(100% + 6px);
+    width: min(260px, 100%);
+    max-width: 100%;
   }
 }
 

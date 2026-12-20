@@ -9,10 +9,12 @@ const PAGE_TOUR_DONE_KEYS = {
   vehicle: 'autoduel_vehicle_tour_done'
 };
 const TOUR_HELP_HINT_SEEN_KEY = 'autoduel_tour_help_hint_seen';
+const MOBILE_TOUR_HINT_SESSION_KEY = 'autoduel_mobile_tour_hint_seen';
 
 let activeTourPage = null;
 let activeTourStep = 0;
 let activeTourIncludeHelp = false;
+let activeTourIsMobileHint = false;
 let showroomTourActive = false;
 let showroomTourWired = false;
 let showroomTourTimer = null;
@@ -167,8 +169,23 @@ const TOUR_STEP_BUILDERS = {
   vehicle: getVehicleTourSteps
 };
 
+function buildMobileTourHintSteps(ui) {
+  const mobileHelpBtn = document.getElementById('mobile-tour-btn');
+  if (!mobileHelpBtn || mobileHelpBtn.offsetParent === null) return [];
+  return [
+    {
+      el: mobileHelpBtn,
+      title: ui.mobileTourHintTitle || 'Page Tutorial Anytime',
+      body:
+        ui.mobileTourHintBody ||
+        'Tap the ? button in the top bar anytime to launch a quick walkthrough of this view.'
+    }
+  ];
+}
+
 function getPageTourSteps(page = activeTourPage, includeHelp = activeTourIncludeHelp) {
   const ui = t();
+  if (activeTourIsMobileHint) return buildMobileTourHintSteps(ui);
   const builder = TOUR_STEP_BUILDERS[page];
   const steps = builder ? builder(ui) : [];
   const helpBtn =
@@ -274,8 +291,13 @@ function updateTourNavigationButtons(ui, stepIdx, totalSteps) {
   const nextBtn = document.getElementById('showroom-tour-next');
   const closeBtn = document.getElementById('showroom-tour-close');
   if (backBtn) {
-    backBtn.textContent = ui.tourBackBtn || '← Back';
-    backBtn.hidden = stepIdx === 0;
+    if (activeTourIsMobileHint) {
+      backBtn.textContent = ui.mobileTourHintStartBtn || 'Start tutorial';
+      backBtn.hidden = false;
+    } else {
+      backBtn.textContent = ui.tourBackBtn || '← Back';
+      backBtn.hidden = stepIdx === 0;
+    }
   }
   if (nextBtn) {
     nextBtn.textContent =
@@ -304,9 +326,11 @@ function renderShowroomTourStep() {
   const dotsEl = document.getElementById('showroom-tour-dots');
 
   if (stepLabel) {
-    stepLabel.textContent = (ui.tourStepLabel || 'STEP {n} OF {total}')
-      .replace('{n}', String(activeTourStep + 1))
-      .replace('{total}', String(steps.length));
+    stepLabel.textContent = activeTourIsMobileHint
+      ? ui.mobileTourHintBadge || 'TIP'
+      : (ui.tourStepLabel || 'STEP {n} OF {total}')
+          .replace('{n}', String(activeTourStep + 1))
+          .replace('{total}', String(steps.length));
   }
   if (titleEl) titleEl.textContent = stepObj.title;
   if (bodyEl) bodyEl.textContent = stepObj.body;
@@ -328,9 +352,11 @@ function closeShowroomTour(markDone = true) {
   clearTimeout(showroomTourTimer);
   const finishedPage = activeTourPage;
   const hadHelpStep = activeTourIncludeHelp;
+  const wasMobileHint = activeTourIsMobileHint;
   showroomTourActive = false;
   activeTourPage = null;
   activeTourIncludeHelp = false;
+  activeTourIsMobileHint = false;
   const overlay = document.getElementById('showroom-tour-overlay');
   if (overlay) {
     overlay.classList.remove('is-open', 'has-secondary');
@@ -338,9 +364,13 @@ function closeShowroomTour(markDone = true) {
   }
   if (markDone) {
     try {
-      const doneKey = PAGE_TOUR_DONE_KEYS[finishedPage];
-      if (doneKey) localStorage.setItem(doneKey, '1');
-      if (hadHelpStep) localStorage.setItem(TOUR_HELP_HINT_SEEN_KEY, '1');
+      if (wasMobileHint) {
+        sessionStorage.setItem(MOBILE_TOUR_HINT_SESSION_KEY, '1');
+      } else {
+        const doneKey = PAGE_TOUR_DONE_KEYS[finishedPage];
+        if (doneKey) localStorage.setItem(doneKey, '1');
+        if (hadHelpStep) localStorage.setItem(TOUR_HELP_HINT_SEEN_KEY, '1');
+      }
     } catch (_err) {
       /* ignore storage errors */
     }
@@ -390,6 +420,12 @@ function wireShowroomTourEvents(overlay) {
   if (backBtn) {
     backBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (activeTourIsMobileHint) {
+        const page = activeTourPage;
+        closeShowroomTour(true);
+        if (page) openPageTour(page, true);
+        return;
+      }
       if (activeTourStep > 0) {
         activeTourStep -= 1;
         renderShowroomTourStep();
@@ -450,20 +486,55 @@ function preparePageTourLaunch(page, force = false) {
 }
 
 function openPageTour(page, force = false) {
+  activeTourIsMobileHint = false;
   const prep = preparePageTourLaunch(page, force);
   if (!prep) return;
   clearTimeout(showroomTourTimer);
   activeTourPage = page;
   activeTourStep = 0;
   activeTourIncludeHelp = prep.includeHelp;
+  activeTourIsMobileHint = false;
   showroomTourActive = true;
   prep.overlay.classList.add('is-open');
   prep.overlay.setAttribute('aria-hidden', 'false');
   renderShowroomTourStep();
 }
 
+function maybeStartMobileTourHint(page) {
+  if (!page || getActiveTourPage() !== page) return;
+  try {
+    if (sessionStorage.getItem(MOBILE_TOUR_HINT_SESSION_KEY) === '1') return;
+  } catch (_err) {
+    return;
+  }
+  const mobileHelpBtn = document.getElementById('mobile-tour-btn');
+  const overlay = document.getElementById('showroom-tour-overlay');
+  if (!mobileHelpBtn || mobileHelpBtn.offsetParent === null || !overlay) return;
+  clearTimeout(showroomTourTimer);
+  showroomTourTimer = setTimeout(() => {
+    if (window.innerWidth > 768 || getActiveTourPage() !== page || showroomTourActive) return;
+    try {
+      if (sessionStorage.getItem(MOBILE_TOUR_HINT_SESSION_KEY) === '1') return;
+    } catch (_err) {
+      return;
+    }
+    wireShowroomTourEvents(overlay);
+    activeTourPage = page;
+    activeTourStep = 0;
+    activeTourIncludeHelp = false;
+    activeTourIsMobileHint = true;
+    showroomTourActive = true;
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    renderShowroomTourStep();
+  }, 440);
+}
+
 function maybeStartPageTour(page) {
-  if (window.innerWidth <= 768) return;
+  if (window.innerWidth <= 768) {
+    maybeStartMobileTourHint(page);
+    return;
+  }
   const prep = preparePageTourLaunch(page, false);
   if (!prep) return;
   if (showroomTourActive && activeTourPage === page) {

@@ -126,7 +126,7 @@
 
 .engine-picker-dialog {
   width: min(94vw, 660px);
-  max-height: 85vh;
+  max-height: 85dvh;
 }
 
 .engine-picker-header {
@@ -187,7 +187,11 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 .engine-picker-group-label {

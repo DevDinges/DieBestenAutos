@@ -83,19 +83,19 @@
   <link rel="stylesheet" href="css/duel-clash.css?v=20261217v10" />
   <link rel="stylesheet" href="css/duel-console.css?v=20261217v8" />
   <link rel="stylesheet" href="css/duel-responsive.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/popovers-hud.css?v=20261217v1" />
+  <link rel="stylesheet" href="css/popovers-hud.css?v=20261220v1" />
   <link rel="stylesheet" href="css/modal-dossier.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/modal-equalizer.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/modals-popovers.css?v=20261218v1" />
-  <link rel="stylesheet" href="css/vehicle-hero.css?v=20261217v2" />
-  <link rel="stylesheet" href="css/vehicle-tabs.css?v=20261217v3" />
+  <link rel="stylesheet" href="css/modal-equalizer.css?v=20261220v1" />
+  <link rel="stylesheet" href="css/modals-popovers.css?v=20261220v3" />
+  <link rel="stylesheet" href="css/vehicle-hero.css?v=20261220v1" />
+  <link rel="stylesheet" href="css/vehicle-tabs.css?v=20261220v1" />
   <link rel="stylesheet" href="css/vehicle-reliability-costs.css?v=20261217v1" />
   <link rel="stylesheet" href="css/vehicle-market-ratings.css?v=20261217v1" />
   <link rel="stylesheet" href="css/vehicle-trims-specs.css?v=20261217v1" />
   <link rel="stylesheet" href="css/top10-ranking.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/top10-list.css?v=20261217v1" />
-  <link rel="stylesheet" href="css/mobile-shell.css?v=20261219v3" />
-  <link rel="stylesheet" href="css/mobile-views.css?v=20261219v3" />
+  <link rel="stylesheet" href="css/top10-list.css?v=20261220v1" />
+  <link rel="stylesheet" href="css/mobile-shell.css?v=20261220v3" />
+  <link rel="stylesheet" href="css/mobile-views.css?v=20261220v3" />
 </head>
 <body class="is-home-view">
   <!-- Armored Split-Door Intro Overlay (Plays on initial load/refresh) -->
@@ -408,16 +408,16 @@
                   href="https://github.com/DevDinges/DieBestenAutos"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Early Access Version 1.7.3 — GitHub Repository"
+                  aria-label="Early Access Version 1.8 — GitHub Repository"
                 >
                   <span class="home-kicker-dot" aria-hidden="true"></span>
                   <span class="home-kicker-label" id="home-kicker-label">VORABVERSION</span>
                   <span class="home-kicker-sep" aria-hidden="true">·</span>
-                  <span class="home-kicker-version">V1.7.3</span>
+                  <span class="home-kicker-version">V1.8</span>
                   <span class="home-kicker-arrow" aria-hidden="true">↗</span>
                 </a>
                 <div class="home-version-tooltip" id="home-version-tooltip" role="tooltip">
-                  Letzte Änderung (18.12.2026): Changelog ansehen
+                  Letzte Änderung (20.12.2026): Changelog ansehen
                 </div>
               </div>
 
@@ -541,6 +541,20 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
             <span class="stage-weights-cta-dot" aria-hidden="true"></span>
           </button>
           <div class="smash-slots-bar" id="smash-slots-bar"></div>
+          <button
+            type="button"
+            class="hud-pill-btn mobile-catalog-request-btn"
+            id="mobile-catalog-request-btn"
+            aria-haspopup="dialog"
+            aria-controls="car-request-modal"
+            aria-label="Auto vorschlagen"
+          >
+            <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <line x1="12" y1="8" x2="12" y2="16"></line>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+          </button>
         </div>
 
         <div class="catalog-controls-bar is-drawer-open" id="catalog-controls-bar">
@@ -1091,9 +1105,9 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
 
   <script src="data/manifest.js?v=20261218v3"></script>
   <script src="data/enthusiast-manifest.js?v=20261202v1"></script>
-  <script src="js/i18n-en.js?v=20261218v5"></script>
-  <script src="js/i18n-de.js?v=20261218v5"></script>
-  <script src="js/i18n-ru.js?v=20261218v5"></script>
+  <script src="js/i18n-en.js?v=20261220v2"></script>
+  <script src="js/i18n-de.js?v=20261220v2"></script>
+  <script src="js/i18n-ru.js?v=20261220v2"></script>
   <script src="js/schema-pillars.js?v=20261217v1"></script>
   <script src="js/schema-enthusiast.js?v=20261217v1"></script>
   <script src="js/schema-specs.js?v=20261217v1"></script>
@@ -1104,17 +1118,17 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
   <script src="js/scoring-and-format.js?v=20261217v8"></script>
   <script src="js/home-landing.js?v=20261218v2"></script>
   <script src="js/home-catalog.js?v=20261218v4"></script>
-  <script src="js/page-tour.js?v=20261218v1"></script>
+  <script src="js/page-tour.js?v=20261220v1"></script>
   <script src="js/duel-dossier-data.js?v=20261217v1"></script>
   <script src="js/duel-arena.js?v=20261217v3"></script>
   <script src="js/duel-dossier-modal.js?v=20261217v1"></script>
-  <script src="js/vehicle-hero.js?v=20261218v2"></script>
+  <script src="js/vehicle-hero.js?v=20261220v2"></script>
   <script src="js/vehicle-specs-trims.js?v=20261217v1"></script>
   <script src="js/vehicle-tabs.js?v=20261217v1"></script>
   <script src="js/top10-data.js?v=20261217v1"></script>
-  <script src="js/top10-ranking.js?v=20261217v1"></script>
-  <script src="js/hud-popovers.js?v=20261218v1"></script>
-  <script src="js/mobile-ux.js?v=20261219v1"></script>
+  <script src="js/top10-ranking.js?v=20261220v1"></script>
+  <script src="js/hud-popovers.js?v=20261220v3"></script>
+  <script src="js/mobile-ux.js?v=20261220v3"></script>
   <script src="js/app.js?v=20261218v3"></script>
 </body>
 </html>

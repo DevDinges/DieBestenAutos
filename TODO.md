@@ -62,6 +62,9 @@ Use the `GEMINI.md` Pre-Execution Gate (assumptions / questions / plan) before s
 - [x] **Version 1.6.1: Showroom Fuel Dots, Multi-Car Request & UI Polish** — Fuel-type indicator dots with hover tooltips on showroom cards, C2 orange showroom hover, 5px Forza-lime filter scrollbar, brand-prefixed `Peugeot 308 GTi` / `Honda Civic Type-R` / `VW Golf VII GTI / R` labels, Top 10 center `GEWICHTUNG` spotlight sync, German equalizer copy updates, and scrollable up-to-3-car Request a Vehicle modal with OEM tooltip.
 - [ ] **Version 1.3: Car Suggestion** — Interactive personality / psychology test with 1–5 priority sliders (e.g., *"How important is reliability for you?"*) and cascading branching questions (e.g., *"Will you be towing stuff?"* → *"Yes, a lot"* / *"Maybe"* / *"No"* → *"How much and how heavy of stuff will you tow?"*) to match users to their ideal car within minutes.
 - [ ] **Version 2.0 (Major Update): Smartphone / Mobile Optimization** — Full mobile-first layout, responsive navigation, and touch ergonomics pass across Homepage, Showroom, Vehicle In-Depth, Compare Arena, and Top 10 Ranking.
+- [ ] **Vehicle In-Depth — "Motor & Getriebe" ("Engine & Gearbox") Tab:** Add a dedicated `"Motor & Getriebe"` (`"Engine & Gearbox"`) tab in In-Depth View with deep details on the selected engine and gearbox: strengths & weaknesses, known factory risks, estimated durability in km (e.g., `400,000 km`), and more.
+- [ ] **Top 10 — 10-Rank Index Color Experiment:** Replace the Gold / Silver / Bronze podium colors in Top 10 with the 10-rank Index colors so all `#1–#10` cards are colorized (for visual testing to evaluate how it looks).
+- [ ] **Country & Continent Filters + In-Depth Origin Tags:** Add a clickable Country & Continent filter box in Autohaus and Top 10, add short country (`DE`, `FR`, `UK`, `USA`, etc.) and continent (`EU`, `NA`, etc.) tags/pills in In-Depth View for all cars, and test whether colored flags for country & continent look good.
 - [ ] **Homepage Split Vehicle Stages:** Rework the Homepage box to split into separate vehicle stages — one for used cars, one for new cars, and one for enthusiasts (per new box).
 - [ ] **Used vs. New Car 5-Category Lists:** List the 5 categories on the used-car stage selection (right) and design a modified set of 5 categories for the new-car stage (left).
 - [ ] **Enthusiast-Car Showdown:** Dedicated enthusiast/performance car duel mode (left racing-red homepage box).
@@ -70,4 +73,4 @@ Use the `GEMINI.md` Pre-Execution Gate (assumptions / questions / plan) before s
 ---
 
 ## Status
-- **V1.6.1 Ready:** `21` everyday cars (`173` engines) + `3` enthusiast cars, passing `./validate.ps1` with exit `0` and `0` warnings.
+- **V1.8 Ready:** `29` everyday cars (`244` engines) + `5` enthusiast cars, mobile UX polish pass (`dvh`/safe-area, unified Top 10 cards, flush Duel sticky bar, collapsible paints, 2-line powertrain triggers, session `?` hint, Forza lime add button & tap-friendly `OEM` tooltip), passing `./validate.ps1` with exit `0` and `0` warnings.

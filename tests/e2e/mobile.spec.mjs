@@ -19,6 +19,12 @@ test('smartphone (390x844): home, navigation, filters, duel dock, 50/50 split du
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const errors = trackPageErrors(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('autoduel_showroom_tour_done', '1');
+    localStorage.setItem('autoduel_ranking_tour_done', '1');
+    localStorage.setItem('autoduel_duel_tour_done', '1');
+    localStorage.setItem('autoduel_vehicle_tour_done', '1');
+  });
   await page.goto('/index.html');
 
   // Homepage has no desktop-only warning and shows updated MORE FEATURES tile
@@ -53,9 +59,44 @@ test('smartphone (390x844): home, navigation, filters, duel dock, 50/50 split du
   await expect(page.locator('#mobile-bottom-nav')).toBeVisible();
   await expect(page.locator('#mobile-back-btn')).toBeVisible();
   await expect(page.locator('#mobile-tour-btn')).toBeVisible();
+  const topbarH = await page.locator('#topbar').evaluate((el) => el.offsetHeight);
+  expect(topbarH).toBeLessThanOrEqual(60);
+  await expect(page.locator('#mobile-catalog-request-btn')).toBeVisible();
   await expect(page.locator('#smash-car-grid')).toContainText('BMW 3er (E90)');
   await expect(page.locator('#smash-car-grid')).toContainText('Mercedes C-Klasse (W204)');
   await expectNoHorizontalOverflow(page);
+
+  // First sub-page entry on phone shows once-per-session 1-step ? tutorial hint
+  await expect(page.locator('#showroom-tour-overlay')).toHaveClass(/is-open/, { timeout: 2500 });
+  await expect(page.locator('#showroom-tour-step')).toHaveText('TIPP');
+  await expect(page.locator('#showroom-tour-back')).toHaveText('Tutorial starten');
+  await expect(page.locator('#showroom-tour-next')).toHaveText('Verstanden');
+  await page.click('#showroom-tour-next');
+  await expect(page.locator('#showroom-tour-overlay')).not.toHaveClass(/is-open/);
+  const hintSeen = await page.evaluate(() =>
+    sessionStorage.getItem('autoduel_mobile_tour_hint_seen')
+  );
+  expect(hintSeen).toBe('1');
+
+  // Tapping Fahrzeug bottom tab without a selected car shows the red alert toast
+  await page.click('#mobile-nav-showroom');
+  await expect(page.locator('#mobile-compare-toast')).toBeVisible();
+  await expect(page.locator('#mobile-compare-toast')).toContainText(
+    'Wähle zuerst ein Fahrzeug aus'
+  );
+
+  // Autohaus header + button opens Car Request modal & OEM tooltip toggles without focusing input
+  await page.click('#mobile-catalog-request-btn');
+  await expect(page.locator('#car-request-modal')).toHaveClass(/open/);
+  const oemHint = page.locator('#car-request-modal .car-req-oem-hint').first();
+  await oemHint.click();
+  await expect(oemHint).toHaveClass(/is-open/);
+  const colorInputFocused = await page
+    .locator('#car-req-color')
+    .evaluate((el) => document.activeElement === el);
+  expect(colorInputFocused).toBe(false);
+  await page.click('#car-request-close-btn');
+  await expect(page.locator('#car-request-modal')).not.toHaveClass(/open/);
 
   // Open mobile tour via top HUD button & verify spotlight stays inside viewport
   await page.click('#mobile-tour-btn');
@@ -129,9 +170,15 @@ test('smartphone (390x844): home, navigation, filters, duel dock, 50/50 split du
   await page.click('#mobile-traits-toggle-btn');
   await expect(page.locator('#mobile-traits-drawer')).toHaveClass(/is-open/);
 
-  // Scroll down -> sticky C1 vs C2 score bar appears without undefined
+  // Scroll down -> sticky C1 vs C2 score bar docks flush under top HUD without undefined
   await page.evaluate(() => window.scrollTo(0, 620));
   await expect(page.locator('#mobile-duel-sticky-bar')).toHaveClass(/is-stuck-visible/);
+  const stickyGap = await page.evaluate(() => {
+    const hud = document.getElementById('topbar').getBoundingClientRect();
+    const bar = document.getElementById('mobile-duel-sticky-bar').getBoundingClientRect();
+    return Math.abs(bar.top - hud.bottom);
+  });
+  expect(stickyGap).toBeLessThanOrEqual(2);
   const stickyText = await page.locator('#mobile-duel-sticky-bar').textContent();
   expect(stickyText).not.toMatch(/undefined/i);
   expect(stickyText).toMatch(/\d+\.\d+/);
@@ -172,6 +219,17 @@ test('smartphone (390x844): home, navigation, filters, duel dock, 50/50 split du
     .locator('#vehicle-turntable-stage')
     .evaluate((el) => el.getBoundingClientRect().height);
   expect(stageH).toBeLessThanOrEqual(280);
+
+  // Engine trigger shows clean 2nd line without duplicate engine count
+  await expect(page.locator('#vehicle-engine-trigger .engine-trigger-sub')).toHaveText(
+    'Antippen zum Wechseln'
+  );
+
+  // Paint palette starts collapsed to 1-line toggle on phone and expands on tap
+  await expect(page.locator('#vehicle-paint-mobile-toggle')).toBeVisible();
+  await expect(page.locator('#vehicle-paint-collapsible')).toBeHidden();
+  await page.click('#vehicle-paint-mobile-toggle');
+  await expect(page.locator('#vehicle-paint-collapsible')).toBeVisible();
 
   // Engine sheet shows ✕ close button and switching clears backdrop immediately
   await page.click('#vehicle-engine-trigger');
@@ -219,6 +277,12 @@ test('tablet (820x1180): 2-column showroom, 50/50 split duel & zero horizontal o
 }) => {
   await page.setViewportSize({ width: 820, height: 1180 });
   const errors = trackPageErrors(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('autoduel_showroom_tour_done', '1');
+    localStorage.setItem('autoduel_ranking_tour_done', '1');
+    localStorage.setItem('autoduel_duel_tour_done', '1');
+    localStorage.setItem('autoduel_vehicle_tour_done', '1');
+  });
   await page.goto('/index.html');
 
   await page.click('#home-start-btn');

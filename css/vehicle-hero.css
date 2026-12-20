@@ -443,6 +443,17 @@ html[data-theme='light'] .engine-custom-trigger {
   background: var(--topbar-hover);
 }
 
+.engine-trigger-stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.engine-trigger-sub {
+  display: none;
+}
+
 .engine-trigger-main {
   display: flex;
   align-items: center;
@@ -667,6 +678,10 @@ html[data-theme='light'] .engine-custom-group-box.fuel-diesel .engine-custom-gro
 }
 
 /* OEM Factory Paint Swatches */
+.paint-mobile-toggle {
+  display: none;
+}
+
 .paint-slider-shell {
   display: flex;
   align-items: center;

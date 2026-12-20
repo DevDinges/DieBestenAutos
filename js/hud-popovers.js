@@ -821,6 +821,7 @@ function openCarRequestModal() {
 function closeCarRequestModal(skipHistory = false) {
   const modal = document.getElementById('car-request-modal');
   if (!modal) return;
+  modal.querySelectorAll('.car-req-oem-hint.is-open').forEach((h) => h.classList.remove('is-open'));
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
   popModalHistory('car-request', skipHistory);
@@ -993,6 +994,26 @@ function initCarRequestModal() {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       handleCarRequestSubmit(form, extraList, counterEl);
+    });
+  }
+
+  const modal = document.getElementById('car-request-modal');
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      const hint = e.target.closest('.car-req-oem-hint');
+      if (hint) {
+        e.preventDefault();
+        e.stopPropagation();
+        const willOpen = !hint.classList.contains('is-open');
+        modal
+          .querySelectorAll('.car-req-oem-hint.is-open')
+          .forEach((h) => h.classList.remove('is-open'));
+        if (willOpen) hint.classList.add('is-open');
+        return;
+      }
+      modal
+        .querySelectorAll('.car-req-oem-hint.is-open')
+        .forEach((h) => h.classList.remove('is-open'));
     });
   }
 }

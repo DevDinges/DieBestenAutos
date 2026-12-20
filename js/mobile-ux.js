@@ -66,6 +66,8 @@ function applyMobileStaticTranslations(ui) {
     tourBtn.disabled = !hasTour;
     tourBtn.setAttribute('aria-label', ui.mobileTourBtn || 'Start Page Tutorial');
   }
+  const reqBtn = document.getElementById('mobile-catalog-request-btn');
+  if (reqBtn) reqBtn.setAttribute('aria-label', ui.carRequestBtn || 'Request Car');
 }
 
 function showMobileCompareToast(message) {
@@ -91,7 +93,8 @@ function ensureMobileSheetCloseButtons() {
       btn.type = 'button';
       btn.className = 'mobile-sheet-close-btn';
       btn.setAttribute('aria-label', label);
-      btn.textContent = '✕';
+      btn.innerHTML =
+        '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         closeAllMenusAndModals();
@@ -237,6 +240,17 @@ function getMobileCurrentViewKey(flags) {
   return 'home';
 }
 
+function syncMobileTopbarHeightVar() {
+  if (window.innerWidth > 1080) {
+    document.documentElement.style.removeProperty('--mobile-topbar-h');
+    return;
+  }
+  const topbar = document.getElementById('topbar');
+  if (!topbar) return;
+  const h = Math.round(topbar.offsetHeight);
+  if (h > 0) document.documentElement.style.setProperty('--mobile-topbar-h', `${h}px`);
+}
+
 function syncMobileTopbarButtons(viewKey) {
   const backBtn = document.getElementById('mobile-back-btn');
   const tourBtn = document.getElementById('mobile-tour-btn');
@@ -259,6 +273,8 @@ function syncMobileShellState() {
   }
   mobileLastViewKey = viewKey;
   syncMobileTopbarButtons(viewKey);
+  syncMobileTopbarHeightVar();
+  requestAnimationFrame(syncMobileTopbarHeightVar);
   const activeVehicleId = getNavVehicleTargetId();
   const activeVehicleBase = activeVehicleId ? getBaseCarById(activeVehicleId) : null;
 
@@ -271,7 +287,7 @@ function syncMobileShellState() {
   };
 
   setTab('mobile-nav-catalog', flags.showSmashGrid);
-  setTab('mobile-nav-showroom', flags.showVehicle, !activeVehicleBase);
+  setTab('mobile-nav-showroom', flags.showVehicle, false, !activeVehicleBase);
   setTab('mobile-nav-compare', flags.showDuel, false, !flags.bothSelected);
   setTab('mobile-nav-ranking', flags.showRanking);
 
@@ -403,7 +419,8 @@ function syncMobileDuelStickyVisibility() {
     return;
   }
   const rect = vpLeft.getBoundingClientRect();
-  const stuck = rect.bottom < 72;
+  const topbarH = document.getElementById('topbar')?.offsetHeight || 52;
+  const stuck = rect.bottom < topbarH + 20;
   bar.classList.toggle('is-stuck-visible', stuck);
   bar.setAttribute('aria-hidden', String(!stuck));
 }
@@ -503,12 +520,19 @@ function bindMobileUtilitySheetEvents() {
     const page = typeof getActiveTourPage === 'function' ? getActiveTourPage() : null;
     if (page && typeof openPageTour === 'function') openPageTour(page, true);
   });
+  document.getElementById('mobile-catalog-request-btn')?.addEventListener('click', () => {
+    if (typeof openCarRequestModal === 'function') openCarRequestModal();
+  });
 }
 
 function initMobileBottomNav() {
   document.querySelectorAll('#mobile-bottom-nav [data-mobile-nav]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.getAttribute('data-mobile-nav');
+      if (target === 'showroom' && !getNavVehicleTargetId()) {
+        showMobileCompareToast(t().vehicleNeedOneCar);
+        return;
+      }
       if (target === 'compare' && !(selectedLeftId && selectedRightId)) {
         showMobileCompareToast(t().compareNeedTwoCars);
         return;
@@ -583,8 +607,15 @@ function initMobileShell() {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', () => {
+      syncMobileTopbarHeightVar();
       onScroll();
       syncMobileSheetBackdrop();
+    });
+    window.addEventListener('orientationchange', () => {
+      requestAnimationFrame(() => {
+        syncMobileTopbarHeightVar();
+        onScroll();
+      });
     });
   }
 }

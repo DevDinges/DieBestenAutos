@@ -286,6 +286,12 @@ html[data-theme='light'] .ranking-metric-sub.ranking-price-val {
   color: #141619;
 }
 
+.ranking-medal-badge.is-standard {
+  background: var(--control-bg);
+  border: 1px solid var(--panel-border);
+  color: var(--text-sub);
+}
+
 .ranking-card-num {
   flex: 1 1 auto;
   font-family: var(--font-mono);
@@ -687,19 +693,15 @@ html[data-theme='light'] .ranking-metric-sub.ranking-price-val {
   }
 }
 
-@media (width <= 900px) {
+@media (width <= 1080px) {
   .ranking-podium {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .ranking-list-row {
-    grid-template-columns: 36px 84px 1fr;
-  }
-
-  .ranking-row-metric,
-  .ranking-row-actions {
-    grid-column: 2 / -1;
-    justify-content: flex-start;
+@media (width <= 639px) {
+  .ranking-podium {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

@@ -50,7 +50,8 @@ function getRankingItemPresentation(item, activeBoard, ui) {
 }
 
 function buildRankingPodiumCardHtml(item, rank, activeBoard, ui) {
-  const tierCls = rank === 1 ? 'is-gold' : rank === 2 ? 'is-silver' : 'is-bronze';
+  const tierCls =
+    rank === 1 ? 'is-gold' : rank === 2 ? 'is-silver' : rank === 3 ? 'is-bronze' : 'is-standard';
   const { metric, mirrorCls, selCls, duelCls, duelLabel, gbAttr, secHtml } =
     getRankingItemPresentation(item, activeBoard, ui);
   const priceMetaHtml = item.priceDisplay
@@ -121,13 +122,8 @@ function buildRankingListRowHtml(item, rank, activeBoard, ui) {
 
 function buildRankingResultsHtml(top10, totalEligible, activeBoard, ui) {
   if (top10.length === 0) return `<div class="ranking-empty-box">${ui.rankingEmpty}</div>`;
-  const podiumHtml = top10
-    .slice(0, 3)
+  const cardsHtml = top10
     .map((item, idx) => buildRankingPodiumCardHtml(item, idx + 1, activeBoard, ui))
-    .join('');
-  const listEntries = top10.slice(3);
-  const listHtml = listEntries
-    .map((item, idx) => buildRankingListRowHtml(item, idx + 4, activeBoard, ui))
     .join('');
 
   const showMoreFrom = top10.length + 1;
@@ -144,8 +140,7 @@ function buildRankingResultsHtml(top10, totalEligible, activeBoard, ui) {
       : '';
 
   return `
-    <div class="ranking-podium">${podiumHtml}</div>
-    ${listEntries.length ? `<div class="ranking-list">${listHtml}</div>` : ''}
+    <div class="ranking-podium">${cardsHtml}</div>
     ${showMoreHtml}
   `;
 }
@@ -419,6 +414,23 @@ function buildRankingFiltersBarHtml(filtersActive, ui) {
   `;
 }
 
+function clampOpenRankingDropdown() {
+  const menu = document.querySelector('#ranking-stage .ranking-dd-wrap.open .ranking-dd-menu');
+  if (!menu) return;
+  const margin = 12;
+  menu.style.left = '0px';
+  menu.style.right = 'auto';
+  const rect = menu.getBoundingClientRect();
+  let shiftX = 0;
+  if (rect.right > window.innerWidth - margin) {
+    shiftX = window.innerWidth - margin - rect.right;
+  }
+  if (rect.left + shiftX < margin) {
+    shiftX = margin - rect.left;
+  }
+  if (shiftX !== 0) menu.style.left = `${Math.round(shiftX)}px`;
+}
+
 function renderTop10Ranking() {
   const stage = document.getElementById('ranking-stage');
   if (!stage) return;
@@ -447,6 +459,7 @@ function renderTop10Ranking() {
     tabsEl.addEventListener('scroll', syncRankingBoardsArrows, { passive: true });
     syncRankingBoardsArrows();
   }
+  if (rankingOpenDropdown) requestAnimationFrame(clampOpenRankingDropdown);
   if (typeof maybeStartPageTour === 'function') maybeStartPageTour('ranking');
 }
 
@@ -686,7 +699,13 @@ function bindTop10RankingEvents() {
         if (btn) btn.setAttribute('aria-expanded', 'false');
       });
   });
-  window.addEventListener('resize', syncRankingBoardsArrows);
+  window.addEventListener('resize', () => {
+    syncRankingBoardsArrows();
+    clampOpenRankingDropdown();
+  });
+  window.addEventListener('orientationchange', () => {
+    requestAnimationFrame(clampOpenRankingDropdown);
+  });
 
   stage.addEventListener('input', (e) => {
     if (e.target.id === 'ranking-budget-slider') {

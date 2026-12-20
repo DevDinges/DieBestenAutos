@@ -21,7 +21,8 @@
 .dossier-mobile-nav-bar,
 .fused-price-close-btn,
 .mobile-sheet-close-btn,
-.mobile-scroll-top-btn {
+.mobile-scroll-top-btn,
+.mobile-catalog-request-btn {
   display: none;
 }
 
@@ -33,23 +34,31 @@
    TABLET & SMARTPHONE SHELL (<= 1080px)
    ===================================================== */
 @media (width <= 1080px) {
-  html,
+  html {
+    height: auto;
+    min-height: 100dvh;
+    overflow: clip auto;
+  }
+
   body {
     height: auto;
     min-height: 100dvh;
-    overflow: hidden auto;
+    overflow: visible;
+    padding-top: var(--mobile-topbar-h);
   }
 
   .topbar {
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 90;
     backdrop-filter: none;
     background: var(--catalog-surface-solid);
   }
 
   .topbar-inner {
-    min-height: var(--mobile-topbar-h);
+    min-height: 52px;
     padding: 8px 14px;
     gap: 8px;
   }
@@ -64,13 +73,7 @@
   }
 
   #class-menu-wrapper {
-    position: static;
-  }
-
-  body.is-home-view #class-menu-wrapper:has(.class-menu-popover.open) {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+    display: contents;
   }
 
   .topbar:has(.class-menu-popover.open) {
@@ -96,6 +99,13 @@
     pointer-events: auto;
   }
 
+  body.is-home-view #class-menu-wrapper:has(.class-menu-popover.open),
+  body.is-home-view .class-menu-popover.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
   .mobile-menu-trigger {
     display: inline-flex;
     align-items: center;
@@ -115,7 +125,11 @@
     justify-self: start;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
+  }
+
+  .topbar-right {
+    gap: 10px;
   }
 
   body.is-home-view .mobile-topbar-left {
@@ -164,30 +178,31 @@
 
   .home-landing-stage {
     position: fixed;
-    inset: var(--mobile-topbar-h) 0 44px;
+    inset: var(--mobile-topbar-h) 0 calc(44px + env(safe-area-inset-bottom, 0px));
     z-index: 70;
     height: auto;
     overflow: hidden auto;
+    overscroll-behavior: contain;
     visibility: visible;
     pointer-events: auto;
     transition: visibility 0s linear 0s;
   }
 
   .home-landing-stage::before {
-    transition: opacity 0.52s ease;
+    transition: opacity 1.04s ease;
   }
 
   .home-landing-stage.is-hidden {
     visibility: hidden;
     pointer-events: none;
-    transition: visibility 0s linear 0.65s;
+    transition: visibility 0s linear 1.3s;
   }
 
   .home-landing-stage .home-center-monolith,
   .home-landing-stage .home-marquee-wing.is-left {
     transition:
-      transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.48s ease;
+      transform 1.24s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.96s ease;
   }
 
   .home-landing-stage.is-hidden .home-marquee-wing.is-left {
@@ -219,7 +234,28 @@
     inset: auto 0 0;
     z-index: 75;
     min-height: 44px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     background: var(--catalog-surface-solid);
+  }
+
+  /* Safe-Area Dialog Heights & Single-Container Touch Scroll (<= 1080px) */
+  .car-request-modal,
+  .engine-picker-modal {
+    padding: max(12px, env(safe-area-inset-top, 0px)) 12px
+      max(12px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .car-request-dialog,
+  .engine-picker-dialog {
+    max-height: calc(
+      100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+    );
+  }
+
+  .car-request-vehicles-scroll.has-extra {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
   }
 
   /* Shared Mobile Sheet Backdrop */
@@ -309,6 +345,8 @@
     gap: 12px;
     padding-top: 12px;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
   }
 
   .mobile-utility-row {
@@ -531,7 +569,11 @@
   .topbar-right {
     grid-column: 3;
     justify-self: end;
-    gap: 4px;
+    gap: 8px;
+  }
+
+  .mobile-topbar-left {
+    gap: 8px;
   }
 
   .brand-btn {
@@ -539,7 +581,7 @@
   }
 
   .brand-name {
-    font-size: clamp(12.5px, 3.6vw, 16px);
+    font-size: clamp(14.5px, 4.3vw, 19px);
     letter-spacing: 0.04em;
     white-space: nowrap;
   }
@@ -547,10 +589,6 @@
   #weight-menu-btn-label,
   .mobile-menu-btn-label {
     display: none;
-  }
-
-  .mobile-topbar-left {
-    gap: 4px;
   }
 
   #weight-menu-toggle-btn,
@@ -772,15 +810,15 @@
     z-index: 88;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
+    gap: 9px;
+    padding: 10px 21px;
     border-radius: 999px;
     border: 1.5px solid var(--forza-lime);
     background: color-mix(in srgb, var(--popover-bg) 92%, transparent);
     backdrop-filter: blur(10px);
     color: var(--text-main);
     font-family: var(--font-display);
-    font-size: 0.78rem;
+    font-size: 1.15rem;
     font-weight: 800;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -813,16 +851,24 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    margin: -4px 0 6px 8px;
-    border-radius: 6px;
+    width: 48px;
+    height: 48px;
+    margin: -4px 0 8px 10px;
+    padding: 0;
+    line-height: 1;
+    border-radius: 8px;
     border: 1px solid var(--control-border);
     background: var(--control-bg);
     color: var(--text-main);
-    font-size: 0.95rem;
+    font-size: 1.2rem;
     font-weight: 700;
     cursor: pointer;
+  }
+
+  .mobile-sheet-close-btn svg {
+    display: block;
+    width: 22px;
+    height: 22px;
   }
 
   /* Brief confirmation flash when switching engine/gearbox */
@@ -884,6 +930,8 @@
     max-width: 100% !important;
     max-height: 82dvh !important;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     border-radius: 14px 14px 0 0;
     padding: 14px 14px calc(18px + env(safe-area-inset-bottom, 0px));
     transform: translateY(105%) !important;
@@ -940,8 +988,8 @@
   .stat-dossier-modal:not(.buyer-fit-mode) .stat-dossier-dialog {
     width: 100%;
     max-width: 100%;
-    max-height: 94dvh;
-    height: 94dvh;
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px));
+    height: min(92dvh, calc(100dvh - 16px - env(safe-area-inset-top, 0px)));
     border-radius: 14px 14px 0 0;
     border-left: none;
     border-right: none;
@@ -954,6 +1002,9 @@
 
   .stat-dossier-body {
     flex: 1;
+    min-height: 0;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     padding: 12px 14px 18px;
   }
 

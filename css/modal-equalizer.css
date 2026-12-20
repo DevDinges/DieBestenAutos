@@ -395,7 +395,7 @@
 }
 
 .stat-dossier-modal:not(.buyer-fit-mode) .stat-dossier-dialog {
-  max-height: 80vh;
+  max-height: 80dvh;
 }
 
 .dossier-nav-pill {

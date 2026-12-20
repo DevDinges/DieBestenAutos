@@ -1,6 +1,6 @@
 {
   "name": "autoduel-dev",
-  "version": "1.7.3",
+  "version": "1.8.0",
   "private": true,
   "description": "Dev-only quality, linting, and test tooling for Die besten Autos (not shipped)",
   "scripts": {
