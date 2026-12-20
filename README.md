@@ -4,27 +4,29 @@
 
 ![Die besten Autos — Vorschau](./assets/brand/og-preview.jpg)
 
-Interaktive Web-Anwendung für direkte Fahrzeugvergleiche und datengestützte Gebrauchtwagen-Analysen — umgesetzt als Zero-Build-Anwendung mit Vanilla HTML, CSS und JavaScript.  
-Ziel ist ein schneller, intuitiver und verlässlicher Vergleich zweier Fahrzeuge (oder desselben Modells mit unterschiedlichen Motorisierungen) im Versus-/Duell-Design über ein übersichtliches 5-Säulen-System mit 19 Einzelwertungen. Die **Detailansicht** liefert zudem für jedes Fahrzeug eine tiefe Einzelfahrzeug-Analyse mit technischen Daten, Ausstattungslinien, OEM-Werkslackierungen sowie Datenbasis u. a. von TÜV, ADAC und WhatCar.
+*DieBestenAutos.de* ist eine interaktive Web-Anwendung für direkte Fahrzeugvergleiche und datengestützte Gebrauchtwagen-Analysen.   
+Umgesetzt als Zero-Build-Anwendung mit Vanilla HTML, CSS und JavaScript.    
+   
+Ziel ist ein schneller, intuitiver und verlässlicher Vergleich zweier Fahrzeuge (oder desselben Modells mit unterschiedlichen Motorisierungen) im Duell über ein übersichtliches 5-Säulen-System mit 19 Einzelwertungen. Die **Detailansicht** liefert zudem für jedes Fahrzeug eine tiefe Einzelfahrzeug-Analyse mit technischen Daten, Ausstattungslinien, OEM-Werkslackierungen sowie Datenbasis u. a. von TÜV, ADAC und WhatCar.
 
 ---
 
 ## Kernfunktionen
 
-- **Autohaus & Sofortsuche:** Akzent- und apostrophtolerante Suche nach Marke, Modell, Motorcode, Getriebeart (`Automatik` / `Schaltgetriebe` / `DSG` / `e-CVT`), PS-/Preis-/Baujahr-Bereichen und Antriebsmerkmalen — kombiniert mit Karosserie-Filtern, Sortierungen inkl. Beliebtheit, Kraftstoff-Indikatoren, Baureihen-Durchschnitts-Index (`Ø`), schnellem `C1`/`C2`-Duell-Start und direkter `Detailansicht`.
+- **Autohaus & Sofortsuche:** Suche nach Marke, Modell, Motorcode, Getriebeart (`Automatik` / `Schaltgetriebe` / `DSG` / `e-CVT`), PS-/Preis-/Baujahr-Bereichen und Antriebsmerkmalen — kombiniert mit Karosserie-Filtern, Sortierungen inkl. Beliebtheit, Kraftstoff, Durchschnitts-Index (`Ø`), schnellem `C1`/`C2`-Duell-Start und direkter `Detailansicht`.
 - **3-Spalten-Vergleichsarena:** Gegenüberstellung (`Auto 1` | `Zentrale Vergleichskonsole` | `Auto 2`) mit getrennter Motor- und `Schaltgetriebe`/`Automatik`-Auswahl über `5` Säulen, `19` Einzelwertungen und `40` technische Kennzahlen — inklusive Motor-Duell im selben Modell.
-- **Individuelle Gewichtung (`0,25×`–`2,0×`) & Index-Klassen (`LR`–`F`):** Realistische Untergewichtungen (z. B. Motor `45 %` & Getriebe `25 %` in Zuverlässigkeit; Wartung/Reparatur `35 %` & Verbrauch `30 %` in Unterhaltskosten) sowie interaktive Säulen-Regler und Presets berechnen live den gewichteten 5-Säulen-Schnitt (`0,0–10,0`) und die Index-Klasse neu.
-- **Detailansicht (Einzelfahrzeug-Analyse):** Interaktive 5-Perspektiven-Studioansicht (`Front`, `Front-Seite`, `Seite`, `Heck-Seite`, `Heck`), `5–12` OEM-Werkslackierungen im Slider, Motor- & Getriebeauswahl (`244` Motorisierungen über `29` Alltagsmodelle) und **7-Tab-Dossier** (`Übersicht & Fazit`, `5-Säulen-Wertung`, `Technische Daten`, `Ausstattung & Interieur`, `Zuverlässigkeit & Schwachstellen`, `Unterhaltskosten`, `Markt & Preise`).
-- **Top-10-Rankings & Enthusiasten-Modus:** `7` interaktive Bestenlisten (u. a. Gesamtsieger mit Live-Gewichtung, Beste Motoren, Niedrigster Verbrauch, Schnellste 0–100, Größter Kofferraum, Beste Anhängelast, Beste unter 10.000 €) sowie ein eigener **Enthusiasten-Modus** für `5` Sportmodelle mit Tuning-Stages, Viertelmeile und Performance-Kategorien.
-- **Technik-Dossiers & Wertverlustkurven (`€`):** 4-Wege-Tastaturnavigation (`↑`/`↓` über 19 Einzelwertungen, `←`/`→` zwischen `C1`/`C2`), „Vor dem Kauf prüfen“-Checklisten, `0–250.000 km`-Wartungsfahrpläne, `Routine`-/`Kritisch`-Reparaturleitfäden, Käuferprofil-Karten und interaktive UVP-zu-Gebrauchtpreis-Kurven.
-- **Smartphone- & Tablet-Optimierung (`v1.8`):** Eigene Mobil- und Tablet-Shell (`≤ 1080 px`) mit unterer Navigationsleiste, Bottom-Sheets, 50/50-Duell-Ansicht inkl. fixierter Score-Leiste, einheitlichen Top-10-Mobilkarten, geführten Touren und DSGVO-konformem „Auto vorschlagen“-Modal (`Cloudflare Worker`).
+- **Individuelle Gewichtung (`0,25×`–`3,0×`) & Index-Klassen (`LR`–`F`):** Realistische Untergewichtungen (z. B. Motor `45 %` & Getriebe `25 %` in Zuverlässigkeit; Wartung/Reparatur `35 %` & Verbrauch `30 %` in Unterhaltskosten) sowie interaktive Säulen-Regler und Voreinstellungen wie "Fahrspaß" berechnen live den gewichteten 5-Säulen-Schnitt (`0,0–10,0`) und die Index-Klasse neu.
+- **Detailansicht (Einzelfahrzeug-Analyse):** Interaktive 5-Perspektiven-Studioansicht (`Front`, `Front-Seite`, `Seite`, `Heck-Seite`, `Heck`), `5–12` OEM-Werkslackierungen im Slider (WIP), Motor- & Getriebeauswahl (`244` Motorisierungen über `29` Alltagsmodelle) und **7-Tab-Details** (`Übersicht & Fazit`, `5-Säulen-Wertung`, `Technische Daten`, `Ausstattung & Interieur`, `Zuverlässigkeit & Schwachstellen`, `Unterhaltskosten`, `Markt & Preise`).
+- **Top-10-Rankings & Enthusiasten-Modus:** `7` interaktive Bestenlisten (u. a. Gesamtsieger mit Live-Gewichtung, Beste Motoren, Niedrigster Verbrauch, Schnellste 0–100, Größter Kofferraum, Beste Anhängelast, Beste unter 10.000 €) sowie ein eigener **Enthusiasten-Modus** für `5` Sportmodelle mit Tuning-Stages, Viertelmeile und Leistungs-Kategorien.
+- **Technik-Dossiers & Wertverlustkurven (`€`):** 4-Wege-Tastaturnavigation (`↑`/`↓` über 19 Einzelwertungen, `←`/`→` zwischen `C1`/`C2`), „Vor dem Kauf prüfen“-Checklisten, `0–250.000 km`-Wartungsfahrpläne, `Routine`-/`Kritisch`-Reparaturleitfäden, Käuferprofil-Karten und interaktive UVP-zu-Gebrauchtpreis-Kurven, mit Kaufempfehlungen.
+- **Smartphone- & Tablet-Optimierung (`v1.8`):** Eigene Mobil- und Tablet-Shell (`≤ 1080 px`) mit unterer Navigationsleiste, Bottom-Sheets, 50/50-Duell-Ansicht inkl. fixierter Punkte-Leiste, einheitlichen Top-10-Mobilkarten, geführten Touren und DSGVO-konformem „Auto vorschlagen“-Funktion (`Cloudflare Worker`).
 - **Dreisprachig & Zwei Studio-Themes:** Nahtloser Wechsel zwischen **Deutsch (`DE`)**, **Englisch (`EN`)** und **Russisch (`RU`)** sowie `Dunkel`- und `Hell`-Theme mit flüssiger `clamp(...)`-Skalierung.
 
 ---
 
 ## Tech-Stack & Qualitätssicherung
 
-- **Frontend:** Zero-Build Vanilla HTML5, modulares CSS3 (Design-Tokens, Hell-/Dunkel-Themes, Mobil-/Tablet-Layouts) und Vanilla JavaScript ohne externe Laufzeit-Abhängigkeiten oder Bundler.
+- **Frontend:** Zero-Build Vanilla HTML5, modulares CSS3 (Design-Tokens, Hell-/Dunkel-Themes, Mobil-/Tablet-Layouts) und Vanilla JavaScript.
 - **SEO & Community-Backend:** Statisch generierte Fahrzeug- & Top-10-Seiten (`/autos/`, `/top-10/`), `JSON-LD`-Strukturdaten, `sitemap.xml`, URL-Hash-Deep-Links und ein `Cloudflare Worker` für Fahrzeugvorschläge aus der Community.
 - **Qualitätssicherung & CI:** Dev- und CI-Pipeline (`npm run check` & GitHub Actions) mit `ESLint`, `Stylelint`, `Prettier`, `jscpd` (`0` Code-Duplikate), Node-Unit-Tests, `Playwright`-E2E-Tests (`http://` + `file://`) sowie eigenem Schema- & Asset-Validator (`validate.ps1`). Details zu Konventionen und Modulgrenzen in [`STANDARDS.md`](./docs/STANDARDS.md).
 
@@ -84,7 +86,7 @@ Ziel ist ein schneller, intuitiver und verlässlicher Vergleich zweier Fahrzeuge
 
 Kein Build-Schritt und kein Paketmanager erforderlich — `index.html` direkt in einem modernen Browser öffnen oder das Verzeichnis über einen beliebigen statischen HTTP-Server ausliefern.
 
-Für lokale Entwicklung und CI-Qualitätsprüfungen (ausschließlich Dev-Tooling, nicht Teil der ausgelieferten Website): `npm ci && npm run check` führt `ESLint`, `Stylelint`, `Prettier`, `jscpd`, Unit-Tests, `Playwright`-E2E-Smoke-Tests (`http://` + `file://`) und `validate.ps1` aus.
+**[Live-Demo starten → diebestenautos.de](https://diebestenautos.de/)**
 
 ---
 
