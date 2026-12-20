@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/toyota-avensis-t27.webp',
     defaultEngineId: '1.8-valvematic',
+    productionSite: {
+      country: 'UK',
+      en: 'UK (Burnaston)',
+      de: 'Großbritannien (Burnaston)',
+      ru: 'Великобритания (Бёрнастон)'
+    },
     sharedBuyerFit: {
       cards: {
         avensisComfortRide: {

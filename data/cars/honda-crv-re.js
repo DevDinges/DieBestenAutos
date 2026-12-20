@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'AWD',
     image: 'assets/honda-crv-re.webp',
     defaultEngineId: '2.0-ivtec',
+    productionSite: {
+      country: 'UK',
+      en: 'UK (Swindon)',
+      de: 'Großbritannien (Swindon)',
+      ru: 'Великобритания (Суиндон)'
+    },
     sharedSpecs: {
       rustProtection: '@rustGood',
       suspensionWear: '@suspMultiLink',

@@ -14,6 +14,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/kia-ceed-jd.webp',
     defaultEngineId: '1.6-gdi',
+    productionSite: {
+      country: 'SK',
+      en: 'Slovakia (Žilina)',
+      de: 'Slowakei (Žilina)',
+      ru: 'Словакия (Жилина)'
+    },
 
     sharedSpecs: {
       rustProtection: '@rustGood',

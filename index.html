@@ -196,10 +196,6 @@
             <span id="nav-ranking-label">Top 10</span>
           </button>
         </nav>
-        <div class="mode-switcher is-wip-locked" id="mode-switcher" role="group" aria-label="Showdown Mode" aria-disabled="true">
-          <button type="button" class="mode-switch-btn active" data-mode-choice="everyday" id="mode-everyday-btn" disabled aria-disabled="true">Everyday</button>
-          <button type="button" class="mode-switch-btn" data-mode-choice="enthusiast" id="mode-enthusiast-btn" disabled aria-disabled="true">Enthusiast (WIP)</button>
-        </div>
       </div>
 
       <div class="topbar-center">
@@ -209,6 +205,10 @@
             <span class="brand-sub" id="brand-subtitle">DEIN VERGLEICHSPORTAL</span>
           </span>
         </button>
+        <div class="mode-switcher is-wip-locked" id="mode-switcher" role="group" aria-label="Showdown Mode" aria-disabled="true">
+          <button type="button" class="mode-switch-btn active" data-mode-choice="everyday" id="mode-everyday-btn" disabled aria-disabled="true">Everyday</button>
+          <button type="button" class="mode-switch-btn" data-mode-choice="enthusiast" id="mode-enthusiast-btn" disabled aria-disabled="true">Enthusiast (WIP)</button>
+        </div>
       </div>
 
       <div class="topbar-right">
@@ -262,7 +262,67 @@
           </div>
         </div>
 
-        <!-- Index Classes Trigger & Popover (Sorted S+ down to F) -->
+        <!-- Desktop Utility Menu Trigger & Popover -->
+        <div class="desktop-menu-wrapper" id="desktop-menu-wrapper">
+          <button
+            type="button"
+            class="hud-pill-btn desktop-menu-trigger"
+            id="desktop-menu-btn"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="desktop-menu-popover"
+          >
+            <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <span id="desktop-menu-btn-label">Menü</span>
+            <span class="sort-chevron" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="desktop-menu-popover" id="desktop-menu-popover" role="menu" aria-hidden="true">
+            <div class="desktop-menu-row">
+              <span class="desktop-menu-row-label" id="desktop-menu-lang-label">Sprache</span>
+              <div class="lang-switcher" role="group" aria-label="Language">
+                <button type="button" class="lang-btn" data-lang-choice="en">EN</button>
+                <button type="button" class="lang-btn active" data-lang-choice="de">DE</button>
+                <button type="button" class="lang-btn" data-lang-choice="ru">RU</button>
+              </div>
+            </div>
+            <div class="desktop-menu-row">
+              <span class="desktop-menu-row-label" id="desktop-menu-theme-label">Darstellung</span>
+              <button type="button" class="hud-icon-btn" id="theme-toggle-btn" title="Toggle Dark / Light Theme" aria-label="Toggle Dark / Light Theme">
+                <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                  <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="desktop-menu-action-btn" id="desktop-menu-classes-btn">
+              <span class="desktop-menu-action-left">
+                <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="url(#hud-index-lr-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+                <span id="desktop-menu-classes-label">Index-Klassen</span>
+              </span>
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Index Classes Popover (Opened from Desktop Menu & Mobile Sheet) -->
         <div class="class-menu-wrapper" id="class-menu-wrapper">
           <button
             type="button"
@@ -338,27 +398,6 @@
           </div>
         </div>
 
-        <!-- Segmented Language Switcher -->
-        <div class="lang-switcher" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang-choice="en">EN</button>
-          <button type="button" class="lang-btn active" data-lang-choice="de">DE</button>
-          <button type="button" class="lang-btn" data-lang-choice="ru">RU</button>
-        </div>
-
-        <!-- 1-Click Dark / Light Theme Switcher -->
-        <button type="button" class="hud-icon-btn" id="theme-toggle-btn" title="Toggle Dark / Light Theme" aria-label="Toggle Dark / Light Theme">
-          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
         <!-- Page Tutorial Replay Button -->
         <button type="button" class="hud-icon-btn" id="tour-help-btn" title="Open Tutorial" aria-label="Open Tutorial">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -408,12 +447,12 @@
                   href="https://github.com/DevDinges/DieBestenAutos"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Early Access Version 1.8 — GitHub Repository"
+                  aria-label="Early Access Version 1.8.1 — GitHub Repository"
                 >
                   <span class="home-kicker-dot" aria-hidden="true"></span>
                   <span class="home-kicker-label" id="home-kicker-label">VORABVERSION</span>
                   <span class="home-kicker-sep" aria-hidden="true">·</span>
-                  <span class="home-kicker-version">V1.8</span>
+                  <span class="home-kicker-version">V1.8.1</span>
                   <span class="home-kicker-arrow" aria-hidden="true">↗</span>
                 </a>
                 <div class="home-version-tooltip" id="home-version-tooltip" role="tooltip">
@@ -602,8 +641,24 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
               </div>
             </div>
 
-            <div class="catalog-filter-pills-wrap" id="catalog-filter-pills-wrap">
-              <div class="catalog-filter-pills" id="catalog-filter-pills" role="tablist" aria-label="Filter by body type"></div>
+            <div class="catalog-origin-wrap">
+              <div class="sort-custom-wrap origin-custom-wrap" id="catalog-origin-dropdown">
+                <button type="button" class="sort-custom-trigger origin-custom-trigger" id="catalog-origin-trigger" aria-label="Origin" aria-expanded="false">
+                  <span id="catalog-origin-current">All Countries</span>
+                  <span class="sort-chevron">▾</span>
+                </button>
+                <div class="sort-custom-menu origin-custom-menu" id="catalog-origin-menu" role="listbox"></div>
+              </div>
+            </div>
+
+            <div class="catalog-models-wrap">
+              <div class="sort-custom-wrap models-custom-wrap" id="catalog-models-dropdown">
+                <button type="button" class="sort-custom-trigger models-custom-trigger" id="catalog-models-trigger" aria-label="Models" aria-expanded="false">
+                  <span id="catalog-models-current">Models</span>
+                  <span class="sort-chevron">▾</span>
+                </button>
+                <div class="sort-custom-menu models-custom-menu" id="catalog-models-menu" role="listbox"></div>
+              </div>
             </div>
 
             <div class="catalog-sort-wrap">
@@ -616,6 +671,8 @@ Hier findest du: Fahrzeug-Details, Kopf-an-Kopf-Duelle, preisorientierte Top 10,
                 <div class="sort-custom-menu" id="catalog-sort-menu" role="listbox"></div>
               </div>
             </div>
+
+            <button type="button" class="catalog-reset-btn" id="catalog-reset-all-btn" disabled>Reset All</button>
           </div>
         </div>
 

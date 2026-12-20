@@ -81,6 +81,10 @@ function applyArenaModalTranslations(ui) {
   setElText('footer-privacy-link', ui.footerPrivacy);
   setElText('index-classes-btn-label', ui.indexClassesBtn);
   setElText('index-classes-popover-title', ui.indexClassesTitle);
+  setElText('desktop-menu-btn-label', ui.mobileMenuBtn);
+  setElText('desktop-menu-lang-label', ui.mobileLangLabel);
+  setElText('desktop-menu-theme-label', ui.mobileThemeLabel);
+  setElText('desktop-menu-classes-label', ui.indexClassesTitle);
   setElText('weight-menu-btn-label', ui.weightMenuBtn);
   setElText('weight-popover-title', ui.weightPopoverTitle);
   setElText('weight-reset-btn', ui.weightResetBtn);
@@ -95,8 +99,12 @@ function applyStaticTranslations() {
   const catalogSearch = document.getElementById('catalog-search');
   if (catalogSearch) catalogSearch.placeholder = ui.searchPlaceholder;
   setElAriaLabel('catalog-brand-trigger', ui.brandLabel);
+  setElAriaLabel('catalog-origin-trigger', ui.originFilterLabel);
+  setElAriaLabel('catalog-models-trigger', ui.rankingFilterModels);
   setElText('catalog-sort-label', ui.sortLabel);
+  setElText('catalog-reset-all-btn', ui.rankingResetAll);
   if (typeof renderSearchHelpPopover === 'function') renderSearchHelpPopover();
+  if (typeof renderOriginDropdown === 'function') renderOriginDropdown();
   if (typeof renderBrandDropdown === 'function') renderBrandDropdown();
   if (typeof renderCatalogFilters === 'function') renderCatalogFilters();
   if (typeof renderSortDropdown === 'function') renderSortDropdown();
@@ -558,6 +566,7 @@ function closeAllMenusAndModals(skipHistory = false) {
     ['gearbox-btn-left', 'gearbox-dropdown-left'],
     ['gearbox-btn-right', 'gearbox-dropdown-right'],
     ['class-menu-toggle-btn', 'class-menu-popover'],
+    ['desktop-menu-btn', 'desktop-menu-popover'],
     ['weight-menu-toggle-btn', 'weight-menu-popover']
   ].forEach(([btnId, menuId]) => {
     const btn = document.getElementById(btnId);

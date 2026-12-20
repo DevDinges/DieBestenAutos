@@ -14,6 +14,12 @@ registerAutoDuelVehicle({
     image: 'assets/peugeot-308-gti-t9.webp',
     imageFacing: 'left',
     defaultEngineId: '1.6-thp-263',
+    productionSite: {
+      country: 'FR',
+      en: 'France (Sochaux)',
+      de: 'Frankreich (Sochaux)',
+      ru: 'Франция (Сошо)'
+    },
     sharedSpecs: {
       rustProtection: '@rustVeryGood',
       suspensionWear: '@suspSport',

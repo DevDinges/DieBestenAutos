@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/toyota-auris-e180.webp',
     defaultEngineId: '1.8-hybrid',
+    productionSite: {
+      country: 'UK',
+      en: 'UK (Burnaston)',
+      de: 'Großbritannien (Burnaston)',
+      ru: 'Великобритания (Бёрнастон)'
+    },
     sharedDossierBreakdowns: {
       transmissionDriveline: { gearbox: '@gbManual6Toyota', clutchDmf: '@clutchSingle', driveline: '@driveFwd' },
       buildQualityRust: { rustProtection: '@rustGalvanized12y', suspensionWear: '@suspMultiLink' },

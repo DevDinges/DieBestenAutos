@@ -54,6 +54,7 @@ function buildRankingPodiumCardHtml(item, rank, activeBoard, ui) {
     rank === 1 ? 'is-gold' : rank === 2 ? 'is-silver' : rank === 3 ? 'is-bronze' : 'is-standard';
   const { metric, mirrorCls, selCls, duelCls, duelLabel, gbAttr, secHtml } =
     getRankingItemPresentation(item, activeBoard, ui);
+  const originMetaHtml = item.originShort ? ` · ${item.originShort}` : '';
   const priceMetaHtml = item.priceDisplay
     ? ` · <span class="ranking-price-val">${item.priceDisplay}</span>`
     : '';
@@ -71,7 +72,7 @@ function buildRankingPodiumCardHtml(item, rank, activeBoard, ui) {
         <div class="ranking-podium-body-main">
           <h3 class="ranking-podium-title">${item.gridLabel}</h3>
           <div class="ranking-podium-eng">${item.engineBadge}</div>
-          <div class="ranking-podium-meta">${item.yearMake}${priceMetaHtml}</div>
+          <div class="ranking-podium-meta">${item.yearMake}${originMetaHtml}${priceMetaHtml}</div>
         </div>
         <span class="ranking-podium-gb-pill ${item.gbCategory === 'automatic' ? 'is-automatic' : 'is-manual'}">
           ${getGearboxIconSvg(item.gbCategory)}
@@ -102,7 +103,7 @@ function buildRankingListRowHtml(item, rank, activeBoard, ui) {
       <div class="ranking-row-main">
         <div class="ranking-row-title-line">
           <span class="ranking-row-title">${item.gridLabel}</span>
-          <span class="ranking-row-year">${item.yearMake}</span>
+          <span class="ranking-row-year">${item.yearMake}${item.originShort ? ` · ${item.originShort}` : ''}</span>
           <span class="ranking-row-type">${getCarTypeLabel(item.carType)}</span>
         </div>
         <div class="ranking-row-eng">${item.engineBadge} • ${item.gbLabel}</div>
@@ -339,7 +340,7 @@ function buildRankingBoardsBarHtml(boards, activeBoard, ui) {
 function buildRankingDropdownHtml(key, iconSvg, triggerLabel, hasSel, optionsHtml) {
   const isOpen = rankingOpenDropdown === key;
   return `
-    <div class="ranking-dd-wrap ${isOpen ? 'open' : ''}">
+    <div class="ranking-dd-wrap ${isOpen ? 'open' : ''}" data-ranking-dd="${key}">
       <button type="button" class="ranking-dd-btn ${hasSel ? 'has-selection' : ''}" data-ranking-dd-trigger="${key}" aria-expanded="${isOpen}">
         ${iconSvg}<span>${triggerLabel}</span><span class="ranking-dd-chevron">▾</span>
       </button>
@@ -383,6 +384,17 @@ function buildRankingFiltersBarHtml(filtersActive, ui) {
     })
   ].join('');
 
+  const originOpts = buildOriginDropdownOptionsHtml(getActiveRoster(), rankingOriginFilter, {
+    optionClass: 'ranking-dd-opt',
+    continentClass: 'is-origin-continent',
+    countryClass: 'is-origin-country',
+    countClass: 'ranking-dd-check',
+    selectedClass: 'active',
+    dataAttr: 'data-ranking-origin',
+    allLabel: ui.originAll,
+    allCheck: (sel) => `<span class="ranking-dd-check">${sel ? '✓' : ''}</span>`
+  });
+
   const modelsLbl = formatRankingFilterTriggerLabel(
     ui.rankingFilterModels,
     bodyTypes.filter((bt) => rankingBodyFilters.has(bt)).map((bt) => getCarTypeLabel(bt))
@@ -395,6 +407,10 @@ function buildRankingFiltersBarHtml(filtersActive, ui) {
   const gbLbl = activeGbObj
     ? `${ui.rankingFilterGearboxes}: ${activeGbObj.label}`
     : ui.rankingFilterGearboxes;
+  const originLbl =
+    rankingOriginFilter !== 'all'
+      ? `${ui.rankingFilterOrigin}: ${formatOriginFilterLabel(rankingOriginFilter, ui.originAll)}`
+      : ui.rankingFilterOrigin;
 
   return `
     <div class="ranking-filters-bar">
@@ -402,6 +418,7 @@ function buildRankingFiltersBarHtml(filtersActive, ui) {
         ${buildRankingDropdownHtml('models', getRankingModelsIconSvg(), modelsLbl, rankingBodyFilters.size > 0, modelsOpts)}
         ${buildRankingDropdownHtml('fuels', getRankingFuelIconSvg(), fuelsLbl, rankingFuelFilters.size > 0, fuelsOpts)}
         ${buildRankingDropdownHtml('gearboxes', getRankingGearbox5IconSvg(), gbLbl, rankingGearboxFilter !== 'all', gbOpts)}
+        ${buildRankingDropdownHtml('origin', getRankingOriginIconSvg(), originLbl, rankingOriginFilter !== 'all', originOpts)}
       </div>
       <div class="ranking-filters-right">
         <div class="ranking-scope-toggle" role="group">
@@ -581,6 +598,7 @@ function handleRankingDropdownAndFilterClick(event) {
     rankingBodyFilters.clear();
     rankingFuelFilters.clear();
     rankingGearboxFilter = 'all';
+    rankingOriginFilter = 'all';
     rankingMaxPrice = 0;
     rankingPerModel = true;
     rankingLimit = 10;
@@ -605,6 +623,15 @@ function handleRankingDropdownAndFilterClick(event) {
     event.stopPropagation();
     rankingGearboxFilter = gbBtn.dataset.rankingGbFilter || 'all';
     rankingLimit = 10;
+    renderTop10Ranking();
+    return true;
+  }
+  const originBtn = event.target.closest('[data-ranking-origin]');
+  if (originBtn) {
+    event.stopPropagation();
+    rankingOriginFilter = originBtn.dataset.rankingOrigin || 'all';
+    rankingLimit = 10;
+    rankingOpenDropdown = null;
     renderTop10Ranking();
     return true;
   }

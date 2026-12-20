@@ -99,6 +99,7 @@ function getCarBrand(car) {
 function getCatalogBrands() {
   const counts = new Map();
   getActiveRoster().forEach((car) => {
+    if (!matchesOriginFilter(car, catalogOrigin)) return;
     const label = getCarBrand(car);
     if (!label) return;
     const key = label.toLowerCase();
@@ -107,6 +108,41 @@ function getCatalogBrands() {
     else counts.set(key, { key, label, count: 1 });
   });
   return Array.from(counts.values()).sort((a, b) => a.label.localeCompare(b.label));
+}
+
+function renderOriginDropdown() {
+  const ui = t();
+  const roster = getActiveRoster();
+  const curEl = document.getElementById('catalog-origin-current');
+  const menuEl = document.getElementById('catalog-origin-menu');
+  if (curEl) curEl.textContent = formatOriginFilterLabel(catalogOrigin, ui.originAll);
+  if (!menuEl) return;
+
+  menuEl.innerHTML = buildOriginDropdownOptionsHtml(roster, catalogOrigin, {
+    optionClass: 'sort-custom-option brand-custom-option',
+    continentClass: 'origin-continent-option',
+    countryClass: 'origin-country-option',
+    countClass: 'brand-option-count',
+    selectedClass: 'selected',
+    dataAttr: 'data-origin-val',
+    allLabel: ui.originAll
+  });
+
+  menuEl.querySelectorAll('[data-origin-val]').forEach((btn) =>
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      catalogOrigin = btn.getAttribute('data-origin-val') || 'all';
+      toggleDropdownMenu(
+        document.getElementById('catalog-origin-dropdown'),
+        document.getElementById('catalog-origin-trigger'),
+        false
+      );
+      renderOriginDropdown();
+      renderBrandDropdown();
+      renderCatalogFilters();
+      renderSmashPicker();
+    })
+  );
 }
 
 function renderBrandDropdown() {
@@ -121,9 +157,10 @@ function renderBrandDropdown() {
   if (curEl) curEl.textContent = active ? active.label : ui.brandAll;
   if (!menuEl) return;
 
-  const options = [{ key: 'all', label: ui.brandAll, count: getActiveRoster().length }].concat(
-    brands
-  );
+  const filteredTotal = getActiveRoster().filter((c) =>
+    matchesOriginFilter(c, catalogOrigin)
+  ).length;
+  const options = [{ key: 'all', label: ui.brandAll, count: filteredTotal }].concat(brands);
   menuEl.innerHTML = options
     .map(
       (b) =>
@@ -141,42 +178,71 @@ function renderBrandDropdown() {
         false
       );
       renderBrandDropdown();
-      renderSmashPicker();
-    })
-  );
-}
-
-function syncFilterPillsScrollFades() {
-  const wrap = document.getElementById('catalog-filter-pills-wrap');
-  const scroller = document.getElementById('catalog-filter-pills');
-  if (!wrap || !scroller) return;
-  const maxScroll = scroller.scrollWidth - scroller.clientWidth;
-  const hasOverflow = maxScroll > 2;
-  wrap.classList.toggle('has-scroll-left', hasOverflow && scroller.scrollLeft > 2);
-  wrap.classList.toggle('has-scroll-right', hasOverflow && scroller.scrollLeft < maxScroll - 2);
-}
-
-function renderCatalogFilters() {
-  const ui = t();
-  const container = document.getElementById('catalog-filter-pills');
-  if (!container) return;
-  const types = [{ key: 'all', label: ui.filterAll }].concat(
-    getActiveCarTypeOrder().map((k) => ({ key: k, label: getCarTypeLabel(k) }))
-  );
-  container.innerHTML = types
-    .map(
-      (item) =>
-        `<button type="button" class="filter-pill-btn ${catalogFilter === item.key ? 'active' : ''}" data-filter="${item.key}">${item.label}</button>`
-    )
-    .join('');
-  container.querySelectorAll('[data-filter]').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      catalogFilter = btn.getAttribute('data-filter') || 'all';
       renderCatalogFilters();
       renderSmashPicker();
     })
   );
-  requestAnimationFrame(syncFilterPillsScrollFades);
+}
+
+function formatCatalogModelsLabel(ui, typeOrder) {
+  if (!catalogFilter.size) return ui.rankingFilterModels;
+  if (catalogFilter.size === 1) {
+    const only = typeOrder.find((k) => catalogFilter.has(k));
+    return only ? `${ui.rankingFilterModels}: ${getCarTypeLabel(only)}` : ui.rankingFilterModels;
+  }
+  return `${ui.rankingFilterModels} (${catalogFilter.size})`;
+}
+
+function renderCatalogFilters() {
+  const ui = t();
+  const typeOrder = getActiveCarTypeOrder();
+  const curEl = document.getElementById('catalog-models-current');
+  const trigEl = document.getElementById('catalog-models-trigger');
+  const menuEl = document.getElementById('catalog-models-menu');
+  if (curEl) curEl.textContent = formatCatalogModelsLabel(ui, typeOrder);
+  if (trigEl) trigEl.classList.toggle('has-selection', catalogFilter.size > 0);
+  if (!menuEl) return;
+
+  const roster = getActiveRoster().filter(
+    (c) =>
+      matchesOriginFilter(c, catalogOrigin) &&
+      (catalogBrand === 'all' || getCarBrand(c).toLowerCase() === catalogBrand)
+  );
+  const allSel = catalogFilter.size === 0;
+  const rows = [
+    `<button type="button" class="sort-custom-option brand-custom-option ${allSel ? 'selected' : ''}" data-model-val="all"><span>${ui.filterAll}</span><span class="models-opt-meta"><span class="brand-option-count">${roster.length}</span><span class="models-opt-check">${allSel ? '✓' : ''}</span></span></button>`
+  ].concat(
+    typeOrder.map((k) => {
+      const sel = catalogFilter.has(k);
+      const cnt = roster.filter((c) => getCarType(c) === k).length;
+      return `<button type="button" class="sort-custom-option brand-custom-option ${sel ? 'selected' : ''}" data-model-val="${k}"><span>${getCarTypeLabel(k)}</span><span class="models-opt-meta"><span class="brand-option-count">${cnt}</span><span class="models-opt-check">${sel ? '✓' : ''}</span></span></button>`;
+    })
+  );
+  menuEl.innerHTML = rows.join('');
+  menuEl.querySelectorAll('[data-model-val]').forEach((btn) =>
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const val = btn.getAttribute('data-model-val') || 'all';
+      if (val === 'all') catalogFilter.clear();
+      else if (catalogFilter.has(val)) catalogFilter.delete(val);
+      else catalogFilter.add(val);
+      renderCatalogFilters();
+      renderSmashPicker();
+    })
+  );
+}
+
+function syncCatalogResetButton() {
+  const btn = document.getElementById('catalog-reset-all-btn');
+  if (!btn) return;
+  const active =
+    catalogFilter.size > 0 ||
+    catalogOrigin !== 'all' ||
+    catalogBrand !== 'all' ||
+    Boolean(catalogQuery.trim());
+  btn.textContent = t().rankingResetAll;
+  btn.classList.toggle('is-active', active);
+  btn.disabled = !active;
 }
 
 function renderSortDropdown() {
@@ -245,14 +311,15 @@ function renderSearchHelpPopover() {
   if (!popover) return;
 
   const rows = [
-    { method: ui.searchMethodBrand, examples: ['Toyota', 'Honda'] },
-    { method: ui.searchMethodModel, examples: ['Auris', 'Civic'] },
-    { method: ui.searchMethodEngine, examples: ['1.8', 'K20'] },
+    { method: ui.searchMethodBrand, examples: ['Volkswagen', 'BMW'] },
+    { method: ui.searchMethodModel, examples: ['Golf', ui.searchExModel2] },
+    { method: ui.searchMethodEngine, examples: ['2.0 TDI', 'EA888'] },
     { method: ui.searchMethodYear, examples: ['2010', '2010-2014'] },
     { method: ui.searchMethodPower, examples: [ui.searchExPower1, ui.searchExPower2] },
     { method: ui.searchMethodPrice, examples: ['<8000€', '6000-9000€'] },
     { method: ui.searchMethodFuel, examples: [ui.searchExFuel1, ui.searchExFuel2] },
     { method: ui.searchMethodDrive, examples: ['AWD', 'SUV'] },
+    { method: ui.searchMethodOrigin, examples: [ui.searchExOrigin1, ui.searchExOrigin2] },
     { method: ui.searchMethodTier, examples: [ui.searchExTier, ui.searchExCombo] }
   ];
 
@@ -280,7 +347,13 @@ function renderSearchHelpPopover() {
       <span class="search-help-sub">${ui.searchHelpHint}</span>
     </div>
     <div class="search-help-list">${rowsHtml}</div>
-    <div class="search-help-footer">${ui.searchHelpFooter}</div>
+    <div class="search-help-footer search-help-combos">
+      <span class="search-help-combos-label">${ui.searchHelpCombosTitle}</span>
+      <div class="search-help-combos-list">
+        <button type="button" class="search-help-chip search-help-combo-chip" data-search-example="${escapeHtmlAttr(ui.searchExCombo1)}">${escapeHtmlAttr(ui.searchExCombo1)}</button>
+        <button type="button" class="search-help-chip search-help-combo-chip" data-search-example="${escapeHtmlAttr(ui.searchExCombo2)}">${escapeHtmlAttr(ui.searchExCombo2)}</button>
+      </div>
+    </div>
   `;
 
   popover.querySelectorAll('.search-help-chip[data-search-example]').forEach((chip) => {
@@ -467,8 +540,9 @@ function matchesCatalogQuery(item, rawQuery) {
   const startY = years.length ? Number(years[0]) : 0;
   const endY = years.length > 1 ? Number(years[years.length - 1]) : startY;
   const typeLabel = getCarTypeLabel(getCarType(baseCar));
+  const originSearch = getCarOriginSearchText(baseCar);
   const carHay =
-    `${baseCar.fullName} ${getSmashGridLabel(baseCar)} ${baseCar.yearMake} ${baseCar.drivetrain} ${baseCar.carType} ${typeLabel}`.toLowerCase();
+    `${baseCar.fullName} ${getSmashGridLabel(baseCar)} ${baseCar.yearMake} ${baseCar.drivetrain} ${baseCar.carType} ${typeLabel} ${originSearch}`.toLowerCase();
   const engineEntries = (baseCar.engines || []).map((e) => ({
     hp: getEngineHp(e),
     hay: buildEngineSearchHay(baseCar, e, fuelLabels)
@@ -545,23 +619,44 @@ function initCatalogControls() {
       renderSmashPicker();
     });
   }
-  const brandWrap = document.getElementById('catalog-brand-dropdown');
-  const brandTrigger = document.getElementById('catalog-brand-trigger');
-  const sortWrap = document.getElementById('catalog-sort-dropdown');
-  const sortTrigger = document.getElementById('catalog-sort-trigger');
+  const ddIds = [
+    ['catalog-brand-dropdown', 'catalog-brand-trigger'],
+    ['catalog-origin-dropdown', 'catalog-origin-trigger'],
+    ['catalog-models-dropdown', 'catalog-models-trigger'],
+    ['catalog-sort-dropdown', 'catalog-sort-trigger']
+  ];
+  const ddPairs = ddIds.map(([wId, tId]) => [
+    document.getElementById(wId),
+    document.getElementById(tId)
+  ]);
+  const closeOthers = (keepWrap) => {
+    ddPairs.forEach(([w, tr]) => {
+      if (w !== keepWrap) toggleDropdownMenu(w, tr, false);
+    });
+  };
+  initSearchHelpControl(() => closeOthers(null));
+  ddPairs.forEach(([w, tr]) =>
+    initCatalogDropdownControl(w, tr, () => {
+      closeSearchHelpPopover();
+      closeOthers(w);
+    })
+  );
 
-  initSearchHelpControl(() => {
-    toggleDropdownMenu(brandWrap, brandTrigger, false);
-    toggleDropdownMenu(sortWrap, sortTrigger, false);
-  });
-  initCatalogDropdownControl(brandWrap, brandTrigger, () => {
-    closeSearchHelpPopover();
-    toggleDropdownMenu(sortWrap, sortTrigger, false);
-  });
-  initCatalogDropdownControl(sortWrap, sortTrigger, () => {
-    closeSearchHelpPopover();
-    toggleDropdownMenu(brandWrap, brandTrigger, false);
-  });
+  const resetBtn = document.getElementById('catalog-reset-all-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      catalogFilter.clear();
+      catalogOrigin = 'all';
+      catalogBrand = 'all';
+      catalogQuery = '';
+      if (searchInput) searchInput.value = '';
+      closeOthers(null);
+      renderOriginDropdown();
+      renderBrandDropdown();
+      renderCatalogFilters();
+      renderSmashPicker();
+    });
+  }
 
   const pickCancelBtn = document.getElementById('smash-pick-cancel-btn');
   if (pickCancelBtn) {
@@ -570,23 +665,6 @@ function initCatalogControls() {
       smashDuelPickMode = false;
       renderSmashPicker();
     });
-  }
-
-  const filterPills = document.getElementById('catalog-filter-pills');
-  if (filterPills) {
-    filterPills.addEventListener('scroll', syncFilterPillsScrollFades, { passive: true });
-    filterPills.addEventListener(
-      'wheel',
-      (e) => {
-        if (filterPills.scrollWidth <= filterPills.clientWidth) return;
-        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-          e.preventDefault();
-          filterPills.scrollBy({ left: e.deltaY, behavior: 'auto' });
-        }
-      },
-      { passive: false }
-    );
-    window.addEventListener('resize', syncFilterPillsScrollFades);
   }
 }
 
@@ -713,8 +791,10 @@ function getFilteredSortedCatalogItems() {
     usedPriceRange: getUsedPriceRange(baseCar),
     maxHp: Math.max(...(baseCar.engines || []).map((e) => getEngineHp(e)), 0)
   }));
-  if (catalogFilter !== 'all')
-    items = items.filter((it) => getCarType(it.baseCar) === catalogFilter);
+  if (catalogFilter.size > 0)
+    items = items.filter((it) => catalogFilter.has(getCarType(it.baseCar)));
+  if (catalogOrigin !== 'all')
+    items = items.filter((it) => matchesOriginFilter(it.baseCar, catalogOrigin));
   if (catalogBrand !== 'all')
     items = items.filter((it) => getCarBrand(it.baseCar).toLowerCase() === catalogBrand);
   if (catalogQuery.trim()) items = items.filter((it) => matchesCatalogQuery(it, catalogQuery));
@@ -786,7 +866,7 @@ function buildSmashCarTileHtml({ baseCar, idx, medianUsedNum, usedPriceRange }, 
       <div class="catalog-card-body">
         <span class="card-watermark" aria-hidden="true">#${baseCar.number}</span>
         <div>
-          <div class="catalog-card-kicker">${baseCar.yearMake} · ${baseCar.drivetrain}</div>
+          <div class="catalog-card-kicker">${baseCar.yearMake} · ${formatCarOriginShort(baseCar) || baseCar.drivetrain}</div>
           <h3 class="catalog-card-title">${label}</h3>
         </div>
         <div class="catalog-card-meta">
@@ -874,6 +954,7 @@ function renderSmashPicker() {
   gridEl.classList.toggle('target-p2', activeRosterTarget === 'p2');
   gridEl.classList.toggle('is-duel-pick-mode', Boolean(smashDuelPickMode));
   renderSmashHeaderAndSlots(ui, slotsBar);
+  syncCatalogResetButton();
 
   const items = getFilteredSortedCatalogItems();
   if (!items.length) {

@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/ford-mondeo-ba7.webp',
     defaultEngineId: '2.0-tdci',
+    productionSite: {
+      country: 'BE',
+      en: 'Belgium (Genk)',
+      de: 'Belgien (Genk)',
+      ru: 'Бельгия (Генк)'
+    },
     sharedSpecs: {
       rustProtection: '@rustGood',
       suspensionWear: '@suspMultiLink',

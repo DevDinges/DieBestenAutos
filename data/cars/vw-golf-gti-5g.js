@@ -14,6 +14,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/vw-golf-gti-5g.webp',
     defaultEngineId: 'gti-perf-245',
+    productionSite: {
+      country: 'DE',
+      en: 'Germany (Wolfsburg)',
+      de: 'Deutschland (Wolfsburg)',
+      ru: 'Германия (Вольфсбург)'
+    },
 
     sharedSpecs: {
       rustProtection: '@rustVeryGood',

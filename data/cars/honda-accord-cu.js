@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/honda-accord-cu.webp',
     defaultEngineId: '2.0-ivtec',
+    productionSite: {
+      country: 'JP',
+      en: 'Japan (Sayama)',
+      de: 'Japan (Sayama)',
+      ru: 'Япония (Саяма)'
+    },
     sharedSpecs: {
       rustProtection: '@rustGood',
       suspensionWear: '@suspDoubleWishbone',

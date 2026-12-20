@@ -14,6 +14,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/vw-golf-5g.webp',
     defaultEngineId: '1.4-tsi-125',
+    productionSite: {
+      country: 'DE',
+      en: 'Germany (Wolfsburg / Zwickau)',
+      de: 'Deutschland (Wolfsburg / Zwickau)',
+      ru: 'Германия (Вольфсбург / Цвиккау)'
+    },
     sharedDossierBreakdowns: {
       transmissionDriveline: {
         gearbox: {

@@ -130,6 +130,9 @@ test('switch EN / DE / RU languages and toggle Dark / Light theme', async ({ pag
   await page.addInitScript(TOUR_KEYS_SCRIPT);
   await page.goto('/index.html');
 
+  // Open desktop utility menu for language & theme controls
+  await page.click('#desktop-menu-btn');
+
   // Language switching
   await page.click('[data-lang-choice="en"]');
   await expect(page.locator('#home-start-btn-text')).toHaveText(/SHOWROOM/i);

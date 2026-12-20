@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'RWD',
     image: 'assets/mercedes-c-class-w204.webp',
     defaultEngineId: 'c220-cdi-om646',
+    productionSite: {
+      country: 'DE',
+      en: 'Germany (Sindelfingen / Bremen)',
+      de: 'Deutschland (Sindelfingen / Bremen)',
+      ru: 'Германия (Зиндельфинген / Бремен)'
+    },
     sharedBuyerFit: {
       cards: {
         w204CabinQuality: {

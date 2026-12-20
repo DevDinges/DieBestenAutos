@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/audi-a3-8v.webp',
     defaultEngineId: '2.0-tdi-150',
+    productionSite: {
+      country: 'DE',
+      en: 'Germany (Ingolstadt)',
+      de: 'Deutschland (Ingolstadt)',
+      ru: 'Германия (Ингольштадт)'
+    },
     sharedBuyerFit: {
       cards: {
         a38vInteriorClass: {

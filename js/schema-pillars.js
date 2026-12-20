@@ -544,3 +544,238 @@ const CAR_TYPE_ORDER = [
   'roadster',
   'coupe'
 ];
+
+const ORIGIN_CONTINENT_ORDER = ['EU', 'AS', 'NA'];
+
+const ORIGIN_CONTINENTS = {
+  EU: { code: 'EU', label: { en: 'Europe', de: 'Europa', ru: 'Европа' } },
+  AS: { code: 'AS', label: { en: 'Asia', de: 'Asien', ru: 'Азия' } },
+  NA: { code: 'NA', label: { en: 'North America', de: 'Nordamerika', ru: 'Северная Америка' } }
+};
+
+const ORIGIN_COUNTRIES = {
+  DE: { code: 'DE', continent: 'EU', label: { en: 'Germany', de: 'Deutschland', ru: 'Германия' } },
+  FR: { code: 'FR', continent: 'EU', label: { en: 'France', de: 'Frankreich', ru: 'Франция' } },
+  ES: { code: 'ES', continent: 'EU', label: { en: 'Spain', de: 'Spanien', ru: 'Испания' } },
+  CZ: { code: 'CZ', continent: 'EU', label: { en: 'Czechia', de: 'Tschechien', ru: 'Чехия' } },
+  JP: { code: 'JP', continent: 'AS', label: { en: 'Japan', de: 'Japan', ru: 'Япония' } },
+  KR: {
+    code: 'KR',
+    continent: 'AS',
+    label: { en: 'South Korea', de: 'Südkorea', ru: 'Южная Корея' }
+  },
+  US: { code: 'US', continent: 'NA', label: { en: 'USA', de: 'USA', ru: 'США' } },
+  UK: {
+    code: 'UK',
+    continent: 'EU',
+    label: { en: 'UK', de: 'Großbritannien', ru: 'Великобритания' }
+  },
+  IT: { code: 'IT', continent: 'EU', label: { en: 'Italy', de: 'Italien', ru: 'Италия' } },
+  SE: { code: 'SE', continent: 'EU', label: { en: 'Sweden', de: 'Schweden', ru: 'Швеция' } },
+  BE: { code: 'BE', continent: 'EU', label: { en: 'Belgium', de: 'Belgien', ru: 'Бельгия' } },
+  SK: { code: 'SK', continent: 'EU', label: { en: 'Slovakia', de: 'Slowakei', ru: 'Словакия' } },
+  TR: { code: 'TR', continent: 'EU', label: { en: 'Turkey', de: 'Türkei', ru: 'Турция' } },
+  CN: { code: 'CN', continent: 'AS', label: { en: 'China', de: 'China', ru: 'Китай' } }
+};
+
+const BRAND_ORIGIN_MAP = {
+  audi: 'DE',
+  bmw: 'DE',
+  'mercedes-benz': 'DE',
+  volkswagen: 'DE',
+  vw: 'DE',
+  opel: 'DE',
+  porsche: 'DE',
+  peugeot: 'FR',
+  renault: 'FR',
+  citroën: 'FR',
+  citroen: 'FR',
+  seat: 'ES',
+  cupra: 'ES',
+  škoda: 'CZ',
+  skoda: 'CZ',
+  honda: 'JP',
+  mazda: 'JP',
+  toyota: 'JP',
+  nissan: 'JP',
+  subaru: 'JP',
+  suzuki: 'JP',
+  lexus: 'JP',
+  mitsubishi: 'JP',
+  kia: 'KR',
+  hyundai: 'KR',
+  ford: 'US',
+  tesla: 'US',
+  chevrolet: 'US',
+  volvo: 'SE',
+  fiat: 'IT',
+  'alfa romeo': 'IT',
+  mini: 'UK',
+  'land rover': 'UK',
+  jaguar: 'UK',
+  mg: 'CN',
+  byd: 'CN'
+};
+
+const ORIGIN_FLAG_SVGS = {
+  DE: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#111"/><rect y="4" width="18" height="4" fill="#d00"/><rect y="8" width="18" height="4" fill="#ffce00"/></svg>',
+  FR: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="6" height="12" fill="#002395"/><rect x="6" width="6" height="12" fill="#fff"/><rect x="12" width="6" height="12" fill="#ed2939"/></svg>',
+  ES: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#aa151b"/><rect y="3" width="18" height="6" fill="#f1bf00"/></svg>',
+  CZ: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="6" fill="#fff"/><rect y="6" width="18" height="6" fill="#d7141a"/><polygon points="0,0 9,6 0,12" fill="#11457e"/></svg>',
+  JP: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#fff"/><circle cx="9" cy="6" r="3.4" fill="#bc002d"/></svg>',
+  KR: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#fff"/><path d="M6.2,6 a2.8,2.8 0 0,1 5.6,0 z" fill="#cd2e3a"/><path d="M6.2,6 a2.8,2.8 0 0,0 5.6,0 z" fill="#0047a0"/><path d="M3,2.5 L4.5,4 M13.5,2.5 L15,4 M3,9.5 L4.5,8 M13.5,9.5 L15,8" stroke="#111" stroke-width="1"/></svg>',
+  US: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#b22234"/><path d="M0,2H18M0,4H18M0,6H18M0,8H18M0,10H18" stroke="#fff" stroke-width="0.9"/><rect width="8" height="6.5" fill="#3c3b6e"/></svg>',
+  UK: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#012169"/><path d="M0,0 L18,12 M18,0 L0,12" stroke="#fff" stroke-width="2.2"/><path d="M0,0 L18,12 M18,0 L0,12" stroke="#c8102e" stroke-width="1"/><path d="M9,0 V12 M0,6 H18" stroke="#fff" stroke-width="3.2"/><path d="M9,0 V12 M0,6 H18" stroke="#c8102e" stroke-width="1.8"/></svg>',
+  IT: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="6" height="12" fill="#009246"/><rect x="6" width="6" height="12" fill="#fff"/><rect x="12" width="6" height="12" fill="#ce2b37"/></svg>',
+  SE: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#006aa7"/><rect x="5" width="2.4" height="12" fill="#fecc00"/><rect y="4.8" width="18" height="2.4" fill="#fecc00"/></svg>',
+  BE: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="6" height="12" fill="#111"/><rect x="6" width="6" height="12" fill="#fae042"/><rect x="12" width="6" height="12" fill="#ed2939"/></svg>',
+  SK: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#0b4ea2"/><rect y="8" width="18" height="4" fill="#ee1c25"/><rect x="3" y="3.2" width="3.8" height="5" rx="1.6" fill="#ee1c25" stroke="#fff" stroke-width="0.6"/></svg>',
+  TR: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#e30a17"/><circle cx="7.5" cy="6" r="3" fill="#fff"/><circle cx="8.3" cy="6" r="2.4" fill="#e30a17"/><polygon points="11.2,4.5 11.7,5.8 13,5.8 11.9,6.6 12.3,7.8 11.2,7 10.1,7.8 10.5,6.6 9.5,5.8 10.8,5.8" fill="#fff"/></svg>',
+  CN: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#de2910"/><polygon points="4,2 4.6,3.8 6.5,3.8 5,4.9 5.5,6.7 4,5.6 2.5,6.7 3,4.9 1.5,3.8 3.4,3.8" fill="#ffde00"/></svg>'
+};
+
+function getOriginFlagSvg(countryCode) {
+  return ORIGIN_FLAG_SVGS[String(countryCode || '').toUpperCase()] || '';
+}
+
+function getCarOrigin(car) {
+  if (!car) return null;
+  let countryCode =
+    car.origin && car.origin.country ? String(car.origin.country).toUpperCase() : '';
+  if (!countryCode) {
+    const rawMake = String(car.yearMake || '')
+      .replace(/^\d{4}(?:\s*[-–—]\s*\d{4})?\s+/, '')
+      .trim()
+      .toLowerCase();
+    countryCode = BRAND_ORIGIN_MAP[rawMake] || '';
+  }
+  const countryMeta = ORIGIN_COUNTRIES[countryCode];
+  if (!countryMeta) return null;
+  const continentCode =
+    (car.origin && car.origin.continent ? String(car.origin.continent).toUpperCase() : '') ||
+    countryMeta.continent;
+  const continentMeta = ORIGIN_CONTINENTS[continentCode] || null;
+  return { country: countryCode, continent: continentCode, countryMeta, continentMeta };
+}
+
+function matchesOriginFilter(car, originFilterVal) {
+  if (!originFilterVal || originFilterVal === 'all') return true;
+  const origin = getCarOrigin(car);
+  if (!origin) return false;
+  if (originFilterVal.startsWith('continent:')) {
+    return origin.continent === originFilterVal.slice(10);
+  }
+  if (originFilterVal.startsWith('country:')) {
+    return origin.country === originFilterVal.slice(8);
+  }
+  return true;
+}
+
+function getCarOriginSearchText(car) {
+  const origin = getCarOrigin(car);
+  if (!origin) return '';
+  const cm = origin.countryMeta;
+  const ctm = origin.continentMeta;
+  const parts = [
+    origin.country,
+    origin.continent,
+    cm.label.en,
+    cm.label.de,
+    cm.label.ru,
+    ctm ? ctm.label.en : '',
+    ctm ? ctm.label.de : '',
+    ctm ? ctm.label.ru : ''
+  ];
+  return parts.filter(Boolean).join(' ').toLowerCase();
+}
+
+function getActiveRosterOriginGroups(roster) {
+  const lang = typeof currentLang !== 'undefined' ? currentLang : 'en';
+  const contMap = new Map();
+  (roster || []).forEach((car) => {
+    const origin = getCarOrigin(car);
+    if (!origin) return;
+    if (!contMap.has(origin.continent)) {
+      contMap.set(origin.continent, {
+        code: origin.continent,
+        label:
+          (origin.continentMeta &&
+            (origin.continentMeta.label[lang] || origin.continentMeta.label.en)) ||
+          origin.continent,
+        count: 0,
+        countries: new Map()
+      });
+    }
+    const cGroup = contMap.get(origin.continent);
+    cGroup.count += 1;
+    const prev = cGroup.countries.get(origin.country);
+    if (prev) prev.count += 1;
+    else {
+      cGroup.countries.set(origin.country, {
+        code: origin.country,
+        label: origin.countryMeta.label[lang] || origin.countryMeta.label.en,
+        count: 1
+      });
+    }
+  });
+  return Array.from(contMap.values())
+    .sort((a, b) => {
+      const ia = ORIGIN_CONTINENT_ORDER.indexOf(a.code);
+      const ib = ORIGIN_CONTINENT_ORDER.indexOf(b.code);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    })
+    .map((g) => ({
+      code: g.code,
+      label: g.label,
+      count: g.count,
+      countries: Array.from(g.countries.values()).sort((a, b) => a.label.localeCompare(b.label))
+    }));
+}
+
+function formatOriginFilterLabel(originVal, allLabel) {
+  if (!originVal || originVal === 'all') return allLabel;
+  const lang = typeof currentLang !== 'undefined' ? currentLang : 'en';
+  if (originVal.startsWith('continent:')) {
+    const code = originVal.slice(10);
+    const meta = ORIGIN_CONTINENTS[code];
+    return meta ? meta.label[lang] || meta.label.en : code;
+  }
+  if (originVal.startsWith('country:')) {
+    const code = originVal.slice(8);
+    const meta = ORIGIN_COUNTRIES[code];
+    return meta ? meta.label[lang] || meta.label.en : code;
+  }
+  return allLabel;
+}
+
+function formatCarOriginShort(car) {
+  const origin = getCarOrigin(car);
+  return origin ? `${origin.country}/${origin.continent}` : '';
+}
+
+function buildOriginDropdownOptionsHtml(roster, selectedVal, opts) {
+  const groups = getActiveRosterOriginGroups(roster);
+  const { optionClass, continentClass, countryClass, countClass, dataAttr, allLabel, allCheck } =
+    opts;
+  const allCount = (roster || []).length;
+  const allSelected = !selectedVal || selectedVal === 'all';
+  const rows = [
+    `<button type="button" class="${optionClass} ${allSelected ? opts.selectedClass : ''}" ${dataAttr}="all"><span>${allLabel}</span>${allCheck ? allCheck(allSelected, allCount) : `<span class="${countClass}">${allCount}</span>`}</button>`
+  ];
+  groups.forEach((g) => {
+    const cVal = `continent:${g.code}`;
+    const cSel = selectedVal === cVal;
+    rows.push(
+      `<button type="button" class="${optionClass} ${continentClass} ${cSel ? opts.selectedClass : ''}" ${dataAttr}="${cVal}"><span>${g.label}</span>${allCheck ? allCheck(cSel, g.count) : `<span class="${countClass}">${g.count}</span>`}</button>`
+    );
+    const countryRows = g.countries
+      .map((country) => {
+        const kVal = `country:${country.code}`;
+        const kSel = selectedVal === kVal;
+        return `<button type="button" class="${optionClass} ${countryClass} ${kSel ? opts.selectedClass : ''}" ${dataAttr}="${kVal}"><span>${country.label}</span>${allCheck ? allCheck(kSel, country.count) : `<span class="${countClass}">${country.count}</span>`}</button>`;
+      })
+      .join('');
+    rows.push(`<div class="origin-thread-group">${countryRows}</div>`);
+  });
+  return rows.join('');
+}

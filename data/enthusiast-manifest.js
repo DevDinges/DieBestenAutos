@@ -11,7 +11,7 @@ const ENTHUSIAST_ROSTER = [
     number: '01',
     carType: 'hot-hatch',
     gridOrder: 1,
-    popularity: 4,
+    popularity: 5,
     gridLabel: 'Civic Type-R',
     yearMake: '2015-2017 HONDA',
     shortTitle: 'CIVIC TYPE R (FK2)',
@@ -136,7 +136,7 @@ const ENTHUSIAST_ROSTER = [
     number: '02',
     carType: 'hot-hatch',
     gridOrder: 2,
-    popularity: 5,
+    popularity: 6,
     gridLabel: '308 GTi',
     yearMake: '2015-2020 PEUGEOT',
     shortTitle: '308 GTi (T9)',
@@ -222,7 +222,7 @@ const ENTHUSIAST_ROSTER = [
     number: '03',
     carType: 'roadster',
     gridOrder: 3,
-    popularity: 3,
+    popularity: 4,
     gridLabel: 'Mazda MX-5 (ND)',
     yearMake: '2015-2026 MAZDA',
     shortTitle: 'MX-5 (ND)',
@@ -357,7 +357,7 @@ const ENTHUSIAST_ROSTER = [
     number: '04',
     carType: 'hot-hatch',
     gridOrder: 4,
-    popularity: 2,
+    popularity: 3,
     gridLabel: 'Ford Focus RS',
     yearMake: '2016-2018 FORD',
     shortTitle: 'FOCUS RS (Mk3)',
@@ -643,6 +643,131 @@ const ENTHUSIAST_ROSTER = [
           }
         ],
         subStats: { accelerationSpeed: { score: 9.2 }, throttlePowerband: { score: 9.9 }, gearboxEngagement: { score: 9.3 }, exhaustSoundCharacter: { score: 10.0 }, corneringBalanceGrip: { score: 9.8 }, steeringFeedback: { score: 9.7 }, brakingTrackFade: { score: 9.6 }, trackHardwareCooling: { score: 9.7 }, rawnessAnalogFeel: { score: 9.9 }, drivingPositionCockpit: { score: 9.7 }, presenceSpecialness: { score: 10.0 }, powerGainsPotential: { score: 5.5 }, internalsHeadroom: { score: 7.4 }, aftermarketEcosystem: { score: 8.8 }, enthusiastReliability: { score: 6.6 }, consumablesPartsCost: { score: 3.4 }, collectorResaleValue: { score: 10.0 }, weekendDailyUsability: { score: 3.2 } }
+      }
+    ]
+  },
+  {
+    id: 'hyundai-i30-n-pd',
+    number: '06',
+    carType: 'hot-hatch',
+    gridOrder: 6,
+    popularity: 2,
+    gridLabel: 'Hyundai i30 N',
+    yearMake: '2017-2024 HYUNDAI',
+    shortTitle: 'i30 N (PD)',
+    fullName: '2017-2024 Hyundai i30 N (PD)',
+    drivetrain: 'FWD',
+    image: 'assets/hyundai-i30-n-pd.webp',
+    defaultEngineId: '2.0-tgdi-280',
+    _hydrated: false,
+    engines: [
+      {
+        id: '2.0-tgdi-280',
+        isDefault: true,
+        fuelType: 'petrol',
+        hp: 280,
+        fullName: "2021-2024 Hyundai i30 N Performance FL 2.0 T-GDI",
+        engineBadge: "2.0L T-GDI Perf. FL • 280 HP",
+        engineSubLabel: {
+          en: "G4KH FL Upgraded Turbo • 6-MT / 8-DCT • 392 Nm",
+          de: "G4KH FL Größerer Turbo • 6-Gang / 8-DCT • 392 Nm",
+          ru: "G4KH FL Усиленная турбина • 6-МКПП / 8-DCT • 392 Н·м"
+        },
+        estUsedPrice: "€31,500",
+        tuningStages: [
+          {
+            id: "stock",
+            label: { en: "Stock", de: "Serie", ru: "Сток" },
+            hp: 280,
+            nm: 392,
+            sprint0100: "5.9 s",
+            sprint100200: "14.2 s",
+            quarterMile: "14.1 s @ 167 km/h",
+            estCost: "€0",
+            riskTier: "stock",
+            mods: { en: "Factory FL G4KH calibration, forged 19\", e-LSD, 360 mm brakes", de: "Serien-Abstimmung FL, Schmiede-19\", e-LSD, 360-mm-Bremse", ru: "Заводская прошивка FL, ковка 19\", e-LSD, тормоза 360 мм" },
+            notes: { en: "Ready for backroads & light circuit use out of the box.", de: "Ab Werk bereit für Landstraße und gelegentliche Runden.", ru: "Готов к серпантинам и любительским трек-дням." }
+          },
+          {
+            id: "stage1",
+            label: { en: "Stage 1", de: "Stage 1", ru: "Stage 1" },
+            hp: 330,
+            nm: 460,
+            sprint0100: "5.4 s",
+            sprint100200: "11.9 s",
+            quarterMile: "13.5 s @ 176 km/h",
+            estCost: "€750–€1,050",
+            riskTier: "safe",
+            mods: { en: "ECU remap (98+ RON fuel)", de: "ECU-Softwareoptimierung (98+ Oktan)", ru: "Прошивка ЭБУ (АИ-98/100)" },
+            notes: { en: "Best Euro-per-HP upgrade on stock hardware; uprated Sonata HPFP advised.", de: "Bestes Preis-Leistungs-Plus; verstärkte HPFP empfehlenswert.", ru: "Лучшая прибавка по цене; желательно усилить ТНВД." }
+          },
+          {
+            id: "stage1Plus",
+            label: { en: "Stage 1+", de: "Stage 1+", ru: "Stage 1+" },
+            hp: 350,
+            nm: 485,
+            sprint0100: "5.2 s",
+            sprint100200: "11.0 s",
+            quarterMile: "13.2 s @ 180 km/h",
+            estCost: "€1,800–€2,600",
+            riskTier: "safe",
+            mods: { en: "ECU map + uprated intercooler + cold air intake + HPFP", de: "Map + größerer LLK + Ansaugung + HPFP", ru: "Прошивка + интеркулер + впуск + ТНВД" },
+            notes: { en: "Eliminates summer heat soak and factory fuel-cut weakness.", de: "Eliminiert Hitze-Leistungsverlust und HPFP-Schwäche.", ru: "Убирает перегрев наддува и провалы по топливу." }
+          },
+          {
+            id: "stage2",
+            label: { en: "Stage 2", de: "Stage 2", ru: "Stage 2" },
+            hp: 375,
+            nm: 510,
+            sprint0100: "5.0 s",
+            sprint100200: "10.1 s",
+            quarterMile: "12.9 s @ 186 km/h",
+            estCost: "€3,400–€4,600",
+            riskTier: "moderate",
+            mods: { en: "Intercooler + high-flow downpipe + flex pipe + intake + HPFP + Stage 2 map", de: "LLK + Sport-Downpipe + Flexpipe + Ansaugung + HPFP + Map", ru: "Интеркулер + даунпайп + флекспайп + впуск + ТНВД + Stage 2" },
+            notes: { en: "Sweet spot for street/circuit pace; uprated clutch advised on manual cars.", de: "Perfekter Kompromiss; beim Schalter stärkere Kupplung ratsam.", ru: "Оптимум для города и трека; на МКПП усильте сцепление." }
+          },
+          {
+            id: "stage2Plus",
+            label: { en: "Stage 2+", de: "Stage 2+", ru: "Stage 2+" },
+            hp: 400,
+            nm: 530,
+            sprint0100: "4.9 s",
+            sprint100200: "9.4 s",
+            quarterMile: "12.7 s @ 190 km/h",
+            estCost: "€5,200–€6,800",
+            riskTier: "moderate",
+            mods: { en: "Stage 2 hardware + hybrid turbo + upgraded injectors + sport clutch", de: "Stage 2 + Upgrade-Turbo + Injektoren + Sportkupplung", ru: "Stage 2 + гибридная турбина + форсунки + спорт-сцепление" },
+            notes: { en: "Hits stock rod safety ceiling — keep torque flat to preserve internals.", de: "Erreicht das Limit der Serienpleuel — Drehmoment sauber begrenzen.", ru: "Предел стоковых шатунов — важно ограничить полку момента." }
+          },
+          {
+            id: "stage3",
+            label: { en: "Stage 3", de: "Stage 3", ru: "Stage 3" },
+            hp: 440,
+            nm: 550,
+            sprint0100: "4.7 s",
+            sprint100200: "8.4 s",
+            quarterMile: "12.3 s @ 198 km/h",
+            estCost: "€9,500–€12,500",
+            riskTier: "high",
+            mods: { en: "Big turbo kit + forged pistons/rods + uprated fuel system + oil cooler", de: "Großer Turbo + Schmiedekolben/Pleuel + Kraftstoffsystem + Ölkühler", ru: "Большая турбина + ковка + топливная + маслокулер" },
+            notes: { en: "Serious circuit build requiring forged internals and dedicated cooling.", de: "Echter Umbau mit Schmiedemotor und Zusatzkühlung.", ru: "Серьёзный проект с кованым мотором и охлаждением." }
+          },
+          {
+            id: "stage4",
+            label: { en: "Stage 4", de: "Stage 4", ru: "Stage 4" },
+            hp: 480,
+            nm: 580,
+            sprint0100: "4.5 s",
+            sprint100200: "7.6 s",
+            quarterMile: "11.9 s @ 206 km/h",
+            estCost: "€15,000–€20,000",
+            riskTier: "extreme",
+            mods: { en: "Fully built G4KH + GTX/G25 big turbo + standalone fueling + coilovers & BBK", de: "Vollaufbau G4KH + G25-Turbo + Zusatz-Einspritzung + Gewinde & BBK", ru: "Полный билд G4KH + турбина G25 + спорт-подвеска и тормоза" },
+            notes: { en: "FWD traction-limited monster for rolling highway runs and time attack.", de: "Vorderradantrieb am Traktionslimit für Time-Attack und Autobahn.", ru: "Предел зацепа переднего привода для ролл-заездов." }
+          }
+        ],
+        subStats: { accelerationSpeed: { score: 7.9 }, throttlePowerband: { score: 8.2 }, gearboxEngagement: { score: 8.5 }, exhaustSoundCharacter: { score: 9.2 }, corneringBalanceGrip: { score: 8.9 }, steeringFeedback: { score: 8.4 }, brakingTrackFade: { score: 8.1 }, trackHardwareCooling: { score: 8.0 }, rawnessAnalogFeel: { score: 8.6 }, drivingPositionCockpit: { score: 8.5 }, presenceSpecialness: { score: 8.7 }, powerGainsPotential: { score: 8.4 }, internalsHeadroom: { score: 7.7 }, aftermarketEcosystem: { score: 8.2 }, enthusiastReliability: { score: 7.8 }, consumablesPartsCost: { score: 7.4 }, collectorResaleValue: { score: 9.0 }, weekendDailyUsability: { score: 8.1 } }
       }
     ]
   }

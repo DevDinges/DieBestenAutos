@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'RWD',
     image: 'assets/mazda-mx5-nd.webp',
     defaultEngineId: '2.0-skyactiv-g-184',
+    productionSite: {
+      country: 'JP',
+      en: 'Japan (Hiroshima)',
+      de: 'Japan (Hiroshima)',
+      ru: 'Япония (Хиросима)'
+    },
 
     sharedSpecs: {
       rustProtection: '@rustWatch',

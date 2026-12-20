@@ -14,6 +14,12 @@ registerAutoDuelVehicle({
     drivetrain: 'RWD',
     image: 'assets/bmw-3-series-e90.webp',
     defaultEngineId: '320d-n47-184',
+    productionSite: {
+      country: 'DE',
+      en: 'Germany (Munich / Regensburg)',
+      de: 'Deutschland (München / Regensburg)',
+      ru: 'Германия (Мюнхен / Регенсбург)'
+    },
 
     sharedSpecs: {
       rustProtection: '@rustVeryGood',

@@ -14,6 +14,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/mazda-6-gj.webp',
     defaultEngineId: '2.0-skyactiv-g-165',
+    productionSite: {
+      country: 'JP',
+      en: 'Japan (Hofu)',
+      de: 'Japan (Hofu)',
+      ru: 'Япония (Хофу)'
+    },
 
     sharedSpecs: {
       rustProtection: '@rustGood',

@@ -155,6 +155,10 @@ function getRankingPriceCeiling() {
   return Math.max(30000, Math.ceil(maxEur / 5000) * 5000);
 }
 
+function getRankingOriginIconSvg() {
+  return `<svg class="ranking-dd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>`;
+}
+
 function getRankingModelsIconSvg() {
   return `<svg class="ranking-dd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14l2-5.5A2 2 0 0 1 6.9 7h8.2a2 2 0 0 1 1.8 1.2L19 12h1.5A1.5 1.5 0 0 1 22 13.5V16h-2"/><path d="M5 16H3v-2"/><path d="M9.5 16h5"/><circle cx="7.2" cy="16.2" r="2.1"/><circle cx="16.8" cy="16.2" r="2.1"/></svg>`;
 }
@@ -317,6 +321,7 @@ function hasActiveRankingFilters() {
     rankingBodyFilters.size > 0 ||
     rankingFuelFilters.size > 0 ||
     rankingGearboxFilter !== 'all' ||
+    rankingOriginFilter !== 'all' ||
     rankingMaxPrice > 0 ||
     !rankingPerModel
   );
@@ -451,6 +456,7 @@ function buildRankingEntry(baseCar, eng, gb, fuelCat, pillars, useTuned) {
         ? getSmashGridLabel(baseCar)
         : baseCar.gridLabel || baseCar.shortTitle,
     yearMake: baseCar.yearMake,
+    originShort: typeof formatCarOriginShort === 'function' ? formatCarOriginShort(baseCar) : '',
     carType: baseCar.carType,
     imageFacing: baseCar.imageFacing || 'right',
     thumb: `assets/thumbs/${baseCar.id}.webp`,
@@ -525,6 +531,7 @@ function collectRankingEntries() {
   getActiveRoster().forEach((baseCar) => {
     if (!isVehicleHydrated(baseCar.id)) return;
     if (rankingBodyFilters.size > 0 && !rankingBodyFilters.has(baseCar.carType)) return;
+    if (rankingOriginFilter !== 'all' && !matchesOriginFilter(baseCar, rankingOriginFilter)) return;
     collectCarRankingEntries(baseCar, pillars, useTuned, entries);
   });
 

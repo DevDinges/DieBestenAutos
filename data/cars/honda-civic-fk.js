@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/honda-civic-fk.webp',
     defaultEngineId: '1.8-ivtec',
+    productionSite: {
+      country: 'UK',
+      en: 'UK (Swindon)',
+      de: 'Großbritannien (Swindon)',
+      ru: 'Великобритания (Суиндон)'
+    },
     sharedDossierBreakdowns: {
       transmissionDriveline: { gearbox: '@gbManual6Honda', clutchDmf: '@clutchSingle', driveline: '@driveFwd' },
       buildQualityRust: { rustProtection: '@rustGalvanized12y', suspensionWear: '@suspTorsionBeam' },

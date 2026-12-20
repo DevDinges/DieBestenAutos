@@ -464,3 +464,138 @@
 html[data-theme='light'] .sub-weight-tag {
   background: rgb(15 23 42 / 4.5%);
 }
+
+.origin-flag-svg {
+  width: 16px;
+  height: 11px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 22%);
+}
+
+.origin-opt-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.origin-thread-group {
+  margin: 2px 0 4px 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--panel-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.origin-custom-menu,
+.brand-custom-menu,
+.ranking-dd-menu {
+  max-height: 340px;
+  overflow: hidden auto;
+  scrollbar-gutter: stable;
+}
+
+.origin-custom-menu,
+.brand-custom-menu,
+.ranking-dd-wrap[data-ranking-dd='origin'] .ranking-dd-menu {
+  max-height: 245px;
+  overflow-y: scroll;
+}
+
+@supports (-moz-appearance: none) {
+  .origin-custom-menu,
+  .brand-custom-menu,
+  .ranking-dd-menu {
+    scrollbar-width: thin;
+    scrollbar-color: var(--forza-lime) rgb(255 255 255 / 8%);
+  }
+
+  html[data-theme='light'] .origin-custom-menu,
+  html[data-theme='light'] .brand-custom-menu,
+  html[data-theme='light'] .ranking-dd-menu {
+    scrollbar-color: var(--topbar-lime-brand) rgb(15 23 42 / 10%);
+  }
+}
+
+.origin-custom-menu::-webkit-scrollbar,
+.brand-custom-menu::-webkit-scrollbar,
+.ranking-dd-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.origin-custom-menu::-webkit-scrollbar-button,
+.brand-custom-menu::-webkit-scrollbar-button,
+.ranking-dd-menu::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.origin-custom-menu::-webkit-scrollbar-track,
+.brand-custom-menu::-webkit-scrollbar-track,
+.ranking-dd-menu::-webkit-scrollbar-track {
+  background: rgb(255 255 255 / 8%);
+  border-radius: 999px;
+}
+
+html[data-theme='light'] .origin-custom-menu::-webkit-scrollbar-track,
+html[data-theme='light'] .brand-custom-menu::-webkit-scrollbar-track,
+html[data-theme='light'] .ranking-dd-menu::-webkit-scrollbar-track {
+  background: rgb(15 23 42 / 10%);
+}
+
+.origin-custom-menu::-webkit-scrollbar-thumb,
+.brand-custom-menu::-webkit-scrollbar-thumb,
+.ranking-dd-menu::-webkit-scrollbar-thumb {
+  background: var(--forza-lime);
+  border-radius: 999px;
+}
+
+html[data-theme='light'] .origin-custom-menu::-webkit-scrollbar-thumb,
+html[data-theme='light'] .brand-custom-menu::-webkit-scrollbar-thumb,
+html[data-theme='light'] .ranking-dd-menu::-webkit-scrollbar-thumb {
+  background: var(--topbar-lime-brand);
+}
+
+.ranking-reset-btn,
+.catalog-reset-btn {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 3px;
+  border: 1px solid var(--panel-border);
+  background: var(--control-bg);
+  color: var(--text-dim);
+  cursor: default;
+  opacity: 0.55;
+  transition:
+    border-color 0.14s ease,
+    color 0.14s ease,
+    background 0.14s ease,
+    opacity 0.14s ease;
+}
+
+.ranking-reset-btn.is-active,
+.catalog-reset-btn.is-active {
+  opacity: 1;
+  cursor: pointer;
+  color: #fff;
+  border-color: #d94b56;
+  background: #c83742;
+}
+
+.ranking-reset-btn.is-active:hover,
+.catalog-reset-btn.is-active:hover {
+  background: rgb(200 55 66 / 18%);
+  border-color: #e0525d;
+  color: #ff8a92;
+}
+
+html[data-theme='light'] .ranking-reset-btn.is-active:hover,
+html[data-theme='light'] .catalog-reset-btn.is-active:hover {
+  color: #b02a37;
+}

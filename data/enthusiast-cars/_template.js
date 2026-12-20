@@ -13,6 +13,12 @@ registerAutoDuelEnthusiastVehicle({
     drivetrain: 'FWD', // 'FWD' | 'RWD' | 'AWD'
     image: 'assets/<brand>-<model>-<chassis>.webp',
     defaultEngineId: '<engine-id>',
+    productionSite: {
+      country: 'DE',
+      en: 'Germany (City)',
+      de: 'Deutschland (Stadt)',
+      ru: 'Германия (Город)'
+    },
     sharedSpecs: {
       engineName: '2.0L Turbo (CODE)',
       forcedInduction: '@turboPetrol',

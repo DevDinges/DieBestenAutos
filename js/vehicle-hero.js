@@ -49,6 +49,10 @@ function openVehicleView(carId, engineId = null, gearboxId = null) {
   updateArena();
 }
 
+function getEngineIconSvg() {
+  return `<svg class="engine-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14v9H5z"/><path d="M2 11v5M22 10v7M5 13H2M19 13h3M8 9V6h8v3M10 6V4h4v2"/></svg>`;
+}
+
 function buildVehicleEngineDropdownHtml(baseCar, selectedEngineId) {
   const ui = t();
   const engines = baseCar.engines || [];
@@ -110,12 +114,13 @@ function buildVehicleEngineDropdownHtml(baseCar, selectedEngineId) {
       <button type="button" class="engine-custom-trigger" id="vehicle-engine-trigger" aria-expanded="false">
         <span class="engine-trigger-stack">
           <span class="engine-trigger-main">
+            ${getEngineIconSvg()}
             <span class="engine-fuel-tag fuel-${activeCat}">${catLabels[activeCat] || activeCat}</span>
             <span class="engine-trigger-label">${formatPowerUnit(activeEng.engineBadge)}${activeDate ? `<span class="engine-date-tag">${activeDate}</span>` : ''}</span>
             ${isDef ? `<span class="engine-star-lime" title="${escapeHtmlAttr(ui.defaultEngineTitle)}">★</span>` : ''}
             ${triggerWarnHtml}
           </span>
-          <span class="engine-trigger-sub">${ui.mobileTapToSwitch}</span>
+          <span class="engine-trigger-sub">${ui.switchEngineSub}</span>
         </span>
         <span class="engine-chevron" aria-hidden="true">▾</span>
       </button>
@@ -157,7 +162,7 @@ function buildVehicleGearboxDropdownHtml(baseCar, resolvedCar, selectedGearboxId
             ${isDef ? `<span class="engine-star-lime" title="${escapeHtmlAttr(ui.defaultGearboxTitle)}">★</span>` : ''}
             ${gbStatusHtml}
           </span>
-          <span class="engine-trigger-sub">${ui.mobileTapToSwitch}</span>
+          <span class="engine-trigger-sub">${ui.switchGearboxSub}</span>
         </span>
         <span class="engine-chevron" aria-hidden="true">▾</span>
       </button>
@@ -413,11 +418,26 @@ function getVehicleCompareLabel(carId, ui) {
   );
 }
 
+function buildVehicleOriginTagsHtml(baseCar, car, ui) {
+  const origin = getCarOrigin(baseCar);
+  if (!origin) return '';
+  const countryLabel = origin.countryMeta.label[currentLang] || origin.countryMeta.label.en;
+  const continentLabel = origin.continentMeta
+    ? origin.continentMeta.label[currentLang] || origin.continentMeta.label.en
+    : origin.continent;
+  const site = car.productionSite || baseCar.productionSite || null;
+  const siteText = site ? site[currentLang] || site.en || '' : '';
+  const tipParts = [`${ui.originBrandLabel}: ${countryLabel}`];
+  if (siteText) tipParts.push(`${ui.originBuiltInLabel}: ${siteText}`);
+  else tipParts.push(continentLabel);
+  const tipAttr = escapeHtmlAttr(tipParts.join(' · '));
+  return `<span class="vehicle-rail-tag vehicle-origin-tag" title="${tipAttr}">${getOriginFlagSvg(origin.country)}<span>${origin.country}</span></span><span class="vehicle-rail-tag vehicle-origin-continent-tag" title="${escapeHtmlAttr(continentLabel)}">${origin.continent}</span>`;
+}
+
 function buildVehicleHeroMarkup(baseCar, car, gallery, paints, idx, ui) {
   const compareCtaLabel = getVehicleCompareLabel(car.id, ui);
   const activeSlide = gallery[vehicleViewAngleIdx] || gallery[0];
   const activePaint = paints[vehicleViewPaintIdx] || paints[0];
-  const perkText = car.perkLabel ? car.perkLabel[currentLang] || car.perkLabel.en : '';
   const msrpText = car.originalMsrp ? car.originalMsrp[currentLang] || car.originalMsrp.en : '—';
   const angleButtons = gallery
     .map(
@@ -450,7 +470,7 @@ function buildVehicleHeroMarkup(baseCar, car, gallery, paints, idx, ui) {
           <div class="vehicle-rail-tags">
             <span class="vehicle-rail-tag">${getCarTypeLabel(getCarType(baseCar))}</span>
             <span class="vehicle-rail-tag">${car.drivetrain}</span>
-            ${perkText ? `<span class="vehicle-rail-tag">${perkText}</span>` : ''}
+            ${buildVehicleOriginTagsHtml(baseCar, car, ui)}
           </div>
         </div>
         ${buildForzaIndexBlock(idx, false)}

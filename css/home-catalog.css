@@ -435,6 +435,33 @@ html[data-theme='light'] .search-help-chip:hover {
   color: var(--text-dim);
 }
 
+.search-help-combos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.search-help-combos-label {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.search-help-combos-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.search-help-combo-chip {
+  font-size: 11px;
+  padding: 3px 8px;
+}
+
 .catalog-brand-wrap {
   display: flex;
   align-items: center;
@@ -450,10 +477,6 @@ html[data-theme='light'] .search-help-chip:hover {
   left: 0;
   right: auto;
   min-width: 190px;
-  max-height: 300px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--topbar-border-strong) transparent;
 }
 
 .brand-custom-option {
@@ -463,6 +486,32 @@ html[data-theme='light'] .search-help-chip:hover {
   gap: 10px;
 }
 
+.origin-custom-wrap {
+  min-width: 148px;
+}
+
+.origin-custom-menu {
+  left: 0;
+  right: auto;
+  min-width: 210px;
+}
+
+.origin-continent-option {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-sub);
+  border-top: 1px solid var(--panel-border);
+  border-radius: 0;
+  padding-top: 7px;
+}
+
+.origin-country-option {
+  padding-left: 8px;
+}
+
 .brand-option-count {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -470,126 +519,49 @@ html[data-theme='light'] .search-help-chip:hover {
   flex-shrink: 0;
 }
 
-.catalog-filter-pills-wrap {
-  position: relative;
-  flex: 1 1 180px;
-  min-width: 0;
+.catalog-models-wrap {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
-.catalog-filter-pills-wrap::before,
-.catalog-filter-pills-wrap::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 2px;
-  width: 24px;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.16s ease;
+.models-custom-wrap {
+  min-width: 145px;
 }
 
-.catalog-filter-pills-wrap::before {
+.models-custom-menu {
   left: 0;
-  background: linear-gradient(to right, var(--catalog-surface), transparent);
+  right: auto;
+  min-width: 265px;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 24px));
+  max-height: 320px;
+  overflow: hidden auto;
 }
 
-.catalog-filter-pills-wrap::after {
-  right: 0;
-  background: linear-gradient(to left, var(--catalog-surface), transparent);
+.models-custom-trigger.has-selection {
+  border-color: var(--p1-accent);
+  color: var(--text-main);
 }
 
-.catalog-filter-pills-wrap.has-scroll-left::before {
-  opacity: 1;
-}
-
-.catalog-filter-pills-wrap.has-scroll-right::after {
-  opacity: 1;
-}
-
-.catalog-filter-pills {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 5px;
-  width: 100%;
-  overflow: auto hidden;
-  scroll-behavior: smooth;
-  scrollbar-width: auto;
-  scrollbar-color: auto;
-  padding-bottom: 5px;
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  .catalog-filter-pills {
-    scrollbar-width: thin;
-    scrollbar-color: var(--forza-lime) transparent;
-  }
-}
-
-.catalog-filter-pills::-webkit-scrollbar {
-  height: 5px;
-}
-
-.catalog-filter-pills::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-.catalog-filter-pills::-webkit-scrollbar-track {
-  background: rgb(255 255 255 / 8%);
-  border-radius: 999px;
-}
-
-html[data-theme='light'] .catalog-filter-pills::-webkit-scrollbar-track {
-  background: rgb(15 23 42 / 10%);
-}
-
-.catalog-filter-pills::-webkit-scrollbar-thumb {
-  background: var(--forza-lime);
-  border-radius: 999px;
-}
-
-.catalog-filter-pills::-webkit-scrollbar-thumb:hover {
-  filter: brightness(1.12);
-}
-
-html[data-theme='light'] .catalog-filter-pills::-webkit-scrollbar-thumb {
-  background: var(--topbar-lime-brand);
-}
-
-.filter-pill-btn {
+.models-opt-meta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
-  white-space: nowrap;
-  padding: 6px 12px;
-  border-radius: 2px;
-  border: 1px solid var(--topbar-border-subtle);
-  background: var(--topbar-inset);
-  color: var(--text-muted);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.14s ease;
 }
 
-.filter-pill-btn:hover {
-  color: var(--text-main);
-  border-color: var(--topbar-border-strong);
+.models-opt-check {
+  width: 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--p1-accent);
 }
 
-.filter-pill-btn.active {
-  background: var(--topbar-c1);
-  border-color: var(--topbar-c1);
-  color: var(--topbar-c1-ink);
+.catalog-reset-btn {
+  flex-shrink: 0;
+  padding: 7px 12px;
 }
 
 .catalog-sort-wrap {
@@ -597,6 +569,7 @@ html[data-theme='light'] .catalog-filter-pills::-webkit-scrollbar-thumb {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+  margin-left: auto;
 }
 
 @media (width <= 960px) {
@@ -609,9 +582,8 @@ html[data-theme='light'] .catalog-filter-pills::-webkit-scrollbar-thumb {
     max-width: none;
   }
 
-  .catalog-filter-pills-wrap {
-    flex: 1 1 100%;
-    order: 3;
+  .catalog-sort-wrap {
+    margin-left: 0;
   }
 }
 

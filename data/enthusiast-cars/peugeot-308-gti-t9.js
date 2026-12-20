@@ -13,6 +13,12 @@ registerAutoDuelEnthusiastVehicle({
     drivetrain: 'FWD',
     image: 'assets/peugeot-308-gti-t9.webp',
     defaultEngineId: '1.6-thp-272',
+    productionSite: {
+      country: 'FR',
+      en: 'France (Sochaux)',
+      de: 'Frankreich (Sochaux)',
+      ru: 'Франция (Сошо)'
+    },
     sharedSpecs: {
       engineName: '1.6L THP 270 (EP6FDTR)',
       forcedInduction: '@turboPetrol',

@@ -404,6 +404,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 14px;
 }
 
 .topbar-right {
@@ -415,12 +416,24 @@
 }
 
 body.is-home-view .topbar-left,
+body.is-home-view #mode-switcher,
 body.is-home-view #car-request-open-btn,
 body.is-home-view #weight-menu-wrapper,
 body.is-home-view #class-menu-wrapper {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+body.is-home-view #mode-switcher {
+  display: none;
+}
+
+body.is-home-view #class-menu-wrapper:has(.class-menu-popover.open),
+body.is-home-view .class-menu-popover.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .brand-btn {
@@ -698,6 +711,7 @@ body:not(.is-home-view) #hud-brand-home-btn:focus-visible {
 }
 
 #class-menu-toggle-btn {
+  display: none;
   border: 1px solid transparent;
   background:
     linear-gradient(var(--topbar-inset), var(--topbar-inset)) padding-box,
@@ -794,6 +808,88 @@ html[data-theme='dark'] .theme-icon-moon {
 
 html[data-theme='light'] .theme-icon-sun {
   display: none;
+}
+
+.desktop-menu-wrapper {
+  position: relative;
+}
+
+.desktop-menu-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 240px;
+  padding: 10px;
+  border-radius: 4px;
+  background: var(--catalog-surface-solid);
+  border: 1px solid var(--topbar-border-strong);
+  border-top: 2px solid var(--topbar-lime);
+  box-shadow: var(--catalog-modal-shadow);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 80;
+}
+
+.desktop-menu-popover.open {
+  display: flex;
+}
+
+.desktop-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 2px;
+}
+
+.desktop-menu-row-label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-sub);
+}
+
+.desktop-menu-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 2px;
+  border-radius: 3px;
+  border: 1px solid var(--panel-border);
+  background: var(--topbar-inset);
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease;
+}
+
+.desktop-menu-action-btn:hover {
+  border-color: var(--p1-accent);
+  background: var(--topbar-hover);
+}
+
+.desktop-menu-action-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.desktop-menu-action-left svg {
+  width: 15px;
+  height: 15px;
+  stroke: url('#hud-index-lr-grad');
 }
 
 /* Shared Side Badges (Used in Arena Matchup Banner & Lightbox) */

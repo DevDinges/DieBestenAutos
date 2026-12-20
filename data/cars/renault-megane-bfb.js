@@ -14,6 +14,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/renault-megane-bfb.webp',
     defaultEngineId: '1.6-sce-115',
+    productionSite: {
+      country: 'ES',
+      en: 'Spain (Palencia)',
+      de: 'Spanien (Palencia)',
+      ru: 'Испания (Паленсия)'
+    },
 
     sharedSpecs: {
       rustProtection: '@rustGood',

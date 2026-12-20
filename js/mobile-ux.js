@@ -154,6 +154,8 @@ function syncMobileFilterBadge() {
   if (!badge) return;
   let count = 0;
   if (typeof catalogBrand !== 'undefined' && catalogBrand && catalogBrand !== 'all') count++;
+  if (typeof catalogOrigin !== 'undefined' && catalogOrigin && catalogOrigin !== 'all') count++;
+  if (typeof catalogFilter !== 'undefined' && catalogFilter && catalogFilter.size > 0) count++;
   if (typeof catalogSort !== 'undefined' && catalogSort && catalogSort !== 'popularity') count++;
   badge.hidden = count === 0;
   badge.textContent = String(count);

@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/audi-a3-8p.webp',
     defaultEngineId: '2.0-tdi-140',
+    productionSite: {
+      country: 'DE',
+      en: 'Germany (Ingolstadt)',
+      de: 'Deutschland (Ingolstadt)',
+      ru: 'Германия (Ингольштадт)'
+    },
     sharedBuyerFit: {
       cards: {
         a38pCabinBenchmark: {

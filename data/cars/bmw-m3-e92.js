@@ -14,6 +14,12 @@ registerAutoDuelVehicle({
     drivetrain: 'RWD',
     image: 'assets/bmw-m3-e92.webp',
     defaultEngineId: '4.0-v8-s65',
+    productionSite: {
+      country: 'DE',
+      en: 'Germany (Regensburg)',
+      de: 'Deutschland (Regensburg)',
+      ru: 'Германия (Регенсбург)'
+    },
 
     sharedSpecs: {
       rustProtection: '@rustVeryGood',

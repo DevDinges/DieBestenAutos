@@ -16,6 +16,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD', // 'FWD' | 'RWD' | 'AWD'
     image: 'assets/<brand>-<model>-<chassis>.webp',
     defaultEngineId: '1.6-petrol',
+    productionSite: {
+      country: 'DE',
+      en: 'Germany (City)',
+      de: 'Deutschland (Stadt)',
+      ru: 'Германия (Город)'
+    },
 
     // Chassis-shared specs (combine with engine specOverrides to cover all 40 SUB_STAT_SPEC_ROWS keys)
     sharedSpecs: {

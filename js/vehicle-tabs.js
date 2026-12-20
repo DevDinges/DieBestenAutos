@@ -53,11 +53,20 @@ function buildOverviewMissionHtml(car, vt) {
   `;
 }
 
+function buildOverviewOriginLineHtml(car, ui) {
+  const site = car && car.productionSite;
+  if (!site) return '';
+  const siteText = site[currentLang] || site.en || '';
+  if (!siteText) return '';
+  return `<div class="v-origin-meta-line">${getOriginFlagSvg(site.country)}<span><strong>${ui.originBuiltInLabel}:</strong> ${siteText}</span></div>`;
+}
+
 function buildVehicleTabOverviewHtml(car, vt) {
   const ui = t();
   const bf = getBuyerFit(car);
   const { entry, grp } = getCarInDepthEngineData(car);
   const verdictHtml = buildOverviewVerdictHtml(entry, grp, vt);
+  const originLineHtml = buildOverviewOriginLineHtml(car, ui);
   const missionHtml = buildOverviewMissionHtml(car, vt);
 
   const buyerFitHtml = bf
@@ -92,7 +101,7 @@ function buildVehicleTabOverviewHtml(car, vt) {
 
     return `
       <div class="v-overview-grid">
-        <div class="v-ed-card">${verdictHtml}</div>
+        <div class="v-ed-card">${verdictHtml}${originLineHtml}</div>
         <div class="v-ed-card">${missionHtml}${traitsHtml}</div>
       </div>
     `;
@@ -100,7 +109,7 @@ function buildVehicleTabOverviewHtml(car, vt) {
 
   return `
     <div class="v-overview-grid">
-      <div class="v-ed-card">${verdictHtml}${missionHtml}</div>
+      <div class="v-ed-card">${verdictHtml}${originLineHtml}${missionHtml}</div>
       <div class="v-ed-card v-overview-buyerfit-card">${buyerFitHtml}</div>
     </div>
   `;

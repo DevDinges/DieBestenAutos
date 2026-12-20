@@ -14,6 +14,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/skoda-superb-3y.webp',
     defaultEngineId: '2.0-tsi-204',
+    productionSite: {
+      country: 'SK',
+      en: 'Slovakia (Bratislava)',
+      de: 'Slowakei (Bratislava)',
+      ru: 'Словакия (Братислава)'
+    },
 
     sharedSpecs: {
       rustProtection: '@rustVeryGood',

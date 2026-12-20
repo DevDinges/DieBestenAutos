@@ -14,6 +14,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/seat-leon-5f.webp',
     defaultEngineId: '1.4-tsi-150',
+    productionSite: {
+      country: 'ES',
+      en: 'Spain (Martorell)',
+      de: 'Spanien (Martorell)',
+      ru: 'Испания (Марторель)'
+    },
 
     sharedSpecs: {
       rustProtection: '@rustVeryGood',

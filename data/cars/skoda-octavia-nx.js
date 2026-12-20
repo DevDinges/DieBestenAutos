@@ -14,6 +14,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/skoda-octavia-nx.webp',
     defaultEngineId: '2.0-tdi-150',
+    productionSite: {
+      country: 'CZ',
+      en: 'Czechia (Mladá Boleslav)',
+      de: 'Tschechien (Mladá Boleslav)',
+      ru: 'Чехия (Млада-Болеслав)'
+    },
 
     sharedSpecs: {
       rustProtection: '@rustVeryGood',

@@ -451,7 +451,13 @@ html[data-theme='light'] .engine-custom-trigger {
 }
 
 .engine-trigger-sub {
-  display: none;
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--p1-accent);
 }
 
 .engine-trigger-main {
@@ -467,6 +473,17 @@ html[data-theme='light'] .engine-custom-trigger {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.engine-trigger-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--forza-lime);
+}
+
+html[data-theme='light'] .engine-trigger-icon {
+  color: var(--topbar-lime-brand);
 }
 
 .engine-star-lime {
@@ -677,9 +694,99 @@ html[data-theme='light'] .engine-custom-group-box.fuel-diesel .engine-custom-gro
   color: var(--p1-accent);
 }
 
+#vehicle-engine-trigger,
+#vehicle-gearbox-trigger {
+  min-height: 62px;
+  padding: 11px 12px;
+  gap: 10px;
+  border-left-width: 4px;
+}
+
+#vehicle-engine-trigger .engine-chevron,
+#vehicle-gearbox-trigger .engine-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid var(--topbar-border-strong);
+  background: var(--control-bg);
+  color: var(--forza-lime);
+  font-size: 13px;
+}
+
+html[data-theme='light'] #vehicle-engine-trigger .engine-chevron,
+html[data-theme='light'] #vehicle-gearbox-trigger .engine-chevron {
+  color: var(--p1-accent);
+}
+
 /* OEM Factory Paint Swatches */
 .paint-mobile-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--topbar-border-subtle);
+  background: var(--topbar-inset);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.paint-mobile-toggle:hover {
+  border-color: var(--topbar-border-strong);
+  color: var(--text-main);
+}
+
+.paint-mobile-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid var(--topbar-border-strong);
+  flex-shrink: 0;
+}
+
+.paint-mobile-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paint-mobile-count {
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.paint-mobile-chevron {
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+.vehicle-paint-block.is-expanded .paint-mobile-chevron {
+  transform: rotate(180deg);
+  color: var(--p1-accent);
+}
+
+.paint-collapsible-body {
   display: none;
+}
+
+.vehicle-paint-block.is-expanded .paint-collapsible-body {
+  display: block;
+  margin-top: 8px;
 }
 
 .paint-slider-shell {
@@ -798,4 +905,28 @@ html[data-theme='light'] .paint-swatch-btn.active {
   font-size: 10.5px;
   color: var(--text-dim);
   flex-shrink: 0;
+}
+
+.vehicle-origin-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: help;
+}
+
+.vehicle-origin-tag .origin-flag-svg {
+  width: 14px;
+  height: 10px;
+}
+
+.vehicle-origin-continent-tag {
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+.vehicle-paint-block.is-expanded
+  .paint-collapsible-body
+  .vehicle-rail-section-label
+  > span:first-child {
+  display: none;
 }

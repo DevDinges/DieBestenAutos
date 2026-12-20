@@ -13,6 +13,12 @@ registerAutoDuelEnthusiastVehicle({
     drivetrain: 'AWD',
     image: 'assets/ford-focus-rs-dyb.webp',
     defaultEngineId: '2.3-ecoboost-rs',
+    productionSite: {
+      country: 'DE',
+      en: 'Germany (Saarlouis)',
+      de: 'Deutschland (Saarlouis)',
+      ru: 'Германия (Зарлуи)'
+    },
     sharedSpecs: {
       engineName: '2.3L EcoBoost Turbo',
       forcedInduction: '@turbo',

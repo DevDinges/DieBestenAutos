@@ -240,6 +240,45 @@ function initClassIndexMenu() {
     'weight-menu-toggle-btn',
     'weight-menu-popover'
   );
+  const deskBtn = document.getElementById('desktop-menu-btn');
+  const deskPop = document.getElementById('desktop-menu-popover');
+  const deskWrap = document.getElementById('desktop-menu-wrapper');
+  const deskClassesBtn = document.getElementById('desktop-menu-classes-btn');
+  if (!deskBtn || !deskPop || !deskWrap) return;
+
+  deskBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = !deskPop.classList.contains('open');
+    if (willOpen) {
+      setPopupOpen(
+        document.getElementById('weight-menu-toggle-btn'),
+        document.getElementById('weight-menu-popover'),
+        false
+      );
+      setPopupOpen(
+        document.getElementById('class-menu-toggle-btn'),
+        document.getElementById('class-menu-popover'),
+        false
+      );
+    }
+    setPopupOpen(deskBtn, deskPop, willOpen);
+  });
+
+  if (deskClassesBtn) {
+    deskClassesBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPopupOpen(deskBtn, deskPop, false);
+      setPopupOpen(
+        document.getElementById('class-menu-toggle-btn'),
+        document.getElementById('class-menu-popover'),
+        true
+      );
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!deskWrap.contains(e.target)) setPopupOpen(deskBtn, deskPop, false);
+  });
 }
 
 const WEIGHT_EQ_PRESETS = [

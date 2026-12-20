@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/kia-sportage-sl.webp',
     defaultEngineId: '2.0-crdi-136',
+    productionSite: {
+      country: 'SK',
+      en: 'Slovakia (Žilina)',
+      de: 'Slowakei (Žilina)',
+      ru: 'Словакия (Жилина)'
+    },
     sharedBuyerFit: {
       cards: {
         sportageStyleSpace: {

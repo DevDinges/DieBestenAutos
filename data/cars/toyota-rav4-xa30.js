@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'AWD',
     image: 'assets/toyota-rav4-xa30.webp',
     defaultEngineId: '2.0-valvematic',
+    productionSite: {
+      country: 'JP',
+      en: 'Japan (Tahara / Nagakusa)',
+      de: 'Japan (Tahara / Nagakusa)',
+      ru: 'Япония (Тахара / Нагакуса)'
+    },
     sharedBuyerFit: {
       cards: {
         rav4CargoSpace: {

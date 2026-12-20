@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/honda-civic-type-r-fk2.webp',
     defaultEngineId: '2.0-vtec-turbo',
+    productionSite: {
+      country: 'UK',
+      en: 'UK (Swindon)',
+      de: 'Großbritannien (Swindon)',
+      ru: 'Великобритания (Суиндон)'
+    },
     sharedSpecs: {
       rustProtection: '@rustGood',
       suspensionWear: '@suspSport',

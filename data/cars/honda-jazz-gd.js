@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/honda-jazz-gd.webp',
     defaultEngineId: '1.4-idsi',
+    productionSite: {
+      country: 'JP',
+      en: 'Japan (Suzuka)',
+      de: 'Japan (Suzuka)',
+      ru: 'Япония (Судзука)'
+    },
 
     sharedSpecs: {
       rustProtection: '@rustWatch',

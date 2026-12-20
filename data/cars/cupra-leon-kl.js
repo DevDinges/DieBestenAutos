@@ -14,6 +14,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/cupra-leon-kl.webp',
     defaultEngineId: '1.5-etsi-150',
+    productionSite: {
+      country: 'ES',
+      en: 'Spain (Martorell)',
+      de: 'Spanien (Martorell)',
+      ru: 'Испания (Марторель)'
+    },
 
     sharedSpecs: {
       rustProtection: '@rustVeryGood',

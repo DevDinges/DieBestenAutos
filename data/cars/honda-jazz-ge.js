@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/honda-jazz-ge.webp',
     defaultEngineId: '1.3-ivtec',
+    productionSite: {
+      country: 'UK',
+      en: 'UK (Swindon) / Japan (Suzuka)',
+      de: 'Großbritannien (Swindon) / Japan (Suzuka)',
+      ru: 'Великобритания (Суиндон) / Япония (Судзука)'
+    },
     sharedSpecs: {
       rustProtection: '@rustGood',
       suspensionWear: '@suspTorsion',

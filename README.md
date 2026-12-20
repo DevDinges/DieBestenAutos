@@ -39,10 +39,10 @@ Ziel ist ein schneller, intuitiver und verlässlicher Vergleich zweier Fahrzeuge
 
 ---
 
-## Enthaltene Fahrzeuge (29 Alltagsmodelle • 244 Motorisierungen • 5 Enthusiasten-Modelle)
+## Enthaltene Fahrzeuge (33 Alltagsmodelle • 263 Motorisierungen • 6 Enthusiasten-Modelle)
 
 <details>
-<summary>Alle 29 Modelle und abgedeckte Antriebe anzeigen (145 Studio-WebPs + 29 Thumbnails)</summary>
+<summary>Alle 33 Modelle und abgedeckte Antriebe anzeigen (165 Studio-WebPs + 33 Thumbnails)</summary>
 
 | # | Modell | Karosserie | Abgedeckte Antriebe |
 | :--- | :--- | :--- | :--- |
@@ -75,10 +75,14 @@ Ziel ist ein schneller, intuitiver und verlässlicher Vergleich zweier Fahrzeuge
 | **27** | **2016–2018 Ford Focus RS (Mk3)** | Hot-Hatch | `2.3 EcoBoost (350 PS, AWD, 6-MT)` |
 | **28** | **2005–2011 BMW 3er (E90)** | Limousine | `316i–335i (N43/N46/N52/N53/N54/N55)`, `316d–335d (M47/N47/M57/N57)` |
 | **29** | **2007–2013 BMW M3 (E92)** | Coupé | `4.0 V8 S65 (420 PS, 7-DKG / 6-MT)`, `4.4 V8 GTS (450 PS, 7-DKG)` |
+| **30** | **2015–2020 Kia Optima (JF)** | Limousine / Kombi | `1.7 CRDi (141 PS)`, `1.6 CRDi (136 PS)`, `2.0 CVVL (163 PS)`, `1.6 T-GDI (180 PS)`, `2.0 GDI PHEV (205 PS)` |
+| **31** | **2010–2021 Mitsubishi ASX (GA0)** | SUV | `1.6 MIVEC (117 PS)`, `2.0 MIVEC (150 PS)`, `1.6 DI-D (114 PS)`, `1.8 DI-D 4WD (150 PS)`, `2.2 DI-D 4WD (150 PS)` |
+| **32** | **2017–2024 Hyundai i30 (PD)** | Kompaktwagen | `1.4 T-GDI (140 PS)`, `1.5 DPI (110 PS)`, `1.0 T-GDI (120 PS)`, `1.5 T-GDI 48V (160 PS)`, `1.6 CRDi (115 / 136 PS)` |
+| **33** | **2017–2024 Hyundai i30 N (PD)** | Hot-Hatch | `2.0 T-GDI Base (250 PS)`, `2.0 T-GDI Perf. (275 PS)`, `2.0 T-GDI Perf. FL (280 PS, 6-MT / 8-DCT)` |
 
 </details>
 
-**Enthusiasten-Modus (5 Modelle):** `Honda Civic Type R (FK2)`, `Peugeot 308 GTi (T9)`, `Mazda MX-5 (ND)`, `Ford Focus RS (Mk3)` und `BMW M3 (E92)`.
+**Enthusiasten-Modus (6 Modelle):** `Honda Civic Type R (FK2)`, `Peugeot 308 GTi (T9)`, `Mazda MX-5 (ND)`, `Ford Focus RS (Mk3)`, `BMW M3 (E92)` und `Hyundai i30 N (PD)`.
 
 ---
 
@@ -92,4 +96,4 @@ Kein Build-Schritt und kein Paketmanager erforderlich — `index.html` direkt in
 
 ## Änderungsprotokoll
 
-Die vollständige Versionshistorie (inkl. **v1.8** mit Smartphone- & Tablet-Optimierung) befindet sich in **[`CHANGELOG.md`](./docs/CHANGELOG.md)**.
+Die vollständige Versionshistorie (inkl. **v1.8.1** mit Kia Optima JF, Mitsubishi ASX GA0, Hyundai i30 PD & i30 N PD) befindet sich in **[`CHANGELOG.md`](./docs/CHANGELOG.md)**.

@@ -13,6 +13,12 @@ registerAutoDuelVehicle({
     drivetrain: 'FWD',
     image: 'assets/mazda-6-gh.webp',
     defaultEngineId: '2.0-mzr-disi',
+    productionSite: {
+      country: 'JP',
+      en: 'Japan (Hofu)',
+      de: 'Japan (Hofu)',
+      ru: 'Япония (Хофу)'
+    },
     sharedBuyerFit: {
       cards: {
         m6SharpHandling: {

@@ -29,7 +29,7 @@ const CAR_ROSTER = [
     number: '01',
     carType: 'hatchback',
     gridOrder: 1,
-    popularity: 13,
+    popularity: 15,
     gridLabel: 'Toyota Auris (E180)',
     yearMake: '2012-2019 TOYOTA',
     shortTitle: 'AURIS (E180)',
@@ -158,7 +158,7 @@ const CAR_ROSTER = [
     number: '02',
     carType: 'hatchback',
     gridOrder: 2,
-    popularity: 15,
+    popularity: 17,
     gridLabel: 'Honda Civic (FK)',
     yearMake: '2011-2017 HONDA',
     shortTitle: 'CIVIC (FK)',
@@ -239,7 +239,7 @@ const CAR_ROSTER = [
     number: '03',
     carType: 'hot-hatch',
     gridOrder: 3,
-    popularity: 25,
+    popularity: 28,
     gridLabel: 'Honda Civic Type-R (FK2)',
     yearMake: '2015-2017 HONDA',
     shortTitle: 'CIVIC TYPE R (FK2)',
@@ -272,7 +272,7 @@ const CAR_ROSTER = [
     number: '04',
     carType: 'hot-hatch',
     gridOrder: 4,
-    popularity: 28,
+    popularity: 32,
     gridLabel: 'Peugeot 308 GTi (T9)',
     yearMake: '2015-2020 PEUGEOT',
     shortTitle: '308 GTi (T9)',
@@ -306,7 +306,7 @@ const CAR_ROSTER = [
     number: '05',
     carType: 'sedan',
     gridOrder: 5,
-    popularity: 10,
+    popularity: 11,
     gridLabel: 'Ford Mondeo (BA7)',
     yearMake: '2007-2014 FORD',
     shortTitle: 'MONDEO (BA7)',
@@ -499,7 +499,7 @@ const CAR_ROSTER = [
     number: '06',
     carType: 'suv',
     gridOrder: 6,
-    popularity: 20,
+    popularity: 23,
     gridLabel: 'Honda CR-V (RE)',
     yearMake: '2006-2012 HONDA',
     shortTitle: 'CR-V (RE)',
@@ -580,7 +580,7 @@ const CAR_ROSTER = [
     number: '07',
     carType: 'sedan',
     gridOrder: 7,
-    popularity: 27,
+    popularity: 31,
     gridLabel: 'Honda Accord (CU)',
     yearMake: '2008-2015 HONDA',
     shortTitle: 'ACCORD (CU)',
@@ -645,7 +645,7 @@ const CAR_ROSTER = [
     number: '08',
     carType: 'subcompact',
     gridOrder: 8,
-    popularity: 23,
+    popularity: 26,
     gridLabel: 'Honda Jazz (GE)',
     yearMake: '2008-2015 HONDA',
     shortTitle: 'JAZZ (GE)',
@@ -1085,7 +1085,7 @@ const CAR_ROSTER = [
     number: '10',
     carType: 'suv',
     gridOrder: 10,
-    popularity: 18,
+    popularity: 20,
     gridLabel: 'Toyota RAV4 (XA30)',
     yearMake: '2006-2013 TOYOTA',
     shortTitle: 'RAV4 (XA30)',
@@ -1187,7 +1187,7 @@ const CAR_ROSTER = [
     number: '11',
     carType: 'suv',
     gridOrder: 11,
-    popularity: 16,
+    popularity: 18,
     gridLabel: 'Kia Sportage (SL)',
     yearMake: '2010-2015 KIA',
     shortTitle: 'SPORTAGE (SL)',
@@ -1312,7 +1312,7 @@ const CAR_ROSTER = [
     number: '12',
     carType: 'sedan',
     gridOrder: 12,
-    popularity: 21,
+    popularity: 24,
     gridLabel: 'Mazda 6 (GH)',
     yearMake: '2008-2012 MAZDA',
     shortTitle: 'MAZDA 6 (GH)',
@@ -1473,7 +1473,7 @@ const CAR_ROSTER = [
     number: '13',
     carType: 'sedan',
     gridOrder: 13,
-    popularity: 22,
+    popularity: 25,
     gridLabel: 'Toyota Avensis (T27)',
     yearMake: '2008-2018 TOYOTA',
     shortTitle: 'AVENSIS (T27)',
@@ -3025,7 +3025,7 @@ const CAR_ROSTER = [
     number: '19',
     carType: 'sedan',
     gridOrder: 19,
-    popularity: 9,
+    popularity: 10,
     gridLabel: 'Škoda Superb IV (3Y)',
     yearMake: '2023-2026 ŠKODA',
     shortTitle: 'SUPERB IV (3Y)',
@@ -3161,7 +3161,7 @@ const CAR_ROSTER = [
     number: '20',
     carType: 'sedan',
     gridOrder: 20,
-    popularity: 11,
+    popularity: 12,
     gridLabel: 'Cupra Leon ST (KL)',
     yearMake: '2020-2026 CUPRA',
     shortTitle: 'LEON ST (KL)',
@@ -3280,7 +3280,7 @@ const CAR_ROSTER = [
     number: '21',
     carType: 'roadster',
     gridOrder: 21,
-    popularity: 24,
+    popularity: 27,
     gridLabel: 'Mazda MX-5 (ND)',
     yearMake: '2015-2026 MAZDA',
     shortTitle: 'MX-5 (ND)',
@@ -3361,7 +3361,7 @@ const CAR_ROSTER = [
     number: '22',
     carType: 'sedan',
     gridOrder: 22,
-    popularity: 17,
+    popularity: 19,
     gridLabel: 'Mazda 6 (GJ/GL)',
     yearMake: '2013-2023 MAZDA',
     shortTitle: 'MAZDA 6 WAGON (GJ/GL)',
@@ -3458,7 +3458,7 @@ const CAR_ROSTER = [
     number: '23',
     carType: 'hatchback',
     gridOrder: 23,
-    popularity: 19,
+    popularity: 22,
     gridLabel: 'Kia Cee’d (JD)',
     yearMake: '2012-2018 KIA',
     shortTitle: 'CEE’D (JD)',
@@ -3619,7 +3619,7 @@ const CAR_ROSTER = [
     number: '24',
     carType: 'hatchback',
     gridOrder: 24,
-    popularity: 14,
+    popularity: 16,
     gridLabel: 'Renault Mégane IV (BFB)',
     yearMake: '2016-2024 RENAULT',
     shortTitle: 'MÉGANE IV',
@@ -4098,7 +4098,7 @@ const CAR_ROSTER = [
     number: '26',
     carType: 'subcompact',
     gridOrder: 26,
-    popularity: 29,
+    popularity: 33,
     gridLabel: 'Honda Jazz (GD)',
     yearMake: '2001-2008 HONDA',
     shortTitle: 'JAZZ (GD)',
@@ -4147,7 +4147,7 @@ const CAR_ROSTER = [
     number: '27',
     carType: 'hot-hatch',
     gridOrder: 27,
-    popularity: 26,
+    popularity: 29,
     gridLabel: 'Ford Focus RS (DYB)',
     yearMake: '2016-2018 FORD',
     shortTitle: 'FOCUS RS (Mk3)',
@@ -4565,7 +4565,7 @@ const CAR_ROSTER = [
     number: '29',
     carType: 'coupe',
     gridOrder: 29,
-    popularity: 12,
+    popularity: 14,
     gridLabel: 'BMW M3 (E92)',
     yearMake: '2007-2013 BMW',
     shortTitle: 'M3 (E92)',
@@ -4608,6 +4608,378 @@ const CAR_ROSTER = [
         subStats: { powertrainDurability: { score: 6.4 }, transmissionDriveline: { score: 8.5 }, buildQualityRust: { score: 8.2 }, electronicsReliability: { score: 6.4 }, rideNoiseComfort: { score: 3.8 }, interiorQualityFeatures: { score: 6.8 }, visibilityManeuverability: { score: 5.5 }, safetyProtection: { score: 8.2 }, passengerSpaceErgonomics: { score: 2.5 }, interiorBootSpace: { score: 4.5 }, payloadTowing: { score: 2.4 }, accelerationOvertaking: { score: 10.0 }, midRangeTorquePassing: { score: 9.3 }, handlingAgility: { score: 9.9 }, brakingPerformance: { score: 8.9 }, efficiencyFuel: { score: 2.5 }, taxInsuranceNorm: { score: 2.5 }, maintenanceRepairCosts: { score: 6.0 }, depreciationResale: { score: 9.3 } }
       }
     ]
+  },
+  {
+    id: 'kia-optima-jf',
+    number: '30',
+    carType: 'sedan',
+    gridOrder: 30,
+    popularity: 30,
+    gridLabel: 'Kia Optima (JF)',
+    yearMake: '2015-2020 KIA',
+    shortTitle: 'OPTIMA (JF)',
+    fullName: '2015-2020 Kia Optima (JF)',
+    drivetrain: 'FWD',
+    image: 'assets/kia-optima-jf.webp',
+    defaultEngineId: '1.7-crdi-141',
+    _hydrated: false,
+    engines: [
+      {
+        id: '1.7-crdi-141',
+        isDefault: true,
+        fuelType: 'diesel',
+        hp: 141,
+        drivetrain: 'FWD',
+        engineBadge: '1.7L CRDi • 141 HP',
+        engineSubLabel: {
+          en: '1.7L U2 Diesel (11/2015–06/2018) • 6-MT • 340 Nm',
+          de: '1.7L U2-Diesel (11/2015–06/2018) • 6-Gang • 340 Nm',
+          ru: '1.7L U2 Дизель (11/2015–06/2018) • 6-МКПП • 340 Н·м'
+        },
+        estUsedPrice: '€12,800',
+        gearboxSearch: 'manual 6-speed manual 6-mt m6gf2 · 6-speed manual + dmf automatic 7-speed dry dct 7-dct d7uf1 · dry dual-clutch automatic',
+        subStats: { powertrainDurability: { score: 7.9 }, transmissionDriveline: { score: 7.7 }, buildQualityRust: { score: 7.5 }, electronicsReliability: { score: 7.6 }, rideNoiseComfort: { score: 7.6 }, interiorQualityFeatures: { score: 7.4 }, visibilityManeuverability: { score: 6.3 }, safetyProtection: { score: 7.9 }, passengerSpaceErgonomics: { score: 8.6 }, interiorBootSpace: { score: 8.7 }, payloadTowing: { score: 7.7 }, accelerationOvertaking: { score: 6.0 }, midRangeTorquePassing: { score: 8.2 }, handlingAgility: { score: 6.7 }, brakingPerformance: { score: 7.6 }, efficiencyFuel: { score: 7.9 }, taxInsuranceNorm: { score: 6.4 }, maintenanceRepairCosts: { score: 7.7 }, depreciationResale: { score: 7.1 } }
+      },
+      {
+        id: '1.6-crdi-136',
+        isDefault: false,
+        fuelType: 'diesel',
+        hp: 136,
+        drivetrain: 'FWD',
+        engineBadge: '1.6L CRDi • 136 HP',
+        engineSubLabel: {
+          en: '1.6L Smartstream U3 (07/2018–06/2020) • 6-MT • 320 Nm',
+          de: '1.6L Smartstream U3 (07/2018–06/2020) • 6-Gang • 320 Nm',
+          ru: '1.6L Smartstream U3 (07/2018–06/2020) • 6-МКПП • 320 Н·м'
+        },
+        estUsedPrice: '€15,400',
+        gearboxSearch: 'manual 6-speed manual 6-mt m6gf2 · 6-speed manual + dmf automatic 7-speed dry dct 7-dct d7uf1 · dry dual-clutch automatic',
+        subStats: { powertrainDurability: { score: 7.4 }, transmissionDriveline: { score: 7.7 }, buildQualityRust: { score: 7.6 }, electronicsReliability: { score: 7.4 }, rideNoiseComfort: { score: 7.8 }, interiorQualityFeatures: { score: 7.5 }, visibilityManeuverability: { score: 6.3 }, safetyProtection: { score: 8.1 }, passengerSpaceErgonomics: { score: 8.6 }, interiorBootSpace: { score: 8.7 }, payloadTowing: { score: 7.7 }, accelerationOvertaking: { score: 5.4 }, midRangeTorquePassing: { score: 7.9 }, handlingAgility: { score: 6.7 }, brakingPerformance: { score: 7.6 }, efficiencyFuel: { score: 8.1 }, taxInsuranceNorm: { score: 6.9 }, maintenanceRepairCosts: { score: 7.2 }, depreciationResale: { score: 7.3 } }
+      },
+      {
+        id: '2.0-cvvl-163',
+        isDefault: false,
+        fuelType: 'petrol',
+        hp: 163,
+        drivetrain: 'FWD',
+        engineBadge: '2.0L CVVL • 163 HP',
+        engineSubLabel: {
+          en: '2.0L Nu Naturally Aspirated (09/2016–06/2018) • 6-MT • 196 Nm',
+          de: '2.0L Nu Sauger (09/2016–06/2018) • 6-Gang • 196 Nm',
+          ru: '2.0L Nu Атмосферник (09/2016–06/2018) • 6-МКПП • 196 Н·м'
+        },
+        estUsedPrice: '€13,200',
+        gearboxSearch: 'manual 6-speed manual 6-mt m6cf3-1 · single-clutch manual automatic 6-speed torque auto 6-at a6mf1 · hydraulic torque converter',
+        subStats: { powertrainDurability: { score: 7.8 }, transmissionDriveline: { score: 7.9 }, buildQualityRust: { score: 7.5 }, electronicsReliability: { score: 7.8 }, rideNoiseComfort: { score: 7.5 }, interiorQualityFeatures: { score: 7.4 }, visibilityManeuverability: { score: 6.3 }, safetyProtection: { score: 7.9 }, passengerSpaceErgonomics: { score: 8.6 }, interiorBootSpace: { score: 8.7 }, payloadTowing: { score: 7.7 }, accelerationOvertaking: { score: 6.6 }, midRangeTorquePassing: { score: 5.1 }, handlingAgility: { score: 6.8 }, brakingPerformance: { score: 7.6 }, efficiencyFuel: { score: 5.7 }, taxInsuranceNorm: { score: 6.8 }, maintenanceRepairCosts: { score: 8.1 }, depreciationResale: { score: 7.3 } }
+      },
+      {
+        id: '1.6-tgdi-180',
+        isDefault: false,
+        fuelType: 'petrol',
+        hp: 180,
+        drivetrain: 'FWD',
+        engineBadge: '1.6L T-GDI • 180 HP',
+        engineSubLabel: {
+          en: '1.6L Gamma Turbo (07/2018–06/2020) • 7-DCT • 265 Nm',
+          de: '1.6L Gamma Turbo (07/2018–06/2020) • 7-DCT • 265 Nm',
+          ru: '1.6L Gamma Турбо (07/2018–06/2020) • 7-DCT • 265 Н·м'
+        },
+        estUsedPrice: '€16,800',
+        gearboxSearch: 'automatic 7-speed dry dct 7-dct d7uf1 · dry dual-clutch automatic',
+        subStats: { powertrainDurability: { score: 7.3 }, transmissionDriveline: { score: 6.4 }, buildQualityRust: { score: 7.6 }, electronicsReliability: { score: 7.4 }, rideNoiseComfort: { score: 7.7 }, interiorQualityFeatures: { score: 7.5 }, visibilityManeuverability: { score: 6.3 }, safetyProtection: { score: 8.1 }, passengerSpaceErgonomics: { score: 8.6 }, interiorBootSpace: { score: 8.7 }, payloadTowing: { score: 7.7 }, accelerationOvertaking: { score: 7.1 }, midRangeTorquePassing: { score: 7.0 }, handlingAgility: { score: 7.0 }, brakingPerformance: { score: 7.6 }, efficiencyFuel: { score: 5.9 }, taxInsuranceNorm: { score: 6.7 }, maintenanceRepairCosts: { score: 6.9 }, depreciationResale: { score: 7.4 } }
+      },
+      {
+        id: '2.0-gdi-phev-205',
+        isDefault: false,
+        fuelType: 'hybrid',
+        hp: 205,
+        drivetrain: 'FWD',
+        engineBadge: '2.0L GDI PHEV • 205 HP',
+        engineSubLabel: {
+          en: '2.0L Plug-In Hybrid (09/2016–06/2020) • 6-AT • 375 Nm',
+          de: '2.0L Plug-in-Hybrid (09/2016–06/2020) • 6-AT • 375 Nm',
+          ru: '2.0L Плагин-гибрид (09/2016–06/2020) • 6-АКПП • 375 Н·м'
+        },
+        estUsedPrice: '€16,500',
+        gearboxSearch: 'automatic 6-speed hybrid auto 6-at a6mf2h · hybrid auto w/ e-motor',
+        subStats: { powertrainDurability: { score: 7.6 }, transmissionDriveline: { score: 7.9 }, buildQualityRust: { score: 7.5 }, electronicsReliability: { score: 7.2 }, rideNoiseComfort: { score: 8.1 }, interiorQualityFeatures: { score: 7.6 }, visibilityManeuverability: { score: 6.3 }, safetyProtection: { score: 8.0 }, passengerSpaceErgonomics: { score: 8.5 }, interiorBootSpace: { score: 7.4 }, payloadTowing: { score: 7.7 }, accelerationOvertaking: { score: 6.2 }, midRangeTorquePassing: { score: 9.1 }, handlingAgility: { score: 6.2 }, brakingPerformance: { score: 7.6 }, efficiencyFuel: { score: 9.1 }, taxInsuranceNorm: { score: 8.1 }, maintenanceRepairCosts: { score: 7.3 }, depreciationResale: { score: 6.9 } }
+      }
+    ]
+  },
+  {
+    id: 'mitsubishi-asx-ga0',
+    number: '31',
+    carType: 'suv',
+    gridOrder: 31,
+    popularity: 21,
+    gridLabel: 'Mitsubishi ASX (GA0)',
+    yearMake: '2010-2021 MITSUBISHI',
+    shortTitle: 'ASX (GA0)',
+    fullName: '2010-2021 Mitsubishi ASX (GA0)',
+    drivetrain: 'FWD',
+    image: 'assets/mitsubishi-asx-ga0.webp',
+    defaultEngineId: '1.6-mivec-117',
+    _hydrated: false,
+    engines: [
+      {
+        id: '1.6-mivec-117',
+        isDefault: true,
+        fuelType: 'petrol',
+        hp: 117,
+        drivetrain: 'FWD',
+        engineBadge: '1.6L MIVEC • 117 HP',
+        engineSubLabel: {
+          en: '1.6L 4A92 Naturally Aspirated (06/2010–08/2019) • 5-MT • 154 Nm',
+          de: '1.6L 4A92 Sauger (06/2010–08/2019) • 5-Gang • 154 Nm',
+          ru: '1.6L 4A92 Атмосферник (06/2010–08/2019) • 5-МКПП • 154 Н·м'
+        },
+        estUsedPrice: '€11,800',
+        gearboxSearch: 'manual 5-speed manual 5-mt f5m41 · 5-speed manual',
+        subStats: { powertrainDurability: { score: 8.8 }, transmissionDriveline: { score: 8.3 }, buildQualityRust: { score: 6.2 }, electronicsReliability: { score: 8.4 }, rideNoiseComfort: { score: 6.4 }, interiorQualityFeatures: { score: 5.9 }, visibilityManeuverability: { score: 7.4 }, safetyProtection: { score: 7.4 }, passengerSpaceErgonomics: { score: 7.3 }, interiorBootSpace: { score: 6.6 }, payloadTowing: { score: 7.0 }, accelerationOvertaking: { score: 4.9 }, midRangeTorquePassing: { score: 4.6 }, handlingAgility: { score: 6.3 }, brakingPerformance: { score: 7.1 }, efficiencyFuel: { score: 6.9 }, taxInsuranceNorm: { score: 7.8 }, maintenanceRepairCosts: { score: 8.9 }, depreciationResale: { score: 9.2 } }
+      },
+      {
+        id: '2.0-mivec-150',
+        isDefault: false,
+        fuelType: 'petrol',
+        hp: 150,
+        drivetrain: 'FWD',
+        engineBadge: '2.0L MIVEC • 150 HP',
+        engineSubLabel: {
+          en: '2.0L 4J11 Naturally Aspirated (09/2019–05/2021) • 5-MT • 195 Nm',
+          de: '2.0L 4J11 Sauger (09/2019–05/2021) • 5-Gang • 195 Nm',
+          ru: '2.0L 4J11 Атмосферник (09/2019–05/2021) • 5-МКПП • 195 Н·м'
+        },
+        estUsedPrice: '€16,400',
+        gearboxSearch: 'manual 5-speed manual 5-mt f5m41 · 5-speed manual automatic invecs-iii cvt jatco jf016e · belt cvt',
+        subStats: { powertrainDurability: { score: 8.7 }, transmissionDriveline: { score: 8.3 }, buildQualityRust: { score: 6.6 }, electronicsReliability: { score: 8.3 }, rideNoiseComfort: { score: 6.6 }, interiorQualityFeatures: { score: 6.2 }, visibilityManeuverability: { score: 7.4 }, safetyProtection: { score: 7.6 }, passengerSpaceErgonomics: { score: 7.3 }, interiorBootSpace: { score: 6.6 }, payloadTowing: { score: 6.9 }, accelerationOvertaking: { score: 5.8 }, midRangeTorquePassing: { score: 5.0 }, handlingAgility: { score: 6.4 }, brakingPerformance: { score: 7.1 }, efficiencyFuel: { score: 5.8 }, taxInsuranceNorm: { score: 7.1 }, maintenanceRepairCosts: { score: 8.9 }, depreciationResale: { score: 9.2 } }
+      },
+      {
+        id: '1.6-did-114',
+        isDefault: false,
+        fuelType: 'diesel',
+        hp: 114,
+        drivetrain: 'FWD',
+        engineBadge: '1.6L DI-D • 114 HP',
+        engineSubLabel: {
+          en: '1.6L PSA DV6C Diesel (07/2015–08/2018) • 6-MT • 270 Nm',
+          de: '1.6L PSA DV6C-Diesel (07/2015–08/2018) • 6-Gang • 270 Nm',
+          ru: '1.6L PSA DV6C Дизель (07/2015–08/2018) • 6-МКПП • 270 Н·м'
+        },
+        estUsedPrice: '€11,200',
+        gearboxSearch: 'manual 6-speed manual 6-mt w6mba · 6-speed manual + dmf',
+        subStats: { powertrainDurability: { score: 7.7 }, transmissionDriveline: { score: 7.7 }, buildQualityRust: { score: 6.3 }, electronicsReliability: { score: 7.9 }, rideNoiseComfort: { score: 6.6 }, interiorQualityFeatures: { score: 6.0 }, visibilityManeuverability: { score: 7.4 }, safetyProtection: { score: 7.4 }, passengerSpaceErgonomics: { score: 7.3 }, interiorBootSpace: { score: 6.6 }, payloadTowing: { score: 7.3 }, accelerationOvertaking: { score: 5.2 }, midRangeTorquePassing: { score: 7.1 }, handlingAgility: { score: 6.3 }, brakingPerformance: { score: 7.1 }, efficiencyFuel: { score: 8.2 }, taxInsuranceNorm: { score: 6.7 }, maintenanceRepairCosts: { score: 7.6 }, depreciationResale: { score: 8.8 } }
+      },
+      {
+        id: '1.8-did-150',
+        isDefault: false,
+        fuelType: 'diesel',
+        hp: 150,
+        drivetrain: 'AWD',
+        engineBadge: '1.8L DI-D 4WD • 150 HP',
+        engineSubLabel: {
+          en: '1.8L 4N13 MIVEC Diesel (06/2010–06/2015) • 6-MT • 300 Nm',
+          de: '1.8L 4N13 MIVEC-Diesel (06/2010–06/2015) • 6-Gang • 300 Nm',
+          ru: '1.8L 4N13 MIVEC Дизель (06/2010–06/2015) • 6-МКПП • 300 Н·м'
+        },
+        estUsedPrice: '€8,900',
+        gearboxSearch: 'manual 6-speed manual 6-mt w6mba · 6-speed manual + dmf',
+        subStats: { powertrainDurability: { score: 7.2 }, transmissionDriveline: { score: 7.6 }, buildQualityRust: { score: 5.8 }, electronicsReliability: { score: 7.6 }, rideNoiseComfort: { score: 6.2 }, interiorQualityFeatures: { score: 5.6 }, visibilityManeuverability: { score: 7.4 }, safetyProtection: { score: 7.4 }, passengerSpaceErgonomics: { score: 7.3 }, interiorBootSpace: { score: 6.6 }, payloadTowing: { score: 7.3 }, accelerationOvertaking: { score: 6.1 }, midRangeTorquePassing: { score: 7.6 }, handlingAgility: { score: 6.6 }, brakingPerformance: { score: 7.1 }, efficiencyFuel: { score: 7.5 }, taxInsuranceNorm: { score: 5.9 }, maintenanceRepairCosts: { score: 7.1 }, depreciationResale: { score: 8.2 } }
+      },
+      {
+        id: '2.2-did-150-awd',
+        isDefault: false,
+        fuelType: 'diesel',
+        hp: 150,
+        drivetrain: 'AWD',
+        engineBadge: '2.2L DI-D 4WD • 150 HP',
+        engineSubLabel: {
+          en: '2.2L 4N14 MIVEC Diesel (05/2013–08/2018) • 6-AT • 360 Nm',
+          de: '2.2L 4N14 MIVEC-Diesel (05/2013–08/2018) • 6-AT • 360 Nm',
+          ru: '2.2L 4N14 MIVEC Дизель (05/2013–08/2018) • 6-АКПП • 360 Н·м'
+        },
+        estUsedPrice: '€13,400',
+        gearboxSearch: 'automatic 6-speed torque auto 6-at jatco jf613e · hydraulic torque auto',
+        subStats: { powertrainDurability: { score: 7.7 }, transmissionDriveline: { score: 8.1 }, buildQualityRust: { score: 6.2 }, electronicsReliability: { score: 7.7 }, rideNoiseComfort: { score: 6.6 }, interiorQualityFeatures: { score: 6.2 }, visibilityManeuverability: { score: 7.4 }, safetyProtection: { score: 7.5 }, passengerSpaceErgonomics: { score: 7.3 }, interiorBootSpace: { score: 6.6 }, payloadTowing: { score: 7.3 }, accelerationOvertaking: { score: 5.5 }, midRangeTorquePassing: { score: 8.6 }, handlingAgility: { score: 6.4 }, brakingPerformance: { score: 7.1 }, efficiencyFuel: { score: 6.9 }, taxInsuranceNorm: { score: 5.3 }, maintenanceRepairCosts: { score: 7.4 }, depreciationResale: { score: 8.6 } }
+      }
+    ]
+  },
+  {
+    id: 'hyundai-i30-pd',
+    number: '32',
+    carType: 'hatchback',
+    gridOrder: 32,
+    popularity: 9,
+    gridLabel: 'Hyundai i30 (PD)',
+    yearMake: '2017-2024 HYUNDAI',
+    shortTitle: 'i30 (PD)',
+    fullName: '2017-2024 Hyundai i30 (PD)',
+    drivetrain: 'FWD',
+    image: 'assets/hyundai-i30-pd.webp',
+    defaultEngineId: '1.4-tgdi-140',
+    _hydrated: false,
+    engines: [
+      {
+        id: '1.4-tgdi-140',
+        isDefault: true,
+        fuelType: 'petrol',
+        hp: 140,
+        drivetrain: 'FWD',
+        engineBadge: '1.4L T-GDI • 140 HP',
+        engineSubLabel: {
+          en: '1.4L Kappa Turbo (01/2017–05/2020) • 6-MT • 242 Nm',
+          de: '1.4L Kappa Turbo (01/2017–05/2020) • 6-Gang • 242 Nm',
+          ru: '1.4L Kappa Турбо (01/2017–05/2020) • 6-МКПП • 242 Н·м'
+        },
+        estUsedPrice: '€13,900',
+        gearboxSearch: 'manual 6-speed manual 6-mt m6cf3-1 · 6-speed manual + dmf automatic 7-speed dry dct 7-dct d7uf1 · dry dual-clutch automatic',
+        subStats: { powertrainDurability: { score: 8.0 }, transmissionDriveline: { score: 7.7 }, buildQualityRust: { score: 7.6 }, electronicsReliability: { score: 7.7 }, rideNoiseComfort: { score: 7.6 }, interiorQualityFeatures: { score: 7.5 }, visibilityManeuverability: { score: 7.4 }, safetyProtection: { score: 8.1 }, passengerSpaceErgonomics: { score: 7.4 }, interiorBootSpace: { score: 6.7 }, payloadTowing: { score: 7.2 }, accelerationOvertaking: { score: 6.9 }, midRangeTorquePassing: { score: 6.6 }, handlingAgility: { score: 7.3 }, brakingPerformance: { score: 8.1 }, efficiencyFuel: { score: 6.9 }, taxInsuranceNorm: { score: 7.4 }, maintenanceRepairCosts: { score: 7.8 }, depreciationResale: { score: 9.2 } }
+      },
+      {
+        id: '1.5-dpi-110',
+        isDefault: false,
+        fuelType: 'petrol',
+        hp: 110,
+        drivetrain: 'FWD',
+        engineBadge: '1.5L DPI • 110 HP',
+        engineSubLabel: {
+          en: '1.5L Smartstream DPI (06/2020–04/2024) • 6-MT • 144 Nm',
+          de: '1.5L Smartstream DPI (06/2020–04/2024) • 6-Gang • 144 Nm',
+          ru: '1.5L Smartstream DPI (06/2020–04/2024) • 6-МКПП • 144 Н·м'
+        },
+        estUsedPrice: '€15,200',
+        gearboxSearch: 'manual 6-speed manual 6-mt m6cf1 · single-clutch manual',
+        subStats: { powertrainDurability: { score: 8.9 }, transmissionDriveline: { score: 8.2 }, buildQualityRust: { score: 7.7 }, electronicsReliability: { score: 8.3 }, rideNoiseComfort: { score: 7.6 }, interiorQualityFeatures: { score: 7.6 }, visibilityManeuverability: { score: 7.4 }, safetyProtection: { score: 8.2 }, passengerSpaceErgonomics: { score: 7.4 }, interiorBootSpace: { score: 6.7 }, payloadTowing: { score: 6.8 }, accelerationOvertaking: { score: 4.5 }, midRangeTorquePassing: { score: 4.4 }, handlingAgility: { score: 7.1 }, brakingPerformance: { score: 8.1 }, efficiencyFuel: { score: 7.2 }, taxInsuranceNorm: { score: 7.9 }, maintenanceRepairCosts: { score: 9.0 }, depreciationResale: { score: 9.2 } }
+      },
+      {
+        id: '1.0-tgdi-120',
+        isDefault: false,
+        fuelType: 'petrol',
+        hp: 120,
+        drivetrain: 'FWD',
+        engineBadge: '1.0L T-GDI • 120 HP',
+        engineSubLabel: {
+          en: '1.0L 3-Cyl Turbo (01/2017–04/2024) • 6-MT • 172 Nm',
+          de: '1.0L 3-Zyl. Turbo (01/2017–04/2024) • 6-Gang • 172 Nm',
+          ru: '1.0L 3-цил. Турбо (01/2017–04/2024) • 6-МКПП • 172 Н·м'
+        },
+        estUsedPrice: '€14,600',
+        gearboxSearch: 'manual 6-speed manual 6-mt m6cf1 · single-clutch manual automatic 7-speed dry dct 7-dct d7uf1 · dry dual-clutch automatic',
+        subStats: { powertrainDurability: { score: 7.7 }, transmissionDriveline: { score: 7.9 }, buildQualityRust: { score: 7.6 }, electronicsReliability: { score: 7.8 }, rideNoiseComfort: { score: 7.3 }, interiorQualityFeatures: { score: 7.5 }, visibilityManeuverability: { score: 7.4 }, safetyProtection: { score: 8.1 }, passengerSpaceErgonomics: { score: 7.4 }, interiorBootSpace: { score: 6.7 }, payloadTowing: { score: 6.8 }, accelerationOvertaking: { score: 5.5 }, midRangeTorquePassing: { score: 5.5 }, handlingAgility: { score: 7.2 }, brakingPerformance: { score: 8.1 }, efficiencyFuel: { score: 7.4 }, taxInsuranceNorm: { score: 8.0 }, maintenanceRepairCosts: { score: 8.0 }, depreciationResale: { score: 9.2 } }
+      },
+      {
+        id: '1.5-tgdi-160',
+        isDefault: false,
+        fuelType: 'petrol',
+        hp: 160,
+        drivetrain: 'FWD',
+        engineBadge: '1.5L T-GDI 48V • 160 HP',
+        engineSubLabel: {
+          en: '1.5L Smartstream 48V (06/2020–04/2024) • 6-iMT • 253 Nm',
+          de: '1.5L Smartstream 48V (06/2020–04/2024) • 6-iMT • 253 Nm',
+          ru: '1.5L Smartstream 48V (06/2020–04/2024) • 6-iMT • 253 Н·м'
+        },
+        estUsedPrice: '€18,900',
+        gearboxSearch: 'manual 6-speed imt manual 6-imt m6cf4 · clutch-by-wire imt automatic 7-speed dry dct 7-dct d7uf1 · dry dual-clutch automatic',
+        subStats: { powertrainDurability: { score: 7.6 }, transmissionDriveline: { score: 7.4 }, buildQualityRust: { score: 7.7 }, electronicsReliability: { score: 7.3 }, rideNoiseComfort: { score: 7.7 }, interiorQualityFeatures: { score: 7.7 }, visibilityManeuverability: { score: 7.4 }, safetyProtection: { score: 8.2 }, passengerSpaceErgonomics: { score: 7.4 }, interiorBootSpace: { score: 6.4 }, payloadTowing: { score: 7.2 }, accelerationOvertaking: { score: 7.3 }, midRangeTorquePassing: { score: 6.8 }, handlingAgility: { score: 7.4 }, brakingPerformance: { score: 8.1 }, efficiencyFuel: { score: 7.1 }, taxInsuranceNorm: { score: 7.3 }, maintenanceRepairCosts: { score: 7.2 }, depreciationResale: { score: 9.2 } }
+      },
+      {
+        id: '1.6-crdi-115',
+        isDefault: false,
+        fuelType: 'diesel',
+        hp: 115,
+        drivetrain: 'FWD',
+        engineBadge: '1.6L CRDi • 115 HP',
+        engineSubLabel: {
+          en: '1.6L Smartstream U3 (06/2018–05/2023) • 6-MT • 280 Nm',
+          de: '1.6L Smartstream U3 (06/2018–05/2023) • 6-Gang • 280 Nm',
+          ru: '1.6L Smartstream U3 (06/2018–05/2023) • 6-МКПП • 280 Н·м'
+        },
+        estUsedPrice: '€13,800',
+        gearboxSearch: 'manual 6-speed manual 6-mt m6cf3-1 · 6-speed manual + dmf automatic 7-speed dry dct 7-dct d7uf1 · dry dual-clutch automatic',
+        subStats: { powertrainDurability: { score: 7.4 }, transmissionDriveline: { score: 7.7 }, buildQualityRust: { score: 7.6 }, electronicsReliability: { score: 7.4 }, rideNoiseComfort: { score: 7.7 }, interiorQualityFeatures: { score: 7.5 }, visibilityManeuverability: { score: 7.4 }, safetyProtection: { score: 8.1 }, passengerSpaceErgonomics: { score: 7.4 }, interiorBootSpace: { score: 6.7 }, payloadTowing: { score: 7.5 }, accelerationOvertaking: { score: 5.5 }, midRangeTorquePassing: { score: 7.2 }, handlingAgility: { score: 7.1 }, brakingPerformance: { score: 8.1 }, efficiencyFuel: { score: 8.6 }, taxInsuranceNorm: { score: 6.9 }, maintenanceRepairCosts: { score: 7.2 }, depreciationResale: { score: 9.1 } }
+      },
+      {
+        id: '1.6-crdi-136',
+        isDefault: false,
+        fuelType: 'diesel',
+        hp: 136,
+        drivetrain: 'FWD',
+        engineBadge: '1.6L CRDi 48V • 136 HP',
+        engineSubLabel: {
+          en: '1.6L Smartstream 48V (06/2020–05/2023) • 6-iMT • 320 Nm',
+          de: '1.6L Smartstream 48V (06/2020–05/2023) • 6-iMT • 320 Nm',
+          ru: '1.6L Smartstream 48V (06/2020–05/2023) • 6-iMT • 320 Н·м'
+        },
+        estUsedPrice: '€16,900',
+        gearboxSearch: 'manual 6-speed imt manual 6-imt m6cf4 · clutch-by-wire imt automatic 7-speed dry dct 7-dct d7uf1 · dry dual-clutch automatic',
+        subStats: { powertrainDurability: { score: 7.2 }, transmissionDriveline: { score: 7.4 }, buildQualityRust: { score: 7.7 }, electronicsReliability: { score: 7.1 }, rideNoiseComfort: { score: 7.8 }, interiorQualityFeatures: { score: 7.7 }, visibilityManeuverability: { score: 7.4 }, safetyProtection: { score: 8.2 }, passengerSpaceErgonomics: { score: 7.4 }, interiorBootSpace: { score: 6.4 }, payloadTowing: { score: 7.5 }, accelerationOvertaking: { score: 6.2 }, midRangeTorquePassing: { score: 7.9 }, handlingAgility: { score: 7.2 }, brakingPerformance: { score: 8.1 }, efficiencyFuel: { score: 8.7 }, taxInsuranceNorm: { score: 7.0 }, maintenanceRepairCosts: { score: 6.6 }, depreciationResale: { score: 9.2 } }
+      }
+    ]
+  },
+  {
+    id: 'hyundai-i30-n-pd',
+    number: '33',
+    carType: 'hot-hatch',
+    gridOrder: 33,
+    popularity: 13,
+    gridLabel: 'Hyundai i30 N (PD)',
+    yearMake: '2017-2024 HYUNDAI',
+    shortTitle: 'i30 N (PD)',
+    fullName: '2017-2024 Hyundai i30 N (PD)',
+    drivetrain: 'FWD',
+    image: 'assets/hyundai-i30-n-pd.webp',
+    defaultEngineId: '2.0-tgdi-280',
+    _hydrated: false,
+    engines: [
+      {
+        id: '2.0-tgdi-280',
+        isDefault: true,
+        fuelType: 'petrol',
+        hp: 280,
+        drivetrain: 'FWD',
+        engineBadge: '2.0L T-GDI Perf. FL • 280 HP',
+        engineSubLabel: {
+          en: '2.0L Theta II Facelift (04/2021–02/2024) • 6-MT • 392 Nm',
+          de: '2.0L Theta II Facelift (04/2021–02/2024) • 6-Gang • 392 Nm',
+          ru: '2.0L Theta II Рестайлинг (04/2021–02/2024) • 6-МКПП • 392 Н·м'
+        },
+        estUsedPrice: '€31,500',
+        gearboxSearch: 'manual 6-speed n manual 6-mt m6gf2-n · reinforced 6-mt + rev-match automatic 8-speed wet n dct 8-dct d8f48w · wet dual-clutch n dct',
+        subStats: { powertrainDurability: { score: 7.8 }, transmissionDriveline: { score: 8.2 }, buildQualityRust: { score: 7.7 }, electronicsReliability: { score: 7.8 }, rideNoiseComfort: { score: 6.1 }, interiorQualityFeatures: { score: 7.8 }, visibilityManeuverability: { score: 6.5 }, safetyProtection: { score: 8.2 }, passengerSpaceErgonomics: { score: 7.4 }, interiorBootSpace: { score: 6.6 }, payloadTowing: { score: 3.1 }, accelerationOvertaking: { score: 9.4 }, midRangeTorquePassing: { score: 8.8 }, handlingAgility: { score: 9.1 }, brakingPerformance: { score: 9.4 }, efficiencyFuel: { score: 4.3 }, taxInsuranceNorm: { score: 4.4 }, maintenanceRepairCosts: { score: 7.0 }, depreciationResale: { score: 9.6 } }
+      },
+      {
+        id: '2.0-tgdi-275',
+        isDefault: false,
+        fuelType: 'petrol',
+        hp: 275,
+        drivetrain: 'FWD',
+        engineBadge: '2.0L T-GDI Perf. • 275 HP',
+        engineSubLabel: {
+          en: '2.0L Theta II Perf. (10/2017–03/2021) • 6-MT • 353 Nm',
+          de: '2.0L Theta II Perf. (10/2017–03/2021) • 6-Gang • 353 Nm',
+          ru: '2.0L Theta II Perf. (10/2017–03/2021) • 6-МКПП • 353 Н·м'
+        },
+        estUsedPrice: '€24,800',
+        gearboxSearch: 'manual 6-speed n manual 6-mt m6gf2-n · reinforced 6-mt + rev-match',
+        subStats: { powertrainDurability: { score: 7.6 }, transmissionDriveline: { score: 7.7 }, buildQualityRust: { score: 7.6 }, electronicsReliability: { score: 7.8 }, rideNoiseComfort: { score: 6.0 }, interiorQualityFeatures: { score: 7.5 }, visibilityManeuverability: { score: 6.5 }, safetyProtection: { score: 8.1 }, passengerSpaceErgonomics: { score: 7.4 }, interiorBootSpace: { score: 6.6 }, payloadTowing: { score: 3.1 }, accelerationOvertaking: { score: 9.2 }, midRangeTorquePassing: { score: 8.4 }, handlingAgility: { score: 9.0 }, brakingPerformance: { score: 9.4 }, efficiencyFuel: { score: 4.2 }, taxInsuranceNorm: { score: 4.5 }, maintenanceRepairCosts: { score: 6.8 }, depreciationResale: { score: 9.6 } }
+      },
+      {
+        id: '2.0-tgdi-250',
+        isDefault: false,
+        fuelType: 'petrol',
+        hp: 250,
+        drivetrain: 'FWD',
+        engineBadge: '2.0L T-GDI Base • 250 HP',
+        engineSubLabel: {
+          en: '2.0L Theta II Base (10/2017–02/2024) • 6-MT • 353 Nm',
+          de: '2.0L Theta II Basis (10/2017–02/2024) • 6-Gang • 353 Nm',
+          ru: '2.0L Theta II База (10/2017–02/2024) • 6-МКПП • 353 Н·м'
+        },
+        estUsedPrice: '€22,400',
+        gearboxSearch: 'manual 6-speed n manual 6-mt m6gf2-n · reinforced 6-mt + rev-match',
+        subStats: { powertrainDurability: { score: 7.7 }, transmissionDriveline: { score: 7.7 }, buildQualityRust: { score: 7.6 }, electronicsReliability: { score: 7.8 }, rideNoiseComfort: { score: 6.5 }, interiorQualityFeatures: { score: 7.4 }, visibilityManeuverability: { score: 6.7 }, safetyProtection: { score: 8.1 }, passengerSpaceErgonomics: { score: 7.4 }, interiorBootSpace: { score: 6.7 }, payloadTowing: { score: 3.1 }, accelerationOvertaking: { score: 9.0 }, midRangeTorquePassing: { score: 8.4 }, handlingAgility: { score: 8.3 }, brakingPerformance: { score: 9.4 }, efficiencyFuel: { score: 4.5 }, taxInsuranceNorm: { score: 4.8 }, maintenanceRepairCosts: { score: 7.2 }, depreciationResale: { score: 9.6 } }
+      }
+    ]
   }
 ];
 
@@ -4640,7 +5012,11 @@ const CAR_AVAILABLE_ANGLES = {
   'honda-jazz-gd': ['front', 'frontSide', 'side', 'sideRear', 'rear'],
   'ford-focus-rs-dyb': ['front', 'frontSide', 'side', 'sideRear', 'rear'],
   'bmw-3-series-e90': ['front', 'frontSide', 'side', 'sideRear', 'rear'],
-  'bmw-m3-e92': ['front', 'frontSide', 'side', 'sideRear', 'rear']
+  'bmw-m3-e92': ['front', 'frontSide', 'side', 'sideRear', 'rear'],
+  'kia-optima-jf': ['front', 'frontSide', 'side', 'sideRear', 'rear'],
+  'mitsubishi-asx-ga0': ['front', 'frontSide', 'side', 'sideRear', 'rear'],
+  'hyundai-i30-pd': ['front', 'frontSide', 'side', 'sideRear', 'rear'],
+  'hyundai-i30-n-pd': ['front', 'frontSide', 'side', 'sideRear', 'rear']
 };
 
 const CAR_MIRRORED_ANGLES = {
@@ -4791,7 +5167,26 @@ const ENGINE_DATE_FALLBACKS = {
   'bmw-3-series-e90:330d-n57-245': '09/2008–12/2011',
   'bmw-3-series-e90:335d-m57-286': '09/2006–12/2011',
   'bmw-m3-e92:4.0-v8-s65': '09/2007–07/2013',
-  'bmw-m3-e92:4.4-v8-gts': '07/2010–12/2010'
+  'bmw-m3-e92:4.4-v8-gts': '07/2010–12/2010',
+  'kia-optima-jf:1.7-crdi-141': '11/2015–06/2018',
+  'kia-optima-jf:1.6-crdi-136': '07/2018–06/2020',
+  'kia-optima-jf:2.0-cvvl-163': '09/2016–06/2018',
+  'kia-optima-jf:1.6-tgdi-180': '07/2018–06/2020',
+  'kia-optima-jf:2.0-gdi-phev-205': '09/2016–06/2020',
+  'mitsubishi-asx-ga0:1.6-mivec-117': '06/2010–08/2019',
+  'mitsubishi-asx-ga0:2.0-mivec-150': '09/2019–05/2021',
+  'mitsubishi-asx-ga0:1.6-did-114': '07/2015–08/2018',
+  'mitsubishi-asx-ga0:1.8-did-150': '06/2010–06/2015',
+  'mitsubishi-asx-ga0:2.2-did-150-awd': '05/2013–08/2018',
+  'hyundai-i30-pd:1.4-tgdi-140': '01/2017–05/2020',
+  'hyundai-i30-pd:1.5-dpi-110': '06/2020–04/2024',
+  'hyundai-i30-pd:1.0-tgdi-120': '01/2017–04/2024',
+  'hyundai-i30-pd:1.5-tgdi-160': '06/2020–04/2024',
+  'hyundai-i30-pd:1.6-crdi-115': '06/2018–05/2023',
+  'hyundai-i30-pd:1.6-crdi-136': '06/2020–05/2023',
+  'hyundai-i30-n-pd:2.0-tgdi-280': '04/2021–02/2024',
+  'hyundai-i30-n-pd:2.0-tgdi-275': '10/2017–03/2021',
+  'hyundai-i30-n-pd:2.0-tgdi-250': '10/2017–02/2024'
 };
 
 // Populated on demand as individual data/cars/<id>.js files hydrate

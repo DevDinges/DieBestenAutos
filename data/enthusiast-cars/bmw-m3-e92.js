@@ -13,6 +13,12 @@ registerAutoDuelEnthusiastVehicle({
     drivetrain: 'RWD',
     image: 'assets/bmw-m3-e92.webp',
     defaultEngineId: '4.0-v8-s65',
+    productionSite: {
+      country: 'DE',
+      en: 'Germany (Regensburg)',
+      de: 'Deutschland (Regensburg)',
+      ru: 'Германия (Регенсбург)'
+    },
     sharedSpecs: {
       engineName: '4.0L V8 (S65B40)',
       forcedInduction: '@na',

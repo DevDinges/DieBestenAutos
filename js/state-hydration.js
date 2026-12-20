@@ -58,6 +58,7 @@ let rankingBoard = 'overall';
 let rankingBodyFilters = new Set(typeof CAR_TYPE_ORDER !== 'undefined' ? CAR_TYPE_ORDER : []);
 let rankingFuelFilters = new Set();
 let rankingGearboxFilter = 'all';
+let rankingOriginFilter = 'all';
 let rankingMaxPrice = 0;
 let rankingPerModel = true;
 let rankingLimit = 10;
@@ -178,7 +179,8 @@ let currentLang = (() => {
 let currentTheme = 'dark'; // 'dark' | 'light'
 let catalogQuery = '';
 let catalogBrand = 'all';
-let catalogFilter = 'all';
+let catalogOrigin = 'all';
+let catalogFilter = new Set();
 let catalogSort = 'popularity';
 const expandedPillars = new Set();
 
@@ -775,7 +777,8 @@ function createInitialModeSnapshot(defaultWeights) {
     vehicleViewGearboxId: null,
     catalogQuery: '',
     catalogBrand: 'all',
-    catalogFilter: 'all',
+    catalogOrigin: 'all',
+    catalogFilter: new Set(),
     catalogSort: 'popularity',
     rankingBoard: 'overall',
     rankingStageMode: 'stock',
@@ -803,7 +806,8 @@ function saveCurrentModeSnapshot() {
     vehicleViewGearboxId,
     catalogQuery,
     catalogBrand,
-    catalogFilter,
+    catalogOrigin,
+    catalogFilter: new Set(catalogFilter),
     catalogSort,
     rankingBoard,
     rankingStageMode,
@@ -827,7 +831,8 @@ function restoreModeSnapshot(targetMode) {
   vehicleViewGearboxId = snap.vehicleViewGearboxId;
   catalogQuery = snap.catalogQuery || '';
   catalogBrand = snap.catalogBrand || 'all';
-  catalogFilter = snap.catalogFilter || 'all';
+  catalogOrigin = snap.catalogOrigin || 'all';
+  catalogFilter = new Set(snap.catalogFilter || []);
   catalogSort = snap.catalogSort || 'popularity';
   rankingBoard = snap.rankingBoard || 'overall';
   rankingStageMode = snap.rankingStageMode || 'stock';
