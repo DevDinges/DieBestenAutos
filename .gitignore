@@ -16,3 +16,6 @@ desktop.ini
 node_modules/
 playwright-report/
 test-results/
+
+# Local-only notes & review handoffs (never committed)
+*.local.md

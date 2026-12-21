@@ -240,9 +240,9 @@ function renderShell({
       <nav class="seo-nav-group" aria-label="Hauptnavigation">
         <a href="${rootRel}autos/" class="seo-nav-link${activeNav === 'autos' ? ' is-active' : ''}">Alle Autos</a>
         <a href="${rootRel}top-10/" class="seo-nav-link${activeNav === 'top10' ? ' is-active' : ''}">Top 10</a>
-        <a href="${rootRel}index.html#showroom" class="seo-nav-link">Showroom</a>
+        <a href="${rootRel}#showroom" class="seo-nav-link">Showroom</a>
       </nav>
-      <a href="${rootRel}index.html" class="seo-brand" aria-label="Die besten Autos Startseite">
+      <a href="${rootRel}" class="seo-brand" aria-label="Die besten Autos Startseite">
         <span class="seo-brand-title">DIE <b>BESTEN</b> AUTOS<span class="seo-brand-dot">.</span>DE</span>
         <span class="seo-brand-sub">DEIN VERGLEICHSPORTAL</span>
       </a>
@@ -260,7 +260,7 @@ ${bodyHtml}
     <div class="seo-footer-inner">
       <span>© 2026 DIE BESTEN AUTOS</span>
       <nav class="seo-footer-links" aria-label="Footer Links">
-        <a href="${rootRel}index.html">Startseite</a>
+        <a href="${rootRel}">Startseite</a>
         <a href="${rootRel}autos/">Alle Autos</a>
         <a href="${rootRel}top-10/">Top 10</a>
         <a href="${rootRel}impressum.html">Impressum</a>
@@ -576,7 +576,7 @@ function generateCarPage(model, allModels) {
     : '';
 
   const bodyHtml = `    <nav class="seo-crumbs" aria-label="Breadcrumb">
-      <a href="${rootRel}index.html">Startseite</a>
+      <a href="${rootRel}">Startseite</a>
       <span aria-hidden="true">/</span>
       <a href="${rootRel}autos/">Alle Autos</a>
       <span aria-hidden="true">/</span>
@@ -606,8 +606,8 @@ function generateCarPage(model, allModels) {
           </div>
         </div>
         <div class="seo-cta-row">
-          <a href="${rootRel}index.html#vehicle/${escHtml(model.id)}" class="seo-btn-primary">Im interaktiven Showroom öffnen ➔</a>
-          <a href="${rootRel}index.html#duel/${escHtml(model.id)}" class="seo-btn-secondary">Im Direktduell vergleichen ⚔</a>
+          <a href="${rootRel}#vehicle/${escHtml(model.id)}" class="seo-btn-primary">Im interaktiven Showroom öffnen ➔</a>
+          <a href="${rootRel}#duel/${escHtml(model.id)}" class="seo-btn-secondary">Im Direktduell vergleichen ⚔</a>
         </div>
       </div>
     </section>
@@ -671,7 +671,7 @@ ${renderEngineRowsHtml(model.engines)}
         ${related.map((m) => renderCatalogCardHtml(m, '../', rootRel)).join('\n        ')}
       </div>
       <div class="seo-cta-row" style="margin-top:1.25rem">
-        <a href="${rootRel}index.html#vehicle/${escHtml(model.id)}" class="seo-btn-primary">Alle Details &amp; Ausstattung im Showroom ➔</a>
+        <a href="${rootRel}#vehicle/${escHtml(model.id)}" class="seo-btn-primary">Alle Details &amp; Ausstattung im Showroom ➔</a>
         <a href="${rootRel}autos/" class="seo-btn-secondary">Alle ${allModels.length} Modelle ansehen</a>
       </div>
     </section>`;
@@ -731,7 +731,7 @@ function generateCatalogPage(models) {
 
   const totalEngines = models.reduce((sum, m) => sum + m.engineCount, 0);
   const bodyHtml = `    <nav class="seo-crumbs" aria-label="Breadcrumb">
-      <a href="${rootRel}index.html">Startseite</a>
+      <a href="${rootRel}">Startseite</a>
       <span aria-hidden="true">/</span>
       <span>Alle Autos</span>
     </nav>
@@ -741,7 +741,7 @@ function generateCatalogPage(models) {
       <h1 class="seo-h1">Alle Gebrauchtwagen im Vergleich</h1>
       <p class="seo-lead">Wähle ein Modell für Motoren, Getriebe, Stärken, typische Schwachstellen und Reparaturkosten — oder starte direkt den interaktiven Showroom mit Filter &amp; Direktduell.</p>
       <div class="seo-cta-row">
-        <a href="${rootRel}index.html#showroom" class="seo-btn-primary">Interaktiven Showroom öffnen ➔</a>
+        <a href="${rootRel}#showroom" class="seo-btn-primary">Interaktiven Showroom öffnen ➔</a>
         <a href="${rootRel}top-10/" class="seo-btn-secondary">Top-10-Rankings ansehen</a>
       </div>
     </section>
@@ -840,7 +840,7 @@ ${rowsHtml}
     .join('\n\n');
 
   const bodyHtml = `    <nav class="seo-crumbs" aria-label="Breadcrumb">
-      <a href="${rootRel}index.html">Startseite</a>
+      <a href="${rootRel}">Startseite</a>
       <span aria-hidden="true">/</span>
       <span>Top 10</span>
     </nav>
@@ -850,7 +850,7 @@ ${rowsHtml}
       <h1 class="seo-h1">Top 10 Gebrauchtwagen-Ranking</h1>
       <p class="seo-lead">Ausgewählte Bestenlisten aus unserer Datenbank — von der Gesamtwertung über die zuverlässigsten Motoren bis zu sparsamen Alltagsautos und Empfehlungen unter 10.000 €.</p>
       <div class="seo-cta-row">
-        <a href="${rootRel}index.html#top10" class="seo-btn-primary">Interaktives Top-10-Ranking mit Preisfilter öffnen ➔</a>
+        <a href="${rootRel}#top10" class="seo-btn-primary">Interaktives Top-10-Ranking mit Preisfilter öffnen ➔</a>
         <a href="${rootRel}autos/" class="seo-btn-secondary">Alle Modelle ansehen</a>
       </div>
     </section>
