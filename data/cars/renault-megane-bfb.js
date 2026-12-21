@@ -2977,7 +2977,7 @@ registerAutoDuelVehicle({
           safetyProtection: { score: 8.3, badges: { en: ['5★ Euro NCAP', '2020+ Motorway Assist'], de: ['5★ Euro NCAP', 'Ab 2020 Stauassistent'], ru: ['5★ Euro NCAP', 'С 2020 автопилот 2 ур.'] } },
           passengerSpaceErgonomics: { score: 6.9, badges: { en: ['2,669 mm Wheelbase', 'Cozy Rear Knee Room'], de: ['2.669 mm Radstand', 'Knapperer Fondraum'], ru: ['База 2 669 мм', 'Умеренно сзади'] } },
           interiorBootSpace: { score: 5.3, badges: { en: ['261–1,124 L Reduced Boot', 'Battery Under Floor'], de: ['261–1.124 L Kofferraum', 'Akku unterm Ladeboden'], ru: ['Багажник 261–1 124 л', 'Батарея под полом'] } },
-          payloadTowing: { score: 5.5, badges: { en: ['450 kg Payload', '750 kg Braked Cap'], de: ['450 kg Zuladung', '750 kg Anhängelast'], ru: ['Нагрузка 450 кг', 'Прицеп до 750 кг'] } },
+          payloadTowing: { score: 5.6, badges: { en: ['450 kg Payload', '750 kg Braked Cap'], de: ['450 kg Zuladung', '750 kg Anhängelast'], ru: ['Нагрузка 450 кг', 'Прицеп до 750 кг'] } },
           accelerationOvertaking: { score: 6.3, badges: { en: ['9.4 s 0–100 km/h', '183 km/h Top Speed'], de: ['9,4 s 0–100 km/h', '183 km/h Spitze'], ru: ['9,4 с 0–100 км/ч', '183 км/ч макс.'] } },
           midRangeTorquePassing: { score: 7.0, badges: { en: ['250 Nm Combined', 'Instant Electric Assist'], de: ['250 Nm Systemschub', 'Sofortiger E-Boost'], ru: ['250 Н·м суммарно', 'Мгновенный электроподхват'] } },
           handlingAgility: { score: 6.9, badges: { en: ['+230 kg Battery Mass', 'Safe Everyday Balance'], de: ['+230 kg Akku-Gewicht', 'Gutmütiges Fahrverhalten'], ru: ['+230 кг массы батареи', 'Спокойное шасси'] } },

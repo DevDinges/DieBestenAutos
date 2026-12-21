@@ -2147,7 +2147,7 @@ registerAutoDuelVehicle({
             }
           },
           midRangeTorquePassing: {
-            score: 5.4,
+            score: 5.5,
             badges: {
               en: ['220 Nm Smooth Linear Pull', 'Strongest Above 3,500 RPM'],
               de: ['220 Nm linearer Sauger', 'Am stärksten ab 3.500/min'],

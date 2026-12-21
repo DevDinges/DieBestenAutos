@@ -1712,7 +1712,7 @@ registerAutoDuelVehicle({
             }
           },
           payloadTowing: {
-            score: 6.5,
+            score: 6.6,
             badges: {
               en: ['450 kg Payload', '1,200 kg Braked Towing'],
               de: ['450 kg Zuladung', '1.200 kg Anhängelast'],

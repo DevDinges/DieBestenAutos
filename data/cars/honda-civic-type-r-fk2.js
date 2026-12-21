@@ -1200,7 +1200,7 @@ registerAutoDuelVehicle({
             }
           },
           brakingPerformance: {
-            score: 9.4,
+            score: 9.3,
             badges: {
               en: ['100–0 km/h: 34.5 m', '350 mm Brembo 4-Pot • Track Ready'],
               de: ['100–0 km/h: 34,5 m', '350 mm Brembo 4-Kolben • Rennstrecke'],

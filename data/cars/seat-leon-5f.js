@@ -2780,7 +2780,7 @@ registerAutoDuelVehicle({
             de: ['312-mm-FR-Bremse · ~34,2m', 'Zupackend'],
             ru: ['Диски 312 мм FR · ~34,2м', 'Цепкие тормоза']
           } },
-          efficiencyFuel: { score: 6.6, badges: {
+          efficiencyFuel: { score: 6.5, badges: {
             en: ['6.6–7.5 L/100km', '50 L (~710 km)'],
             de: ['6,6–7,5 L/100km', '50 L (~710 km)'],
             ru: ['6,6–7,5 л/100 км', '50 L (~710 km)']
