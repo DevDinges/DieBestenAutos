@@ -68,7 +68,7 @@ function buildVehicleEngineDropdownHtml(baseCar, selectedEngineId) {
   };
   const isDef = activeEng.id === baseCar.defaultEngineId;
 
-  const groups = { hybrid: [], petrol: [], diesel: [] };
+  const groups = { petrol: [], diesel: [], hybrid: [] };
   engines.forEach((eng) => {
     const c = getEngineCategory(eng);
     if (!groups[c]) groups[c] = [];
@@ -76,10 +76,10 @@ function buildVehicleEngineDropdownHtml(baseCar, selectedEngineId) {
   });
 
   const crownedIds = getCrownedEngineIdsByFuel(baseCar.id, engines, baseCar.defaultEngineId);
-  const menuHtml = ['hybrid', 'petrol', 'diesel']
+  const menuHtml = ['petrol', 'diesel', 'hybrid']
     .filter((cat) => groups[cat] && groups[cat].length)
     .map((cat) => {
-      const opts = sortEnginesByDisplacement(groups[cat])
+      const opts = sortEnginesByHp(groups[cat], baseCar.id)
         .map((eng) => {
           const isSel = eng.id === activeEng.id;
           const candidateCar = getCarById(baseCar.id, eng.id);
@@ -120,7 +120,7 @@ function buildVehicleEngineDropdownHtml(baseCar, selectedEngineId) {
             ${isDef ? `<span class="engine-star-lime" title="${escapeHtmlAttr(ui.defaultEngineTitle)}">★</span>` : ''}
             ${triggerWarnHtml}
           </span>
-          <span class="engine-trigger-sub">${ui.switchEngineSub}</span>
+          <span class="engine-trigger-sub">${ui.mobileTapToSwitch}</span>
         </span>
         <span class="engine-chevron" aria-hidden="true">▾</span>
       </button>
@@ -213,15 +213,15 @@ function buildEnginePickerListHtml(baseCar, carId, currentEngineId, ui) {
     groups[cat].push(eng);
   });
   const catLabels = {
-    hybrid: ui.engineCategoryHybrid,
     petrol: ui.engineCategoryPetrol,
-    diesel: ui.engineCategoryDiesel
+    diesel: ui.engineCategoryDiesel,
+    hybrid: ui.engineCategoryHybrid
   };
 
-  return ['hybrid', 'petrol', 'diesel']
+  return ['petrol', 'diesel', 'hybrid']
     .filter((cat) => groups[cat] && groups[cat].length)
     .map((cat) => {
-      const rows = sortEnginesByDisplacement(groups[cat])
+      const rows = sortEnginesByHp(groups[cat], carId)
         .map((eng) => {
           const resolved = getCarById(carId, eng.id);
           const idx = calculateOverallIndex(resolved);

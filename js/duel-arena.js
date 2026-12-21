@@ -753,15 +753,16 @@ function renderEngineSelector(side, resolvedCar) {
   );
   pillSpan.innerHTML = `<span>${formatPowerUnit(resolvedCar.engineBadge)}</span>${triggerWarnHtml}`;
   const categories = [
-    { key: 'hybrid', label: ui.engineCategoryHybrid },
     { key: 'petrol', label: ui.engineCategoryPetrol },
-    { key: 'diesel', label: ui.engineCategoryDiesel }
+    { key: 'diesel', label: ui.engineCategoryDiesel },
+    { key: 'hybrid', label: ui.engineCategoryHybrid }
   ];
 
   const groupsHtml = categories
     .map((cat) => {
-      const list = sortEnginesByDisplacement(
-        resolvedCar.engines.filter((eng) => getEngineCategory(eng) === cat.key)
+      const list = sortEnginesByHp(
+        resolvedCar.engines.filter((eng) => getEngineCategory(eng) === cat.key),
+        resolvedCar.id
       );
       if (!list.length) return '';
       const itemsHtml = list

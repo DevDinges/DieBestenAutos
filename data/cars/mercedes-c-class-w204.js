@@ -4015,6 +4015,7 @@ registerAutoDuelVehicle({
       },
       {
         id: 'c200-cgi',
+        engineRef: 'mb-1.8-m271-evo-184',
         defaultGearboxId: '7g-tronic-plus',
         gearboxes: [
           { id: '7g-tronic-plus', isDefault: true },
@@ -4141,238 +4142,11 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '1.8L I4 CGI 184 Turbo', de: '1.8L Reihenvierzylinder 184 CGI', ru: '1.8L R4 CGI 184 Турбо' },
-          forcedInduction: '@turbo', injection: '@direct', timingDrive: '@chain',
-          gearbox: '@auto7',
+ gearbox: '@auto7',
           clutchDmf: '@torqueConv', payloadRoof: '525 kg · 100 kg', towingBraked: '1,800 kg',
-          sprint0100: '7.8 s', topSpeed: '237 km/h', peakTorque: '270 Nm @ 1,800 rpm',
-          passingPunch: { en: 'Brisk 270 Nm Autobahn Pull', de: 'Flotter 270-Nm-Durchzug', ru: 'Уверенный подхват 270 Н·м' },
-          realWorldFuel: '7.4–8.2 L/100km', tankRange: '66 L (~845 km)', euroNorm: 'Euro 5 (Petrol)', taxInsurance: '@tierMod', serviceWear: '@tierModHigh'
+          sprint0100: '7.8 s', topSpeed: '237 km/h', realWorldFuel: '7.4–8.2 L/100km', tankRange: '66 L (~845 km)', euroNorm: 'Euro 5 (Petrol)', taxInsurance: '@tierMod', serviceWear: '@tierModHigh'
         },
         subStats: {
-          powertrainDurability: {
-            score: 4.6,
-            badges: {
-              en: ['M271 EVO Chain & Gear Risk', 'Check Verified Chain Overhaul'],
-              de: ['M271 EVO Ketten- & Verstellerrisiko', 'Ketten-Beleg verlangen'],
-              ru: ['Риск цепи и звёзд M271 EVO', 'Нужна история замены ГРМ']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'M271 EVO (184 HP) · 1,796 cc' }, { k: 'architecture', v: { en: 'Inline-4 Direct-Injection Turbo · Simplex Chain', de: 'Reihenvierzylinder Turbo-DI · Simplex-Kette', ru: 'Рядный 4-цил. турбо DI · Цепь M271 EVO' } }], note: { en: 'Sub-8-second pace with sensible 7.8 L/100km economy; always confirm updated M271 EVO cam adjusters and chain on cold start.', de: 'Unter 8 Sekunden auf 100 bei fairen 7,8 L/100km; unbedingt M271-EVO-Steuerkette und Versteller beim Kaltstart prüfen.', ru: 'Разгон 7,8 с при умеренном расходе 7,8 л; обязательно проверьте цепь и муфты M271 EVO на холодную.' } },
-              forcedInduction: '@turboPetrol', injection: '@directInjPetrol', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'Punchy 184 HP Turbo Four — Vulnerable M271 Timing Chain & Cam Adjusters',
-                lowScoreReasons: [
-                  'M271 EVO Timing Chain & Cam Gear Wear: Thin simplex timing chain and camshaft adjuster sprockets wear prematurely between 90,000 and 140,000 km (€1,800–€2,600 repair).',
-                  'Short-Trip Petrol Dilution & Filter Housing Leaks: Fuel thinning the oil speeds up chain wear, while plastic oil-filter housings seep oil or coolant.'
-                ],
-                strengths: [
-                  'Strong 270 Nm low-end turbo torque makes everyday passing effortless.',
-                  'Can reach 200,000–250,000+ km once updated timing chain and cam gears are fitted and oil is changed every 10,000 km.'
-                ],
-                watchouts: [
-                  'Check high-pressure fuel pump and thermostat housing for age seepage past 120,000 km.',
-                  'Keep 10,000–12,000 km synthetic oil intervals to avoid fuel dilution.'
-                ],
-                beforeYouBuy: [
-                  'Demand a dead-cold startup and listen for a 2-second metallic chain rattle or slow cranking.',
-                  'Look for workshop invoices proving timing chain and camshaft adjuster gear replacement.',
-                  'Check around the plastic oil filter housing and turbo pipes for wet oil or coolant spots.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km • 1–3 yrs',
-                    action: 'Change synthetic oil every 10–12,000 km / 1 yr & flush brake fluid at 2 yrs (1.8L turbo 184 hp)',
-                    cost: '€160–260',
-                    ifIgnored: 'Long 25k oil intervals thin oil & wear the slim timing chain early',
-                    damageCost: '€1,800–3,200'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50,000–100,000 km • 4–7 yrs',
-                    action: 'Change 5-AT/7G gearbox oil (60k / 4–5 yrs), fit cam-sensor oil blockers & check 6-yr rubber hoses',
-                    cost: '€380–620',
-                    ifIgnored: 'Aged gearbox oil shifts harshly & perished hoses/seals weep oil into wiring',
-                    damageCost: '€1,500–2,600'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100,000–135,000 km • 7–9 yrs',
-                    action: 'Replace leaking oil filter housing seals & add oil-blocker wire leads',
-                    cost: '€340–540',
-                    ifIgnored: 'Coolant/oil mixing leak & engine oil damaging main wiring',
-                    damageCost: '€1,400–2,400'
-                  },
-                  {
-                    tier: 'red',
-                    km: '115,000–155,000 km • 9–11 yrs',
-                    action: 'Replace timing chain, tensioner & both variable cam gears',
-                    cost: '€1,650–2,550',
-                    ifIgnored: 'Skipped chain destroys cylinder head valves in seconds (components & fluids also degrade over years)',
-                    damageCost: '€4,200–6,200'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '150,000–195,000 km • 11–13 yrs',
-                    action: 'Check high-pressure fuel pump, injectors & clean intake valves',
-                    cost: '€600–1,000',
-                    ifIgnored: 'Hard starts, petrol in engine oil & sluggish passing power (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,800–2,900'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '190,000–240,000 km • 13–15+ yrs',
-                    action: 'Replace turbo oil/coolant pipes, thermostat & 7-speed gearbox oil',
-                    cost: '€580–900',
-                    ifIgnored: 'Turbo oil leaks onto exhaust & jerky automatic shifts (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,800–2,800'
-                  }
-                ]
-              },
-              de: {
-                headline: 'Durchzugsstarker 184-PS-Turbo — M271-Steuerkette & Nockenwellenversteller anfällig',
-                lowScoreReasons: [
-                  'Verschleiß von M271-Steuerkette & Verstellern: Die dünne Simplex-Kette und beide Nockenwellenversteller verschleißen oft zwischen 90.000 und 140.000 km (1.800–2.600 €).',
-                  'Ölverdünnung durch Kurzstrecken & Ölfiltergehäuse: Benzin im Öl beschleunigt den Kettenverschleiß; das Kunststoff-Ölfiltergehäuse wird oft undicht.'
-                ],
-                strengths: [
-                  'Kräftige 270 Nm Drehmoment ab niedrigster Drehzahl sorgen für souveränen Alltagsdurchzug.',
-                  'Erreicht 200.000–250.000+ km, sobald Kette & Versteller erneuert sind und Öl alle 10.000 km gewechselt wird.'
-                ],
-                watchouts: [
-                  'Hochdruck-Kraftstoffpumpe und Thermostatgehäuse ab ca. 120.000 km auf Undichtigkeit prüfen.',
-                  'Ölwechsel alle 10.000–12.000 km einhalten, um Ölverdünnung zu begrenzen.'
-                ],
-                beforeYouBuy: [
-                  'Echten Kaltstart verlangen und genau auf kurzes Kettenrasseln oder langsames Durchdrehen achten.',
-                  'Rechnungen über bereits erneuerte Steuerkette und Nockenwellenversteller prüfen.',
-                  'Rund um das Kunststoff-Ölfiltergehäuse und die Turborohre auf Öl- oder Kühlmittelspuren schauen.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km • 1–3 J.',
-                    action: 'Motoröl alle 10–12.000 km / 1 J. wechseln & Bremsflüssigkeit alle 2 J. (1.8L Turbo 184 PS)',
-                    cost: '160–260 €',
-                    ifIgnored: 'Zu lange 25.000er-Intervalle lassen die schmale Steuerkette früh verschleißen',
-                    damageCost: '1.800–3.200 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50.000–100.000 km • 4–7 J.',
-                    action: 'Automatiköl (60 Tkm / 4–5 J.) wechseln, Ölstoppkabel verbauen & 6-J.-Schläuche prüfen',
-                    cost: '380–620 €',
-                    ifIgnored: 'Gealtertes Getriebeöl schaltet hart & poröse 6-J.-Dichtungen ölen den Kabelbaum ein',
-                    damageCost: '1.500–2.600 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100.000–135.000 km • 7–9 J.',
-                    action: 'Ölfiltergehäuse abdichten & Ölstoppkabel an den Verstellmagneten verbauen',
-                    cost: '340–540 €',
-                    ifIgnored: 'Öl-/Wasserverlust sowie verölter Motorkabelbaum (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.400–2.400 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '115.000–155.000 km • 9–11 J.',
-                    action: 'Steuerkette, Spanner & beide Nockenwellenversteller erneuern',
-                    cost: '1.650–2.550 €',
-                    ifIgnored: 'Übersprungene Kette zerstört die Ventile im Zylinderkopf (Bauteile & Flüssigkeiten altern auch mit den Jahren)',
-                    damageCost: '4.200–6.200 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '150.000–195.000 km • 11–13 J.',
-                    action: 'Hochdruckpumpe & Injektoren prüfen sowie Einlassventile reinigen',
-                    cost: '600–1.000 €',
-                    ifIgnored: 'Startprobleme, Ölverdünnung durch Benzin & zäher Durchzug (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.800–2.900 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '190.000–240.000 km • 13–15+ J.',
-                    action: 'Turbo-Leitungen, Thermostat & Automatikgetriebeöl wechseln',
-                    cost: '580–900 €',
-                    ifIgnored: 'Öltropfen auf dem Auspuff & ruckelige Gangwechsel (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.800–2.800 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'Бодрый турбо 184 л.с. — уязвимые цепь ГРМ и фазорегуляторы M271 EVO',
-                lowScoreReasons: [
-                  'Износ цепи и звёзд распредвалов M271 EVO: Однорядная цепь и фазорегуляторы часто требуют замены уже к 90–140 тыс. км (€1 800–2 600).',
-                  'Разжижение масла бензином и течи корпуса фильтра: Короткие поездки ускоряют износ цепи, а пластиковый стакан фильтра часто подтекает.'
-                ],
-                strengths: [
-                  'Уверенные 270 Н·м тяги с низов делают обгоны в городе и на трассе лёгкими.',
-                  'Проходит 200 000–250 000+ км после обновления цепи со звёздами и при замене масла каждые 10 000 км.'
-                ],
-                watchouts: [
-                  'Проверяйте ТНВД и корпус термостата на течи после 120 000 км.',
-                  'Соблюдайте короткие интервалы смены масла (10–12 тыс. км).'
-                ],
-                beforeYouBuy: [
-                  'Выполнить холодный пуск и послушать отсутствие 2-секундного треска цепи.',
-                  'Запросить заказ-наряды на замену цепи и фазорегуляторов распредвалов.',
-                  'Осмотреть пластиковый корпус фильтра и патрубки турбины на подтёки масла и антифриза.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км • 1–3 года',
-                    action: 'Менять масло каждые 10–12 тыс. км / 1 год и тормозную жидкость раз в 2 года (1.8 турбо 184 л.с.)',
-                    cost: '€160–260',
-                    ifIgnored: 'Редкие ТО по 25 тыс. км быстро изнашивают тонкую цепь ГРМ',
-                    damageCost: '€1 800–3 200'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50 000–100 000 км • 4–7 лет',
-                    action: 'Сменить масло в АКПП (60 тыс. / 4–5 лет), поставить маслосъёмные жгуты и проверить шланги',
-                    cost: '€380–620',
-                    ifIgnored: 'Старое масло даёт пинки, а рассохшиеся к 6 годам трубки и уплотнения текут',
-                    damageCost: '€1 500–2 600'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100 000–135 000 км • 7–9 лет',
-                    action: 'Заменить прокладки корпуса фильтра и поставить защитные жгуты датчиков',
-                    cost: '€340–540',
-                    ifIgnored: 'Течь масла с антифризом и попадание масла в проводку мотора (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 400–2 400'
-                  },
-                  {
-                    tier: 'red',
-                    km: '115 000–155 000 км • 9–11 лет',
-                    action: 'Заменить цепь ГРМ, натяжитель и оба фазорегулятора',
-                    cost: '€1 650–2 550',
-                    ifIgnored: 'Перескок цепи приводит к встрече поршней с клапанами (узлы и жидкости также стареют с годами)',
-                    damageCost: '€4 200–6 200'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '150 000–195 000 км • 11–13 лет',
-                    action: 'Проверить ТНВД с форсунками и очистить впускные клапаны от нагара',
-                    cost: '€600–1 000',
-                    ifIgnored: 'Трудный пуск, разжижение масла бензином и падение мощности (узлы и жидкости также стареют с годами)',
-                    damageCost: '€1 800–2 900'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '190 000–240 000 км • 13–15+ лет',
-                    action: 'Заменить трубки турбины, термостат и масло в 7-ступенчатом автомате',
-                    cost: '€580–900',
-                    ifIgnored: 'Подтекание масла на выпуск и толчки автоматической коробки (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 800–2 800'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 9.0,
             badges: {
@@ -4461,14 +4235,6 @@ registerAutoDuelVehicle({
               ru: ['0–100 км/ч: 7,8 с', 'Макс. 237 км/ч']
             }
           },
-          midRangeTorquePassing: {
-            score: 7.1,
-            badges: {
-              en: ['270 Nm Boost From Low RPM', 'Easy Highway Overtaking'],
-              de: ['270 Nm früher Schub', 'Guter Durchzug auf Autobahn'],
-              ru: ['270 Н·м ровной тяги', 'Лёгкий обгон на трассе']
-            }
-          },
           handlingAgility: {
             score: 8.9,
             badges: {
@@ -4531,6 +4297,7 @@ registerAutoDuelVehicle({
       },
       {
         id: 'c250-cgi',
+        engineRef: 'mb-1.8-m271-evo-204',
         defaultGearboxId: '7g-tronic-plus',
         gearboxes: [
           { id: '7g-tronic-plus', isDefault: true },
@@ -4645,238 +4412,11 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '1.8L I4 CGI 204 Turbo', de: '1.8L Reihenvierzylinder 204 CGI', ru: '1.8L R4 CGI 204 Турбо' },
-          forcedInduction: '@turbo', injection: '@direct', timingDrive: '@chain',
-          gearbox: { en: '7G-Tronic Plus / 5-AT', de: '7G-Tronic Plus / 5G-Tronic', ru: '7G-Tronic Plus / 5G-Tronic' },
+ gearbox: { en: '7G-Tronic Plus / 5-AT', de: '7G-Tronic Plus / 5G-Tronic', ru: '7G-Tronic Plus / 5G-Tronic' },
           clutchDmf: '@torqueConv', payloadRoof: '525 kg · 100 kg', towingBraked: '1,800 kg',
-          sprint0100: '7.2 s', topSpeed: '240 km/h', peakTorque: '310 Nm @ 2,000 rpm',
-          passingPunch: { en: 'Strong 310 Nm Mid-Range', de: 'Kräftige 310 Nm Durchzug', ru: 'Мощная тяга 310 Н·м' },
-          realWorldFuel: '7.8–8.6 L/100km', tankRange: '66 L (~805 km)', euroNorm: 'Euro 5 (Petrol)', taxInsurance: '@tierModHigh', serviceWear: '@tierModHigh'
+          sprint0100: '7.2 s', topSpeed: '240 km/h', realWorldFuel: '7.8–8.6 L/100km', tankRange: '66 L (~805 km)', euroNorm: 'Euro 5 (Petrol)', taxInsurance: '@tierModHigh', serviceWear: '@tierModHigh'
         },
         subStats: {
-          powertrainDurability: {
-            score: 4.6,
-            badges: {
-              en: ['High-Output M271 EVO', 'Timing Chain & Turbo Heat Watch'],
-              de: ['Hochbelasteter M271 EVO', 'Steuerkette & Turbo-Öl prüfen'],
-              ru: ['Форсированный M271 EVO', 'Контроль цепи ГРМ и турбины']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'M271 EVO (204 HP) · 1,796 cc' }, { k: 'architecture', v: { en: 'Inline-4 High-Boost Turbo DI · 310 Nm', de: 'Reihenvierzylinder High-Boost Turbo · 310 Nm', ru: 'Рядный 4-цил. форсированный турбо · 310 Н·м' } }], note: { en: 'Matches the old V6 for speed (7.2 s) while saving 1.5–2.0 L/100km; higher boost makes M271 EVO chain & cam-phaser maintenance vital.', de: 'So schnell wie der alte V6 (7,2 s) bei 1,5–2 L weniger Verbrauch; M271-EVO-Kette und Versteller sind Pflicht-Check.', ru: 'Едет на уровне старого V6 (7,2 с), но заметно экономичнее; строго следите за цепью и муфтами M271 EVO.' } },
-              forcedInduction: '@turboPetrol', injection: '@directInjPetrol', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'High-Boost 204 HP Turbo — High-Stress M271 Timing Chain & Cam Gear Risk',
-                lowScoreReasons: [
-                  'Premature M271 EVO Timing Chain & Cam Adjuster Failure: Pushing 204 HP / 310 Nm through a thin simplex timing chain wears the chain and camshaft adjuster sprockets between 80,000 and 130,000 km (€1,800–€2,800 repair).',
-                  'Short-Trip Fuel Dilution & Oil Filter Housing Leaks: Petrol diluting the engine oil speeds up chain and turbo bearing wear, while plastic oil-filter/coolant housings leak.'
-                ],
-                strengths: [
-                  'Strong 310 Nm turbo punch with a light 4-cylinder front-axle balance.',
-                  'Can reach 200,000–240,000+ km once updated timing chain/cam gears are fitted and oil is changed every 10,000 km.'
-                ],
-                watchouts: [
-                  'Inspect turbo oil-feed/coolant lines and crankcase breather hoses for heat-hardened seepage.',
-                  'Verify high-pressure fuel pump behavior — rough cold starts can warn of fuel pressure wear.'
-                ],
-                beforeYouBuy: [
-                  'Demand documented invoices showing the timing chain and both camshaft adjuster gears were replaced.',
-                  'Start the engine dead cold and listen for a 2-second metallic chain rattle or slow cranking.',
-                  'Smell the oil dipstick for raw petrol and check the plastic oil filter housing for oil or coolant puddles.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km • 1–3 yrs',
-                    action: 'Change synthetic oil every 10–12,000 km / 1 yr & flush brake fluid at 2 yrs (high-output 204 hp turbo)',
-                    cost: '€160–260',
-                    ifIgnored: 'Long 25k oil intervals thin oil & wear the slim timing chain early',
-                    damageCost: '€1,800–3,200'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50,000–100,000 km • 4–7 yrs',
-                    action: 'Change 5-AT/7G gearbox oil (60k / 4–5 yrs), fit cam-sensor oil blockers & check 6-yr rubber hoses',
-                    cost: '€380–620',
-                    ifIgnored: 'Aged gearbox oil shifts harshly & perished hoses/seals weep oil into wiring',
-                    damageCost: '€1,500–2,600'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100,000–130,000 km • 7–9 yrs',
-                    action: 'Reseal plastic oil filter housing, cam magnets & boost hoses',
-                    cost: '€360–580',
-                    ifIgnored: 'Boost drops under load & oil damages engine wiring (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,500–2,500'
-                  },
-                  {
-                    tier: 'red',
-                    km: '110,000–150,000 km • 9–11 yrs',
-                    action: 'Replace timing chain, tensioner & both cam adjuster gears',
-                    cost: '€1,700–2,600',
-                    ifIgnored: 'Jumped chain & heavy internal engine valve damage (components & fluids also degrade over years)',
-                    damageCost: '€4,200–6,400'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '145,000–185,000 km • 11–13 yrs',
-                    action: 'Replace turbo oil/coolant lines & check high-pressure fuel pump',
-                    cost: '€650–1,050',
-                    ifIgnored: 'Burnt oil smoke, fuel dilution & starved turbo bearings (rubber/plastic & seals also harden with age)',
-                    damageCost: '€2,000–3,200'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '185,000–235,000 km • 13–15+ yrs',
-                    action: 'Clean intake valve carbon, swap water pump & service automatic transmission',
-                    cost: '€650–1,000',
-                    ifIgnored: 'Misfires under full throttle & worn gearbox clutches (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,900–3,000'
-                  }
-                ]
-              },
-              de: {
-                headline: 'Starker 204-PS-Turbo — höchste Belastung für die anfällige M271-Steuerkette',
-                lowScoreReasons: [
-                  'Vorzeitiger Verschleiß von Steuerkette & Nockenwellenverstellern (M271 EVO): 204 PS / 310 Nm belasten die dünne Simplex-Kette stark — Kettenlängung und eingelaufene Versteller treten oft schon bei 80.000–130.000 km auf (1.800–2.800 €).',
-                  'Ölverdünnung durch Kurzstrecken & Ölfiltergehäuse: Kraftstoff im Öl beschleunigt Ketten- und Turboverschleiß; zudem werden Kunststoff-Ölfiltergehäuse häufig undicht.'
-                ],
-                strengths: [
-                  'Kräftige 310 Nm Drehmoment bei angenehm geringem Gewicht auf der Vorderachse.',
-                  'Erreicht 200.000–240.000+ km, sobald Kette & Versteller erneuert sind und Öl alle 10.000 km gewechselt wird.'
-                ],
-                watchouts: [
-                  'Öl- und Kühlmittelleitungen am Turbolader sowie Kurbelgehäuse-Schläuche auf Hitze-Alterung prüfen.',
-                  'Auf sauberes Startverhalten achten — langes Orgeln deutet oft auf die Hochdruck-Kraftstoffpumpe hin.'
-                ],
-                beforeYouBuy: [
-                  'Rechnungen verlangen, die den Tausch von Steuerkette und beiden Nockenwellenverstellern belegen.',
-                  'Motor völlig kalt starten und genau auf 2-sekündiges Kettenrasseln oder träges Anspringen achten.',
-                  'Am Ölmessstab riechen (Benzingeruch?) und das Kunststoff-Ölfiltergehäuse auf Öl-/Kühlmittelspuren prüfen.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km • 1–3 J.',
-                    action: 'Motoröl alle 10–12.000 km / 1 J. wechseln & Bremsflüssigkeit alle 2 J. (starker 204-PS-Turbo)',
-                    cost: '160–260 €',
-                    ifIgnored: 'Zu lange 25.000er-Intervalle lassen die schmale Steuerkette früh verschleißen',
-                    damageCost: '1.800–3.200 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50.000–100.000 km • 4–7 J.',
-                    action: 'Automatiköl (60 Tkm / 4–5 J.) wechseln, Ölstoppkabel verbauen & 6-J.-Schläuche prüfen',
-                    cost: '380–620 €',
-                    ifIgnored: 'Gealtertes Getriebeöl schaltet hart & poröse 6-J.-Dichtungen ölen den Kabelbaum ein',
-                    damageCost: '1.500–2.600 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100.000–130.000 km • 7–9 J.',
-                    action: 'Ölfiltergehäuse, Verstellmagnete & Ladedruckschläuche erneuern',
-                    cost: '360–580 €',
-                    ifIgnored: 'Leistungsabfall unter Last & Kriechöl im Kabelbaum (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.500–2.500 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '110.000–150.000 km • 9–11 J.',
-                    action: 'Steuerkette, Spanner & beide Nockenwellenversteller ersetzen',
-                    cost: '1.700–2.600 €',
-                    ifIgnored: 'Kettenübersprung mit schwerem Motorschaden an den Ventilen (Bauteile & Flüssigkeiten altern auch mit den Jahren)',
-                    damageCost: '4.200–6.400 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '145.000–185.000 km • 11–13 J.',
-                    action: 'Turbo-Öl-/Kühlleitungen tauschen & Hochdruckpumpe prüfen',
-                    cost: '650–1.050 €',
-                    ifIgnored: 'Ölrauch, Ölverdünnung durch Benzin & trockengelaufener Turbo (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '2.000–3.200 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '185.000–235.000 km • 13–15+ J.',
-                    action: 'Einlassventile reinigen, Wasserpumpe erneuern & Getriebeöl wechseln',
-                    cost: '650–1.000 €',
-                    ifIgnored: 'Zündaussetzer bei Vollgas & verschleißende Getriebekupplungen (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.900–3.000 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'Мощный 204-сильный турбо — повышенный риск износа цепи и звёзд M271 EVO',
-                lowScoreReasons: [
-                  'Растяжение тонкой цепи ГРМ и износ фазорегуляторов (M271 EVO): Высокий наддув (204 л.с. / 310 Н·м) ускоряет износ однорядной цепи и муфт распредвалов уже к 80–130 тыс. км (ремонт €1 800–2 800).',
-                  'Разжижение масла бензином и течи корпуса фильтра: Попадание топлива в масло в городе губит цепь и турбину, а пластиковый стакан фильтра часто подтекает.'
-                ],
-                strengths: [
-                  'Мощная тяга 310 Н·м в сочетании с лёгкой 4-цилиндровой передней осью.',
-                  'Проходит 200 000–240 000+ км после замены цепи со звёздами и при замене масла каждые 10 000 км.'
-                ],
-                watchouts: [
-                  'Следите за масляными и водяными трубками турбины и шлангами вентиляции картера.',
-                  'Долгий запуск на холодную часто указывает на износ ТНВД.'
-                ],
-                beforeYouBuy: [
-                  'Запросить чеки о замене цепи ГРМ вместе с обоими фазорегуляторами распредвалов.',
-                  'Выполнить полностью холодный запуск и послушать 2-секундный треск цепи или долгий пуск.',
-                  'Понюхать масляный щуп (нет ли запаха бензина) и осмотреть пластиковый корпус фильтра на подтёки.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км • 1–3 года',
-                    action: 'Менять масло каждые 10–12 тыс. км / 1 год и тормозную жидкость раз в 2 года (мощный 204-сильный турбо)',
-                    cost: '€160–260',
-                    ifIgnored: 'Редкие ТО по 25 тыс. км быстро изнашивают тонкую цепь ГРМ',
-                    damageCost: '€1 800–3 200'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50 000–100 000 км • 4–7 лет',
-                    action: 'Сменить масло в АКПП (60 тыс. / 4–5 лет), поставить маслосъёмные жгуты и проверить шланги',
-                    cost: '€380–620',
-                    ifIgnored: 'Старое масло даёт пинки, а рассохшиеся к 6 годам трубки и уплотнения текут',
-                    damageCost: '€1 500–2 600'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100 000–130 000 км • 7–9 лет',
-                    action: 'Переуплотнить корпус фильтра, датчики спереди и патрубки наддува',
-                    cost: '€360–580',
-                    ifIgnored: 'Провалы тяги и попадание масла в электропроводку (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 500–2 500'
-                  },
-                  {
-                    tier: 'red',
-                    km: '110 000–150 000 км • 9–11 лет',
-                    action: 'Заменить цепь ГРМ, натяжитель и оба фазорегулятора',
-                    cost: '€1 700–2 600',
-                    ifIgnored: 'Перескок цепи с серьёзным повреждением клапанов (узлы и жидкости также стареют с годами)',
-                    damageCost: '€4 200–6 400'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '145 000–185 000 км • 11–13 лет',
-                    action: 'Заменить трубки охлаждения и масла турбины, проверить ТНВД',
-                    cost: '€650–1 050',
-                    ifIgnored: 'Дым от сгоревшего масла и износ подшипников турбины (узлы и жидкости также стареют с годами)',
-                    damageCost: '€2 000–3 200'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '185 000–235 000 км • 13–15+ лет',
-                    action: 'Очистить клапаны от нагара, поменять помпу и масло в АКПП',
-                    cost: '€650–1 000',
-                    ifIgnored: 'Пропуски зажигания под нагрузкой и износ фрикционов коробки (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 900–3 000'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 9.0,
             badges: {
@@ -4963,14 +4503,6 @@ registerAutoDuelVehicle({
               en: ['0–100 km/h: 7.2 s', '240 km/h Top Speed'],
               de: ['0–100 km/h: 7,2 s', '240 km/h Spitze'],
               ru: ['0–100 км/ч: 7,2 с', 'Макс. 240 км/ч']
-            }
-          },
-          midRangeTorquePassing: {
-            score: 7.7,
-            badges: {
-              en: ['310 Nm Strong Mid-Range', 'No Downshift Needed To Pass'],
-              de: ['310 Nm kräftiger Durchzug', 'Überholen ohne Herunterschalten'],
-              ru: ['310 Н·м тяги в середине', 'Уверенный обгон без кикдауна']
             }
           },
           handlingAgility: {
@@ -6453,6 +5985,7 @@ registerAutoDuelVehicle({
       },
       {
         id: 'c350-cgi',
+        engineRef: 'mb-3.5-m272-cgi-292',
         defaultGearboxId: '7g-tronic',
         gearboxes: [{ id: '7g-tronic', isDefault: true }],
         buyerFitGroup: 'v6-petrol',
@@ -6542,229 +6075,11 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '3.5L V6 CGI Petrol (Chain)', de: '3.5L V6 CGI Sauger (Kette)', ru: '3.5L V6 CGI Бензин (Цепь)' },
-          forcedInduction: '@na', injection: '@direct', timingDrive: '@chain',
-          gearbox: '@auto7',
+ gearbox: '@auto7',
           clutchDmf: '@torqueConv', payloadRoof: '525 kg · 100 kg', towingBraked: '1,800 kg',
-          sprint0100: '6.2 s', topSpeed: '250 km/h', peakTorque: '365 Nm @ 3,000 rpm',
-          passingPunch: { en: 'Crisp 292 HP V6 Punch', de: 'Druckvoller 292-PS-V6', ru: 'Сочный подхват 292 л.с. V6' },
-          realWorldFuel: '9.1–10.1 L/100km', tankRange: '66 L (~685 km)', euroNorm: 'Euro 5 (Petrol)', taxInsurance: '@tierHigh', serviceWear: '@tierHigh'
+          sprint0100: '6.2 s', topSpeed: '250 km/h', realWorldFuel: '9.1–10.1 L/100km', tankRange: '66 L (~685 km)', euroNorm: 'Euro 5 (Petrol)', taxInsurance: '@tierHigh', serviceWear: '@tierHigh'
         },
         subStats: {
-          powertrainDurability: {
-            score: 6.9,
-            badges: {
-              en: ['No Balance-Shaft Risk', 'Watch Piezo Injectors & NOx'],
-              de: ['Ohne Wellenproblem', 'Piezo-Injektoren & NOx beachten'],
-              ru: ['Без дефекта балансира', 'Дорогие пьезофорсунки и NOx']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'M272 DE35 (CGI) · 3,498 cc V6' }, { k: 'architecture', v: { en: '90° V6 Aluminium · Piezo Direct Injection (Rare Spec)', de: '90°-V6 Alu · Piezo-Direkteinspritzung (selten)', ru: 'V6 90° алюминий · Пьезо-прямой впрыск (редкий)' } }], note: { en: 'Faster and ~1 L/100km thriftier than the port-injected C350, though piezo injectors and high-pressure pumps cost more if ever needed.', de: 'Schneller und ~1 L sparsamer als der normale C350, allerdings sind Piezo-Injektoren im Ersatz teurer.', ru: 'Быстрее и экономичнее обычного C350, но пьезофорсунки и ТНВД дороже при замене.' } },
-              forcedInduction: '@naNoTurbo', injection: '@directInjPetrol', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: '292 HP Stratified-Charge V6— Faster & Cleaner Than Standard M272, With Piezo Injector Costs',
-                strengths: [
-                  'Introduced in late 2008, every C 350 CGI features the revised balance-shaft sprocket.',
-                  'Lean-burn stratified direct injection trims real consumption to ~9.6 L/100km.',
-                  'Reaches 200,000–250,000 km when oil, cooling, and timing care stay strictly on schedule.'
-                ],
-                watchouts: [
-                  'Piezo direct-injection fuel injectors, high-pressure pump, and twin NOx exhaust sensors are expensive parts if they fault.',
-                  'Follow annual 10,000–15,000 km synthetic oil intervals and inspect coolant hoses for age seepage.'
-                ],
-                beforeYouBuy: [
-                  'Start the engine dead cold and sniff for unburnt fuel— leaking direct-injection fuel injectors are expensive on this rare model.',
-                  'Check service bills for replaced exhaust gas sensors and high-pressure fuel pump work.',
-                  'Verify the intake manifold flap linkage moves freely and the 7-speed automatic shifts cleanly.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km • 1–3 yrs',
-                    action: 'Annual 8-litre synthetic oil change (every 10–15k / 1 yr) & 2-yr brake fluid flush',
-                    cost: '€190–300',
-                    ifIgnored: 'Stretched V6 oil intervals coat timing gears & gum up plastic intake flaps early',
-                    damageCost: '€1,800–3,000'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50,000–100,000 km • 4–7 yrs',
-                    action: 'Change 7G-Tronic auto oil (60k / 4–5 yrs), plugs & check 6-yr aging belt, seals & early fuel injector check',
-                    cost: '€420–680',
-                    ifIgnored: 'Aged "lifetime" gearbox fluid wears 7-speed plate & 6-yr plastic seals dry/weep',
-                    damageCost: '€1,600–2,700'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100,000–135,000 km • 7–9 yrs',
-                    action: 'Clean carbon from intake ports & replace spark plugs / rear oil seals',
-                    cost: '€450–720',
-                    ifIgnored: 'Shaky morning starts & oil dripping onto exhaust pipes (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,300–2,100'
-                  },
-                  {
-                    tier: 'red',
-                    km: '125,000–170,000 km • 9–11 yrs',
-                    action: 'Test/replace aging high-pressure piezo fuel injectors & exhaust sensor',
-                    cost: '€1,200–2,400',
-                    ifIgnored: 'Raw fuel washes cylinder walls & wrecks costly catalytic converters',
-                    damageCost: '€3,500–5,500'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '155,000–200,000 km • 11–13 yrs',
-                    action: 'Replace high-pressure fuel pump & intake manifold flap linkage',
-                    cost: '€900–1,450',
-                    ifIgnored: 'No-start conditions, check-engine lights & lost V6 power (rubber/plastic & seals also harden with age)',
-                    damageCost: '€2,400–3,800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '195,000–245,000 km • 13–15+ yrs',
-                    action: 'Service 7-speed gearbox sensor plate, fluid & engine mounts',
-                    cost: '€750–1,150',
-                    ifIgnored: 'Gearbox stuck in limp gear & heavy idle vibration (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,900–3,000'
-                  }
-                ]
-              },
-              de: {
-                headline: '292-PS-V6-Direkteinspritzer — spürbar schneller und sparsamer, aber teure Injektortechnik',
-                strengths: [
-                  'Da erst ab 10/2008 gebaut, besitzen alle C 350 CGI das gehärtete Kettenrad.',
-                  'Dank Mager-Schichtladung rund Durstig (9,6 L/100km) bei 292 PS.',
-                  'Hält 200.000–250.000 km bei strikter Öl-, Kühlungs- und Steuerzeiten-Pflege.'
-                ],
-                watchouts: [
-                  'Schwachstellen sind teure Piezo-Injektoren, Hochdruckpumpe und NOx-Sensoren im Abgasstrang.',
-                  'Jährliche Ölwechsel (10.000–15.000 km) einhalten und Kühlerschläuche auf Alterungsrisse prüfen.'
-                ],
-                beforeYouBuy: [
-                  'Kalt starten und auf Benzingeruch sowie unrunden Lauf achten– die Direkteinspritz-Injektoren dieses seltenen Modells sind teuer.',
-                  'Nach Rechnungen für getauschte NOx-Abgassensoren und Arbeiten an der Hochdruckpumpe fragen.',
-                  'Kunststoff-Hebel am Saugrohr auf freien Lauf prüfen und auf saubere Schaltvorgänge der 7-Gang-Automatik achten.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km • 1–3 J.',
-                    action: 'Jährlich die 8 Liter Synthetiköl wechseln (10–15 Tkm) & alle 2 J. Bremsflüssigkeit erneuern',
-                    cost: '190–300 €',
-                    ifIgnored: 'Überzogenes V6-Altöl verschleißt Steuerketten-Zahnräder & verklebt Saugrohrklappen',
-                    damageCost: '1.800–3.000 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50.000–100.000 km • 4–7 J.',
-                    action: '7G-Tronic-Öl (60 Tkm / 4–5 J.) & Kerzen wechseln sowie 6-J.-Riemen, Dichtungen & Injektor-Prüfung prüfen',
-                    cost: '420–680 €',
-                    ifIgnored: 'Alterndes Automatiköl ruiniert die Steuerplatte; Kunststoffdichtungen härten aus',
-                    damageCost: '1.600–2.700 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100.000–135.000 km • 7–9 J.',
-                    action: 'Einlasskanäle entkoken sowie Zündkerzen & hintere Dichtstopfen wechseln',
-                    cost: '450–720 €',
-                    ifIgnored: 'Ruckelnder Kaltstart & verbrannter Ölgeruch am Auspuff (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.300–2.100 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '125.000–170.000 km • 9–11 J.',
-                    action: 'Piezo-Hochdruckinjektoren & Abgassensor (NOx) prüfen/erneuern',
-                    cost: '1.200–2.400 €',
-                    ifIgnored: 'Tropfende Injektoren ruinieren Zylinderwände und teure Kats (Bauteile & Flüssigkeiten altern auch mit den Jahren)',
-                    damageCost: '3.500–5.500 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '155.000–200.000 km • 11–13 J.',
-                    action: 'Hochdruck-Kraftstoffpumpe & Saugrohrklappen-Einheit ersetzen',
-                    cost: '900–1.450 €',
-                    ifIgnored: 'Startverweigerung, Notlauf & abgebrochene Saugrohrteile (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '2.400–3.800 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '195.000–245.000 km • 13–15+ J.',
-                    action: '7G-Steuerplatte, Getriebeöl & Motorlager erneuern',
-                    cost: '750–1.150 €',
-                    ifIgnored: 'Automatik blockiert im Notprogramm & spürbare Motorvibrationen (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.900–3.000 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: '292-сильный V6 с послойным впрыском— быстрее и экономичнее обычного 3.5, но сложнее в ремонте',
-                strengths: [
-                  'Выпускался с конца 2008 года, поэтому шестерня балансирного вала уже усиленная.',
-                  'Послойный впрыск снижает расход до ~9,6 л/100 км при 292 л.с.',
-                  'Проходит 200 000–250 000 км при строгом контроле масла, охлаждения и ГРМ.'
-                ],
-                watchouts: [
-                  'Главный риск— дорогие пьезофорсунки, ТНВД и датчики оксидов азота NOx.',
-                  'Соблюдайте замену масла раз в 10 000–15 000 км и проверяйте патрубки охлаждения на утечки.'
-                ],
-                beforeYouBuy: [
-                  'На холодном запуске прислушайтесь к ровной работе без запаха бензина— пьезофорсунки на этой редкой версии дорогие.',
-                  'Проверьте в истории замену датчика NOx и проверки топливного насоса высокого давления.',
-                  'Послушать запуск на холодную— холостой ход должен быть ровным без металлического звона цепи.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км • 1–3 года',
-                    action: 'Ежегодная замена 8 литров синтетики (раз в 10–15 тыс.) и смена тормозной раз в 2 года',
-                    cost: '€190–300',
-                    ifIgnored: 'Редкие ТО ускоряют износ звёзд V6 и закоксовывают пластиковые заслонки впуска',
-                    damageCost: '€1 800–3 000'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50 000–100 000 км • 4–7 лет',
-                    action: 'Сменить масло 7G-Tronic (60 тыс. / 4–5 лет), свечи, осмотреть стареющий ремень и проверку форсунок',
-                    cost: '€420–680',
-                    ifIgnored: '«Вечное» масло АКПП стареет и бьёт по плате, а пластик и сальники к 6 годам текут',
-                    damageCost: '€1 600–2 700'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100 000–135 000 км • 7–9 лет',
-                    action: 'Очистить нагар на впуске, заменить свечи и задние уплотнения',
-                    cost: '€450–720',
-                    ifIgnored: 'Тряска по утрам и дым от капель масла на выпуске',
-                    damageCost: '€1 300–2 100'
-                  },
-                  {
-                    tier: 'red',
-                    km: '125 000–170 000 км • 9–11 лет',
-                    action: 'Проверить/заменить пьезофорсунки прямого впрыска и датчик NOx',
-                    cost: '€1 200–2 400',
-                    ifIgnored: 'Текущие форсунки смывают масло со стенок и портят катализаторы (узлы и жидкости также стареют с годами)',
-                    damageCost: '€3 500–5 500'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '155 000–200 000 км • 11–13 лет',
-                    action: 'Заменить ТНВД и впускной коллектор с механизмом заслонок',
-                    cost: '€900–1 450',
-                    ifIgnored: 'Проблемы с запуском, ошибки и риск обрыва заслонок',
-                    damageCost: '€2 400–3 800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '195 000–245 000 км • 13–15+ лет',
-                    action: 'Заменить плату датчиков 7-ступ. АКПП, масло и опоры двигателя',
-                    cost: '€750–1 150',
-                    ifIgnored: 'Аварийный режим автомата и сильная вибрация на холостых (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 900–3 000'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 8.8,
             badges: {
@@ -6853,14 +6168,6 @@ registerAutoDuelVehicle({
               ru: ['0–100 км/ч: 6,2 с', 'Макс. 250 км/ч']
             }
           },
-          midRangeTorquePassing: {
-            score: 8.3,
-            badges: {
-              en: ['365 Nm Strong Mid-Range', 'No Downshift Needed To Pass'],
-              de: ['365 Nm kräftiger Durchzug', 'Überholen ohne Herunterschalten'],
-              ru: ['365 Н·м тяги в середине', 'Уверенный обгон без кикдауна']
-            }
-          },
           handlingAgility: {
             score: 9.0,
             badges: {
@@ -6923,6 +6230,7 @@ registerAutoDuelVehicle({
       },
       {
         id: 'c350-m276',
+        engineRef: 'mb-3.5-m276-306',
         defaultGearboxId: '7g-tronic-plus',
         gearboxes: [{ id: '7g-tronic-plus', isDefault: true }],
         buyerFitGroup: 'v6-petrol',
@@ -7017,229 +6325,11 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '3.5L V6 M276 (306 HP Chain)', de: '3.5L V6 M276 (306 PS Kette)', ru: '3.5L V6 M276 (306 л.с. Цепь)' },
-          forcedInduction: '@na', injection: '@direct', timingDrive: '@chain',
-          gearbox: '@auto7',
+ gearbox: '@auto7',
           clutchDmf: '@torqueConv', payloadRoof: '530 kg · 100 kg', towingBraked: '1,800 kg',
-          sprint0100: '6.0 s', topSpeed: '250 km/h', peakTorque: '370 Nm @ 3,500 rpm',
-          passingPunch: { en: 'Rapid 306 HP V6 Express', de: 'Souveräner 306-PS-Express', ru: 'Мощнейший 306-сильный V6' },
-          realWorldFuel: '8.3–9.3 L/100km', tankRange: '66 L (~750 km)', euroNorm: 'Euro 5 (Petrol)', taxInsurance: '@tierHigh', serviceWear: '@tierModHigh'
+          sprint0100: '6.0 s', topSpeed: '250 km/h', realWorldFuel: '8.3–9.3 L/100km', tankRange: '66 L (~750 km)', euroNorm: 'Euro 5 (Petrol)', taxInsurance: '@tierHigh', serviceWear: '@tierModHigh'
         },
         subStats: {
-          powertrainDurability: {
-            score: 9.3,
-            badges: {
-              en: ['Bulletproof Modern M276 V6', 'Check Tensioner Valves (2011–12)'],
-              de: ['Sehr robuster M276-V6', 'Spanner-Ventile 2011–12 prüfen'],
-              ru: ['Один из лучших V6 M276', 'Клапаны натяжителей (2011–12)']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'M276 DE35 · 3,498 cc 60° V6' }, { k: 'architecture', v: { en: '60° V6 Aluminium · 306 HP Direct Injection + 7G-Tronic Plus', de: '60°-V6 Alu · 306 PS Direkteinspritzung + 7G-Tronic Plus', ru: 'V6 60° алюминий · 306 л.с. DI + 7G-Tronic Plus' } }], note: { en: 'Crown jewel of the non-AMG W204 range: 6.0 s sprint, only 8.8 L/100km, and rock-solid M276 reliability once chain check-valves are updated.', de: 'Krönung aller Nicht-AMG-W204: 6,0 s auf 100, nur 8,8 L Verbrauch und sehr hoher M276-Langzeitqualität.', ru: 'Жемчужина линейки W204 (кроме AMG): 6,0 с до 100, расход всего 8,8 л и отличный ресурс мотора M276.' } },
-              forcedInduction: '@naNoTurbo', injection: '@directInjPetrol', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'Mercedes’ Modern 60° M276 V6— 306 HP Muscle with Class-Leading Reliability & Economy',
-                strengths: [
-                  'True 60° V6 Architecture: Eliminates the M272’s balance shaft entirely, delivering smoother operation and vastly better durability.',
-                  'Multi-spark ignition and BlueDirect injection cut consumption to ~8.8 L/100km despite 306 HP.',
-                  'Expected to run 280,000–300,000+ km with basic scheduled maintenance.'
-                ],
-                watchouts: [
-                  '2011–2012 builds can rattle for 2 seconds on cold start if early chain tensioners lack check-valves (straightforward Mercedes TSB update).',
-                  'High-mileage piezo injectors and camshaft position sensors (oil wicking check) are worth inspecting.'
-                ],
-                beforeYouBuy: [
-                  'Start the engine dead cold with the bonnet open: a sharp 2-second rattle points to missing upgraded timing chain check valves.',
-                  'Listen to a stone-cold start for steady idle and zero metallic timing-chain rattle.',
-                  'Check the oil dipstick and coolant expansion tank for clean fluids without milky residue.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km • 1–3 yrs',
-                    action: 'Annual 8-litre synthetic oil change (every 10–15k / 1 yr) & 2-yr brake fluid flush',
-                    cost: '€190–300',
-                    ifIgnored: 'Stretched V6 oil intervals coat timing gears & gum up plastic intake flaps early',
-                    damageCost: '€1,800–3,000'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50,000–100,000 km • 4–7 yrs',
-                    action: 'Change 7G-Tronic auto oil (60k / 4–5 yrs), plugs & check 6-yr aging belt, seals & cam-sensor oil blockers & 4MATIC oil',
-                    cost: '€420–680',
-                    ifIgnored: 'Aged "lifetime" gearbox fluid wears 7-speed plate & 6-yr plastic seals dry/weep',
-                    damageCost: '€1,600–2,700'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100,000–135,000 km • 7–9 yrs',
-                    action: 'Fit protective oil-blocker pigtails on front cam sensors & fresh plugs',
-                    cost: '€250–400',
-                    ifIgnored: 'Creeping oil silently ruins sensors and main engine computer (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,600–2,800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '125,000–170,000 km • 9–11 yrs',
-                    action: 'Install updated chain tensioners & check valves if cold rattle appears',
-                    cost: '€700–1,200',
-                    ifIgnored: 'Dry cold starts wear timing chains and cam gears prematurely (components & fluids also degrade over years)',
-                    damageCost: '€2,800–4,600'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '160,000–205,000 km • 11–13 yrs',
-                    action: 'Reseal front timing covers & replace aging ignition coils / coolant hose',
-                    cost: '€550–900',
-                    ifIgnored: 'Oil dripping onto alternator & sudden highway misfires',
-                    damageCost: '€1,400–2,300'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '195,000–245,000 km • 13–15+ yrs',
-                    action: 'Clean direct-injection intake carbon, change gearbox fluid & engine mounts',
-                    cost: '€700–1,100',
-                    ifIgnored: 'Rough idle, sluggish throttle & worn 7-speed gearbox clutches (rubber/plastic & seals also harden with age)',
-                    damageCost: '€2,000–3,200'
-                  }
-                ]
-              },
-              de: {
-                headline: 'Moderner 60°-V6 (M276, 306 PS)— die Krone der nicht-AMG W204 mit Top-Haltbarkeit',
-                strengths: [
-                  'Konstruktiv robuster als der alte M272 und extrem laufruhig.',
-                  'Trotz 306 PS liegt der Realverbrauch dank BlueDirect bei rund 8,8 L/100km.',
-                  'Läuft bei normaler Grundwartung zuverlässig 280.000–300.000+ km.'
-                ],
-                watchouts: [
-                  'Frühe 2011–2012er M276 können beim Kaltstart kurz rasseln, falls noch keine Rückschlagventile an den Kettenspannern verbaut wurden (einfaches Update).',
-                  'Stecker der Nockenwellensensoren auf Ölfeuchtigkeit kontrollieren.'
-                ],
-                beforeYouBuy: [
-                  'Kaltstart bei offener Haube anhören: Ein kurzes, hartes Rasseln für 2 Sekunden deutet auf fehlende Rückschlagventile an den Kettenspannern hin.',
-                  'Die vier vorderen Nockenwellen-Stecker auf Ölfeuchte prüfen, bevor Öl in den Kabelbaum kriecht.',
-                  'Vordere Stirndeckel auf Schwitzöl prüfen und saubere Schaltvorgänge der 7G-Plus-Automatik testen.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km • 1–3 J.',
-                    action: 'Jährlich die 8 Liter Synthetiköl wechseln (10–15 Tkm) & alle 2 J. Bremsflüssigkeit erneuern',
-                    cost: '190–300 €',
-                    ifIgnored: 'Überzogenes V6-Altöl verschleißt Steuerketten-Zahnräder & verklebt Saugrohrklappen',
-                    damageCost: '1.800–3.000 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50.000–100.000 km • 4–7 J.',
-                    action: '7G-Tronic-Öl (60 Tkm / 4–5 J.) & Kerzen wechseln sowie 6-J.-Riemen, Dichtungen & Ölstoppkabel & ggf. 4MATIC-Öl prüfen',
-                    cost: '420–680 €',
-                    ifIgnored: 'Alterndes Automatiköl ruiniert die Steuerplatte; Kunststoffdichtungen härten aus',
-                    damageCost: '1.600–2.700 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100.000–135.000 km • 7–9 J.',
-                    action: 'Ölstoppkabel an den vorderen Sensoren nachrüsten & Zündkerzen wechseln',
-                    cost: '250–400 €',
-                    ifIgnored: 'Kriechöl wandert bis in Lambdasonden und Motorsteuergerät (Bauteile & Flüssigkeiten altern auch mit den Jahren)',
-                    damageCost: '1.600–2.800 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '125.000–170.000 km • 9–11 J.',
-                    action: 'Verbesserte Kettenspanner & Rückschlagventile bei Kaltstartrasseln einbauen',
-                    cost: '700–1.200 €',
-                    ifIgnored: 'Trockene Kaltstarts verschleißen Kette und Nockenwellenversteller (Bauteile & Flüssigkeiten altern auch mit den Jahren)',
-                    damageCost: '2.800–4.600 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '160.000–205.000 km • 11–13 J.',
-                    action: 'Vordere Stirndeckel abdichten sowie Zündspulen & Kühlschlauch erneuern',
-                    cost: '550–900 €',
-                    ifIgnored: 'Öl tropft auf die Lichtmaschine & plötzliche Zündaussetzer (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.400–2.300 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '195.000–245.000 km • 13–15+ J.',
-                    action: 'Einlasskanäle reinigen, Automatiköl wechseln & Motorlager tauschen',
-                    cost: '700–1.100 €',
-                    ifIgnored: 'Unruhiger Leerlauf, träge Gasannahme & Getriebeverschleiß (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '2.000–3.200 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'Современный 60° V6 (M276, 306 л.с.)— лучший не-AMG двигатель W204 с огромным ресурсом',
-                strengths: [
-                  'Лишён слабых мест предыдущего M272 и работает мягче.',
-                  'При 306 л.с. реальный расход составляет около 8,8 л/100 км.',
-                  'При регулярном базовом обслуживании ресурс составляет 280 000–300 000+ км.'
-                ],
-                watchouts: [
-                  'На моторах 2011–2012 гг. возможен короткий треск при холодном пуске— лечится установкой обратных клапанов и новых натяжителей цепи.',
-                  'Проверять разъёмы датчиков распредвала на сухость и следить за качеством бензина.'
-                ],
-                beforeYouBuy: [
-                  'При открытом капоте на холодную послушайте первые 2 секунды: резкий треск говорит об износе натяжителей без обратных клапанов.',
-                  'Осмотрите четыре передних разъёма датчиков распредвалов— масло не должно идти по проводам в проводку.',
-                  'Послушать запуск на холодную— холостой ход должен быть ровным без металлического звона цепи.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км • 1–3 года',
-                    action: 'Ежегодная замена 8 литров синтетики (раз в 10–15 тыс.) и смена тормозной раз в 2 года',
-                    cost: '€190–300',
-                    ifIgnored: 'Редкие ТО ускоряют износ звёзд V6 и закоксовывают пластиковые заслонки впуска',
-                    damageCost: '€1 800–3 000'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50 000–100 000 км • 4–7 лет',
-                    action: 'Сменить масло 7G-Tronic (60 тыс. / 4–5 лет), свечи, осмотреть стареющий ремень и защиту проводки от масла',
-                    cost: '€420–680',
-                    ifIgnored: '«Вечное» масло АКПП стареет и бьёт по плате, а пластик и сальники к 6 годам текут',
-                    damageCost: '€1 600–2 700'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100 000–135 000 км • 7–9 лет',
-                    action: 'Установить защитные переходники на передние датчики и заменить свечи',
-                    cost: '€250–400',
-                    ifIgnored: 'Масло по жгуту проводов выводит из строя блок управления (узлы и жидкости также стареют с годами)',
-                    damageCost: '€1 600–2 800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '125 000–170 000 км • 9–11 лет',
-                    action: 'Поставить обновлённые натяжители и обратные клапаны при шуме на запуске',
-                    cost: '€700–1 200',
-                    ifIgnored: 'Масляное голодание при пуске изнашивает цепи и фазорегуляторы (узлы и жидкости также стареют с годами)',
-                    damageCost: '€2 800–4 600'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '160 000–205 000 км • 11–13 лет',
-                    action: 'Переуплотнить передние крышки, заменить катушки и шланг охлаждения',
-                    cost: '€550–900',
-                    ifIgnored: 'Масло попадает на генератор, возникают пропуски зажигания (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 400–2 300'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '195 000–245 000 км • 13–15+ лет',
-                    action: 'Очистить впуск от нагара, поменять масло в АКПП и опоры двигателя',
-                    cost: '€700–1 100',
-                    ifIgnored: 'Вибрация на холостых, вялый отклик и износ автомата (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€2 000–3 200'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 9.2,
             badges: {
@@ -7326,14 +6416,6 @@ registerAutoDuelVehicle({
               en: ['0–100 km/h: 6.0 s', '250 km/h Top Speed'],
               de: ['0–100 km/h: 6,0 s', '250 km/h Spitze'],
               ru: ['0–100 км/ч: 6,0 с', 'Макс. 250 км/ч']
-            }
-          },
-          midRangeTorquePassing: {
-            score: 8.1,
-            badges: {
-              en: ['370 Nm Strong Mid-Range', 'No Downshift Needed To Pass'],
-              de: ['370 Nm kräftiger Durchzug', 'Überholen ohne Herunterschalten'],
-              ru: ['370 Н·м тяги в середине', 'Уверенный обгон без кикдауна']
             }
           },
           handlingAgility: {
@@ -8369,6 +7451,7 @@ registerAutoDuelVehicle({
       },
       {
         id: 'c200-cdi-om651',
+        engineRef: 'mb-2.1-om651-136',
         defaultGearboxId: '7g-tronic-plus',
         gearboxes: [
           { id: '7g-tronic-plus', isDefault: true },
@@ -8472,228 +7555,11 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '2.1L I4 OM651 CDI 136', de: '2.1L Reihenvierzylinder OM651', ru: '2.1L R4 OM651 CDI 136' },
-          forcedInduction: '@turbo', injection: '@commonRail', timingDrive: '@chain',
-          gearbox: '@auto7',
+ gearbox: '@auto7',
           clutchDmf: '@torqueConv', payloadRoof: '530 kg · 100 kg', towingBraked: '1,800 kg',
-          sprint0100: '9.1 s', topSpeed: '218 km/h', peakTorque: '360 Nm @ 1,600 rpm',
-          passingPunch: { en: 'Strong 360 Nm Mid-Range', de: 'Souveräne 360 Nm Durchzug', ru: 'Уверенная тяга 360 Н·м' },
-          realWorldFuel: '5.1–5.9 L/100km', tankRange: '66 L (~1,200 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierMod', serviceWear: '@tierMod'
+          sprint0100: '9.1 s', topSpeed: '218 km/h', realWorldFuel: '5.1–5.9 L/100km', tankRange: '66 L (~1,200 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierMod', serviceWear: '@tierMod'
         },
         subStats: {
-          powertrainDurability: {
-            score: 8.0,
-            badges: {
-              en: ['360 Nm OM651 Workhorse', 'Verify Injector Recall & Chain'],
-              de: ['360 Nm OM651 Dauerläufer', 'Injektor-Rückruf & Kette prüfen'],
-              ru: ['Тяговитый OM651 (360 Н·м)', 'Проверить форсунки и цепь']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'OM651 DE22 LA · 2,143 cc' }, { k: 'architecture', v: { en: 'Inline-4 Cast-Iron Diesel · Single Turbo + 360 Nm', de: 'Reihenvierzylinder Grauguss · Mono-Turbo + 360 Nm', ru: 'Рядный 4-цил. чугун · Одна турбина + 360 Н·м' } }], note: { en: 'Huge 90 Nm torque jump over the older OM646 C200 CDI while burning less fuel (1,200 km range); inspect coolant flange and rear timing chain.', de: 'Satte 90 Nm mehr als der alte OM646 bei geringerem Verbrauch (1.200 km Reichweite); Kühlwasserstutzen & hintere Kette prüfen.', ru: 'На 90 Н·м тяговитее старого OM646 при меньшем расходе (1 200 км на баке); следите за фланцем ОЖ и задней цепью.' } },
-              forcedInduction: '@turboDiesel', injection: '@commonRailDi', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'Huge 360 Nm Upgrade Over Earlier OM646— High-Mileage Champion Once Recall-Updated',
-                strengths: [
-                  'Despite keeping 136 HP for German insurance classes, torque jumps from 270 to 360 Nm for far stronger real-world flexibility.',
-                  'Updated post-2011 OM651 units routinely clock 300,000–450,000 km on European highways.'
-                ],
-                watchouts: [
-                  '2009–2011 cars must have had the Delphi piezo-injector replacement completed; listen for rear-mounted simplex timing chain rattle on cold start.',
-                  'Inspect plastic water pump / thermostat neck coolant leaks and oil-cooler housing seals.'
-                ],
-                beforeYouBuy: [
-                  'Listen closely on a cold start near the dashboard firewall— the timing chain is at the rear and rattling means an expensive job.',
-                  'Check service invoices to verify early piezo fuel injectors were swapped under the factory recall.',
-                  'Inspect around the left engine mount and plastic fuel filter neck for dried coolant leaks.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km • 1–3 yrs',
-                    action: 'Annual 10–15,000 km low-ash oil (never 25k!), diesel fuel filter & regular highway runs',
-                    cost: '€190–310',
-                    ifIgnored: 'Diluted 25k oil wears chain/turbos early & city commutes choke soot filter',
-                    damageCost: '€1,600–2,800'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50,000–100,000 km • 4–7 yrs',
-                    action: 'Change 5-AT/7G auto oil (60–80k / 5 yrs) & check 6-yr aging rubber belt, hoses & plastic coolant housing & recall injectors',
-                    cost: '€380–620',
-                    ifIgnored: 'Aged automatic oil shifts hard & 6-yr heat-aged plastic/rubber leaks coolant/boost',
-                    damageCost: '€1,400–2,400'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100,000–140,000 km • 7–9 yrs',
-                    action: 'Replace leaking plastic water pump & plastic coolant housing neck',
-                    cost: '€380–620',
-                    ifIgnored: 'Stealthy coolant leaks causing sudden overheating warning (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,500–2,500'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '135,000–180,000 km • 9–11 yrs',
-                    action: 'Swap split boost hose, clean soot filter & service gearbox oil',
-                    cost: '€480–800',
-                    ifIgnored: 'Loss of boost power, warning lights & harsh shifting (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,400–2,400'
-                  },
-                  {
-                    tier: 'red',
-                    km: '165,000–215,000 km • 11–13 yrs',
-                    action: 'Replace stretched rear timing chain & guides (gearbox-out work)',
-                    cost: '€1,350–2,100',
-                    ifIgnored: 'Snapped timing chain destroying valves and camshafts (components & fluids also degrade over years)',
-                    damageCost: '€3,800–5,800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '200,000–250,000 km • 13–15+ yrs',
-                    action: 'Service diesel injectors, glow plugs & worn dual-mass flywheel / clutch',
-                    cost: '€850–1,400',
-                    ifIgnored: 'Rattling vibration at idle & slipping clutch under highway load (rubber/plastic & seals also harden with age)',
-                    damageCost: '€2,000–3,100'
-                  }
-                ]
-              },
-              de: {
-                headline: '90 Nm stärker als der alte OM646— nach Injektor-Update ein erstklassiger Langstreckenläufer',
-                strengths: [
-                  'Bei identischen 136 PS bietet der OM651 spürbar mehr Durchzug als der frühe OM646.',
-                  'Ab Modelljahr 2012 technisch ausgereift für 300.000+ km.',
-                  'Erreicht bei Ölwechseln alle 10.000–15.000 km rund 240.000–280.000+ km.'
-                ],
-                watchouts: [
-                  'Baujahre 2009–2011 zwingend auf erfolgte Delphi-Injektor-Umrüstung prüfen; auf Rasseln der hinteren Steuerkette achten.',
-                  'Kunststoff-Wasserpumpe und Ölfiltergehäuse-Dichtungen auf Dichtheit kontrollieren.'
-                ],
-                beforeYouBuy: [
-                  'Nach Belegen fragen, ob anfällige frühe Piezo-Injektoren per Rückruf gegen die haltbareren Injektoren getauscht wurden.',
-                  'Links am Motor und am Kraftstofffilter-Stutzen nach angetrockneten Kühlwasser-Spuren suchen.',
-                  'Kalten Motor starten und auf ruhigen Leerlauf ohne Injektor-Nageln oder blauen Rauch achten.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km • 1–3 J.',
-                    action: 'Jährlich alle 10–15 Tkm Low-Ash-Öl (nie 25 Tkm!), Dieselfilter & regelmäßige Autobahnfahrten',
-                    cost: '190–310 €',
-                    ifIgnored: 'Mit Diesel verdünntes 25.000er-Öl verschleißt Kette/Lader; Stadtbetrieb verrußt DPF',
-                    damageCost: '1.600–2.800 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50.000–100.000 km • 4–7 J.',
-                    action: 'Automatiköl (60–80 Tkm / 5 J.) wechseln sowie 6-J.-Keilriemen, Schläuche & Kühlwasserstutzen & Injektoren prüfen',
-                    cost: '380–620 €',
-                    ifIgnored: 'Altes Getriebeöl ruckt & gealterte Kunststoff-/Gummiteile verlieren Wasser oder Druck',
-                    damageCost: '1.400–2.400 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100.000–140.000 km • 7–9 J.',
-                    action: 'Kunststoff-Wasserpumpe & undichten Kühlwasserstutzen vorsorglich tauschen',
-                    cost: '380–620 €',
-                    ifIgnored: 'Schleichender Wasserverlust bis zur Überhitzung auf langer Fahrt (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.500–2.500 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '135.000–180.000 km • 9–11 J.',
-                    action: 'Ladedruckschlauch ersetzen, Partikelfilter reinigen & Getriebeöl wechseln',
-                    cost: '480–800 €',
-                    ifIgnored: 'Notlauf unter Last, Warnleuchten & ruckelnde Gangwechsel (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.400–2.400 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '165.000–215.000 km • 11–13 J.',
-                    action: 'Hintere Steuerkette & Spanner tauschen (Ausbau des Getriebes nötig)',
-                    cost: '1.350–2.100 €',
-                    ifIgnored: 'Reißende Steuerkette mit schwerem Motorschaden im Zylinderkopf (Bauteile & Flüssigkeiten altern auch mit den Jahren)',
-                    damageCost: '3.800–5.800 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '200.000–250.000 km • 13–15+ J.',
-                    action: 'Injektoren prüfen, Glühkerzen erneuern & Zweimassenschwungrad warten',
-                    cost: '850–1.400 €',
-                    ifIgnored: 'Klappern im Stand & durchrutschende Kupplung bei Überholmanövern (Bauteile & Flüssigkeiten altern auch mit den Jahren)',
-                    damageCost: '2.000–3.100 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'На 90 Н·м тяговитее прежнего OM646— отличный трассовый дизель после отзывной кампании',
-                strengths: [
-                  'При тех же 136 л.с. (выгодная страховка в Германии) едет намного увереннее старого OM646.',
-                  'Машины 2012–2014 гг. спокойно выхаживают за 350 тыс. км.',
-                  'Способен пройти 240 000–280 000+ км при замене масла каждые 10 000–15 000 км.'
-                ],
-                watchouts: [
-                  'На авто 2009–2011 гг. проверить замену проблемных форсунок Delphi и отсутствие шума задней цепи ГРМ.',
-                  'Осматривать пластиковый узел помпы/термостата и прокладки теплообменника.'
-                ],
-                beforeYouBuy: [
-                  'На холодную прислушайтесь в районе щита салона: цепь стоит сзади, и её лязг означает дорогой ремонт.',
-                  'Уточните по чекам, заменили ли ранние капризные пьезофорсунки по отзывной кампании на надёжные.',
-                  'Осмотрите левую часть мотора и штуцер топливного фильтра на следы подтекающего антифриза.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км • 1–3 года',
-                    action: 'Масло Low-Ash строго раз в 10–15 тыс. (не 25 тыс.!), топливный фильтр и выезд на трассу',
-                    cost: '€190–310',
-                    ifIgnored: 'Разжиженное масло изнашивает цепь и турбину, а пробки рано забивают фильтр сажи',
-                    damageCost: '€1 600–2 800'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50 000–100 000 км • 4–7 лет',
-                    action: 'Сменить масло АКПП (60–80 тыс. / 5 лет), проверить старые к 6 годам ремень, шланги и пластиковый патрубок и форсунки',
-                    cost: '€380–620',
-                    ifIgnored: 'Старая жидкость портит автомат, а пластик и резина к 6 годам теряют герметичность',
-                    damageCost: '€1 400–2 400'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100 000–140 000 км • 7–9 лет',
-                    action: 'Заменить текущую пластиковую помпу и штуцер системы охлаждения',
-                    cost: '€380–620',
-                    ifIgnored: 'Незаметная потеря антифриза и перегрев на трассе (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 500–2 500'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '135 000–180 000 км • 9–11 лет',
-                    action: 'Заменить лопнувший шланг наддува, промыть сажевый фильтр и сменить масло КПП',
-                    cost: '€480–800',
-                    ifIgnored: 'Падение тяги, аварийный режим и жёсткие переключения (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 400–2 400'
-                  },
-                  {
-                    tier: 'red',
-                    km: '165 000–215 000 км • 11–13 лет',
-                    action: 'Заменить заднюю цепь ГРМ и натяжитель (со снятием коробки передач)',
-                    cost: '€1 350–2 100',
-                    ifIgnored: 'Обрыв цепи с тяжёлым разрушением головки блока (узлы и жидкости также стареют с годами)',
-                    damageCost: '€3 800–5 800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '200 000–250 000 км • 13–15+ лет',
-                    action: 'Проверить форсунки, свечи накала и заменить двухмассовый маховик/сцепление',
-                    cost: '€850–1 400',
-                    ifIgnored: 'Стук на холостых и пробуксовка при обгоне (узлы и жидкости также стареют с годами)',
-                    damageCost: '€2 000–3 100'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 9.0,
             badges: {
@@ -8780,14 +7646,6 @@ registerAutoDuelVehicle({
               en: ['0–100 km/h: 9.1 s', '218 km/h Top Speed'],
               de: ['0–100 km/h: 9,1 s', '218 km/h Spitze'],
               ru: ['0–100 км/ч: 9,1 с', 'Макс. 218 км/ч']
-            }
-          },
-          midRangeTorquePassing: {
-            score: 8.6,
-            badges: {
-              en: ['360 Nm Strong Mid-Range', 'No Downshift Needed To Pass'],
-              de: ['360 Nm kräftiger Durchzug', 'Überholen ohne Herunterschalten'],
-              ru: ['360 Н·м тяги в середине', 'Уверенный обгон без кикдауна']
             }
           },
           handlingAgility: {
@@ -9336,6 +8194,7 @@ registerAutoDuelVehicle({
       },
       {
         id: 'c220-cdi-om651',
+        engineRef: 'mb-2.1-om651-170',
         defaultGearboxId: '7g-tronic-plus',
         gearboxes: [
           { id: '7g-tronic-plus', isDefault: true },
@@ -9439,229 +8298,11 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '2.1L I4 OM651 170 (Bi-Turbo)', de: '2.1L Reihenvierzylinder OM651', ru: '2.1L R4 OM651 170 (Би-турбо)' },
-          forcedInduction: '@twinTurbo', injection: '@commonRail', timingDrive: '@chain',
-          gearbox: '@auto7',
+ gearbox: '@auto7',
           clutchDmf: '@torqueConv', payloadRoof: '530 kg · 100 kg', towingBraked: '1,800 kg',
-          sprint0100: '8.1 s', topSpeed: '232 km/h', peakTorque: '400 Nm @ 1,400 rpm',
-          passingPunch: { en: 'Instant 400 Nm Twin-Turbo', de: 'Sofortige 400 Nm (Bi-Turbo)', ru: 'Мгновенные 400 Н·м (Би-турбо)' },
-          realWorldFuel: '5.2–6.0 L/100km', tankRange: '66 L (~1,180 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierMod', serviceWear: '@tierMod'
+          sprint0100: '8.1 s', topSpeed: '232 km/h', realWorldFuel: '5.2–6.0 L/100km', tankRange: '66 L (~1,180 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierMod', serviceWear: '@tierMod'
         },
         subStats: {
-          powertrainDurability: {
-            score: 8.3,
-            badges: {
-              en: ['400 Nm Sequential Bi-Turbo', 'Verify Recall Injectors & Chain'],
-              de: ['400 Nm Register-Bi-Turbo', 'Injektor-Update & Kette prüfen'],
-              ru: ['Би-турбо OM651 (400 Н·м)', 'Обновл. форсунки и цепь ГРМ']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'OM651 DE22 LA (170 HP) · 2,143 cc' }, { k: 'architecture', v: { en: 'Inline-4 Cast-Iron · Sequential Twin-Turbo + Rear Chain', de: 'Reihenvierzylinder Grauguss · Stufenaufladung + Heckkette', ru: 'Рядный 4-цил. чугун · Последовательный би-турбо + задняя цепь' } }], note: { en: 'The #1 European bestseller W204: 400 Nm from just 1,400 rpm, 1,180 km range, and slick 7G-Tronic Plus; watch rear chain tensioner & coolant flange.', de: 'Der meistgekaufte W204: 400 Nm schon ab 1.400/min, 1.180 km Reichweite und 7G-Tronic Plus; hintere Kette & Kühlwasserflansch prüfen.', ru: 'Хит продаж W204: 400 Н·м с 1 400 об/мин, 1 180 км на баке и 7G-Tronic Plus; контролируйте цепь и фланец ОЖ.' } },
-              forcedInduction: '@turboDiesel', injection: '@commonRailDi', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'The Iconic W204 C 220 CDI— Sequential Bi-Turbo Torque Built for 400,000+ km Autobahn Life',
-                strengths: [
-                  'A small high-pressure turbo eliminates lag at 1,400 rpm while the large turbo delivers 400 Nm effortlessly on the Autobahn.',
-                  'Every independent Mercedes specialist knows the OM651 inside-out with plentiful OEM and aftermarket parts.',
-                  'Capable of 240,000–280,000+ km with timely 10,000–15,000 km oil changes.'
-                ],
-                watchouts: [
-                  'Confirm 2009–2011 cars received the Mercedes recall replacement of Delphi piezo injectors; listen for cold-start chain rattle from the rear-mounted timing chain.',
-                  'Inspect the plastic coolant outlet / water pump housing and oil-filter cooler seals for slow seepage.'
-                ],
-                beforeYouBuy: [
-                  'Confirm with paperwork that early piezo fuel injectors (on 2009–2011 models) were replaced under the Mercedes recall.',
-                  'Test brisk highway acceleration— a split twin-turbo boost hose or plastic intake leak will trigger instant limp mode.',
-                  'Start the engine cold and verify smooth idle with no injector knock or blue-grey smoke.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km • 1–3 yrs',
-                    action: 'Annual 10–15,000 km low-ash oil (never 25k!), diesel fuel filter & regular highway runs',
-                    cost: '€190–310',
-                    ifIgnored: 'Diluted 25k oil wears chain/turbos early & city commutes choke soot filter',
-                    damageCost: '€1,600–2,800'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50,000–100,000 km • 4–7 yrs',
-                    action: 'Change 5-AT/7G auto oil (60–80k / 5 yrs) & check 6-yr aging rubber belt, hoses & twin-turbo hoses & plastic water pump',
-                    cost: '€380–620',
-                    ifIgnored: 'Aged automatic oil shifts hard & 6-yr heat-aged plastic/rubber leaks coolant/boost',
-                    damageCost: '€1,400–2,400'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100,000–140,000 km • 7–9 yrs',
-                    action: 'Replace leaking plastic water pump & plastic fuel filter coolant neck',
-                    cost: '€380–620',
-                    ifIgnored: 'Coolant loss cracks engine head if driven low on fluid (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,600–2,600'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '135,000–180,000 km • 9–11 yrs',
-                    action: 'Replace split twin-turbo boost hoses & clean soot filter / EGR valve',
-                    cost: '€480–820',
-                    ifIgnored: 'Sudden limp mode when overtaking & choked exhaust (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,500–2,500'
-                  },
-                  {
-                    tier: 'red',
-                    km: '160,000–210,000 km • 11–13 yrs',
-                    action: 'Replace rear timing chain & tensioner (requires gearbox removal)',
-                    cost: '€1,400–2,150',
-                    ifIgnored: 'Snapped single-row rear chain destroys internal engine parts (components & fluids also degrade over years)',
-                    damageCost: '€4,000–6,000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '200,000–250,000 km • 13–15+ yrs',
-                    action: 'Service injectors, twin-turbo vacuum valves & 7-speed oil / flywheel',
-                    cost: '€900–1,450',
-                    ifIgnored: 'Smoky starts, sluggish twin-turbo handoff & transmission wear (components & fluids also degrade over years)',
-                    damageCost: '€2,200–3,400'
-                  }
-                ]
-              },
-              de: {
-                headline: 'Der meistgekaufte W204 Deutschlands— 400 Nm Register-Bi-Turbo für höchste Laufleistungen',
-                strengths: [
-                  'Kleiner Lader für spontanen Antritt ab 1.400 U/min, großer Lader für souveränes Autobahntempo mit 400 Nm.',
-                  'Jede freie Werkstatt kennt den OM651 perfekt— günstige Versorgung für 400.000+ km.',
-                  'Erreicht bei Ölwechseln alle 10.000–15.000 km rund 240.000–280.000+ km.'
-                ],
-                watchouts: [
-                  'Bei Baujahren 2009–2011 prüfen, ob der Rückruf der Delphi-Injektoren durchgeführt wurde; hintere Steuerkette beim Kaltstart abhören.',
-                  'Kunststoff-Wasserpumpe, Kühlmittelstutzen am Kraftstofffilter und Ölfiltergehäuse-Dichtung.'
-                ],
-                beforeYouBuy: [
-                  'Bei 2009–2011er Modellen per Rechnung prüfen, ob frühe Piezo-Injektoren im Werk-Rückruf ersetzt wurden.',
-                  'Zügig auf Landstraße/Autobahn durchbeschleunigen– gerissene Biturbo-Schläuche lösen sofort den Notlauf aus.',
-                  'Kalten Motor starten und auf ruhigen Leerlauf ohne Injektor-Nageln oder blauen Rauch achten.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km • 1–3 J.',
-                    action: 'Jährlich alle 10–15 Tkm Low-Ash-Öl (nie 25 Tkm!), Dieselfilter & regelmäßige Autobahnfahrten',
-                    cost: '190–310 €',
-                    ifIgnored: 'Mit Diesel verdünntes 25.000er-Öl verschleißt Kette/Lader; Stadtbetrieb verrußt DPF',
-                    damageCost: '1.600–2.800 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50.000–100.000 km • 4–7 J.',
-                    action: 'Automatiköl (60–80 Tkm / 5 J.) wechseln sowie 6-J.-Keilriemen, Schläuche & Biturbo-Schläuche & Wasserpumpe prüfen',
-                    cost: '380–620 €',
-                    ifIgnored: 'Altes Getriebeöl ruckt & gealterte Kunststoff-/Gummiteile verlieren Wasser oder Druck',
-                    damageCost: '1.400–2.400 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100.000–140.000 km • 7–9 J.',
-                    action: 'Kunststoff-Wasserpumpe & Kühlwasserstutzen am Kraftstofffilter erneuern',
-                    cost: '380–620 €',
-                    ifIgnored: 'Unbemerkter Wasserverlust bis zur Überhitzung auf der Autobahn (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.600–2.600 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '135.000–180.000 km • 9–11 J.',
-                    action: 'Biturbo-Ladeluftschläuche tauschen & Partikelfilter samt Abgasventil reinigen',
-                    cost: '480–820 €',
-                    ifIgnored: 'Plötzlicher Leistungsverlust beim Überholen & verstopfter Auspuff (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.500–2.500 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '160.000–210.000 km • 11–13 J.',
-                    action: 'Hintere Steuerkette & Spanner ersetzen (Getriebeausbau erforderlich)',
-                    cost: '1.400–2.150 €',
-                    ifIgnored: 'Reißende Einreihkette führt zum Totalschaden am Zylinderkopf (Bauteile & Flüssigkeiten altern auch mit den Jahren)',
-                    damageCost: '4.000–6.000 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '200.000–250.000 km • 13–15+ J.',
-                    action: 'Injektoren prüfen, Turbo-Unterdruckventile & Getriebeöl/Schwungrad warten',
-                    cost: '900–1.450 €',
-                    ifIgnored: 'Ruckelnder Biturbo-Übergang, Qualm & Getriebeverschleiß (Bauteile & Flüssigkeiten altern auch mit den Jahren)',
-                    damageCost: '2.200–3.400 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'Главный бестселлер W204— двухступенчатый би-турбо 400 Н·м с огромным пробеговым потенциалом',
-                strengths: [
-                  'Малая даёт мгновенный подхват с 1 400 об/мин, а большая уверенно тянет на автобане (400 Н·м).',
-                  'Мотор OM651 отлично изучен всеми сервисами и обеспечен запчастями.',
-                  'Способен пройти 240 000–280 000+ км при замене масла каждые 10 000–15 000 км.'
-                ],
-                watchouts: [
-                  'На машинах 2009–2011 гг. убедитесь в замене пьезофорсунок Delphi по отзыву и отсутствии звона задней цепи на холодную.',
-                  'Проверяйте пластиковую помпу, патрубок у топливного фильтра и уплотнения теплообменника.'
-                ],
-                beforeYouBuy: [
-                  'На машинах 2009–2011 годов проверьте отметку о замене проблемных пьезофорсунок по отзыву.',
-                  'Ускорьтесь по трассе: треснувший патрубок битурбо или трещина впуска сразу вызывают аварийный режим.',
-                  'Запустить дизель на холодную— работа должна быть ровной без стука форсунок и дыма.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км • 1–3 года',
-                    action: 'Масло Low-Ash строго раз в 10–15 тыс. (не 25 тыс.!), топливный фильтр и выезд на трассу',
-                    cost: '€190–310',
-                    ifIgnored: 'Разжиженное масло изнашивает цепь и турбину, а пробки рано забивают фильтр сажи',
-                    damageCost: '€1 600–2 800'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50 000–100 000 км • 4–7 лет',
-                    action: 'Сменить масло АКПП (60–80 тыс. / 5 лет), проверить старые к 6 годам ремень, шланги и шланги битурбо и помпу',
-                    cost: '€380–620',
-                    ifIgnored: 'Старая жидкость портит автомат, а пластик и резина к 6 годам теряют герметичность',
-                    damageCost: '€1 400–2 400'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100 000–140 000 км • 7–9 лет',
-                    action: 'Заменить текущую пластиковую помпу и штуцер охлаждения у фильтра',
-                    cost: '€380–620',
-                    ifIgnored: 'Скрытая утечка антифриза приведёт к перегреву головки блока (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 600–2 600'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '135 000–180 000 км • 9–11 лет',
-                    action: 'Заменить шланги битурбо-наддува, промыть сажевый фильтр и клапан ЕГР',
-                    cost: '€480–820',
-                    ifIgnored: 'Потеря тяги на обгоне и забитый выхлоп (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 500–2 500'
-                  },
-                  {
-                    tier: 'red',
-                    km: '160 000–210 000 км • 11–13 лет',
-                    action: 'Заменить заднюю цепь ГРМ и натяжитель (со снятием КПП)',
-                    cost: '€1 400–2 150',
-                    ifIgnored: 'Обрыв однорядной цепи полностью выводит двигатель из строя (узлы и жидкости также стареют с годами)',
-                    damageCost: '€4 000–6 000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '200 000–250 000 км • 13–15+ лет',
-                    action: 'Обслужить форсунки, вакуумные клапаны турбин и масло в АКПП/маховик',
-                    cost: '€900–1 450',
-                    ifIgnored: 'Провал между турбинами, дым и износ трансмиссии (узлы и жидкости также стареют с годами)',
-                    damageCost: '€2 200–3 400'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 9.0,
             badges: {
@@ -9750,14 +8391,6 @@ registerAutoDuelVehicle({
               ru: ['0–100 км/ч: 8,1 с', 'Макс. 232 км/ч']
             }
           },
-          midRangeTorquePassing: {
-            score: 9.2,
-            badges: {
-              en: ['400 Nm Strong Mid-Range', 'No Downshift Needed To Pass'],
-              de: ['400 Nm kräftiger Durchzug', 'Überholen ohne Herunterschalten'],
-              ru: ['400 Н·м тяги в середине', 'Уверенный обгон без кикдауна']
-            }
-          },
           handlingAgility: {
             score: 9.0,
             badges: {
@@ -9820,6 +8453,7 @@ registerAutoDuelVehicle({
       },
       {
         id: 'c250-cdi',
+        engineRef: 'mb-2.1-om651-204',
         defaultGearboxId: '7g-tronic-plus',
         gearboxes: [{ id: '7g-tronic-plus', isDefault: true }],
         buyerFitGroup: 'om651-diesel',
@@ -9914,229 +8548,11 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '2.1L I4 OM651 204 (Bi-Turbo)', de: '2.1L Reihenvierzylinder 204 PS', ru: '2.1L R4 OM651 204 (Би-турбо)' },
-          forcedInduction: '@twinTurbo', injection: '@commonRail', timingDrive: '@chain',
-          gearbox: { en: '7G-Tronic Plus (Opt. 4MATIC)', de: '7G-Tronic Plus (Opt. 4MATIC)', ru: '7G-Tronic Plus (Опц. 4MATIC)' },
+ gearbox: { en: '7G-Tronic Plus (Opt. 4MATIC)', de: '7G-Tronic Plus (Opt. 4MATIC)', ru: '7G-Tronic Plus (Опц. 4MATIC)' },
           clutchDmf: '@torqueConv', payloadRoof: '530 kg · 100 kg', towingBraked: '1,800 kg',
-          sprint0100: '7.0 s', topSpeed: '240 km/h', peakTorque: '500 Nm @ 1,600 rpm',
-          passingPunch: { en: 'Ferocious 500 Nm 4-Cyl Surge', de: 'Brachiale 500 Nm (4-Zyl.)', ru: 'Ураганные 500 Н·м' },
-          realWorldFuel: '5.5–6.3 L/100km', tankRange: '66 L (~1,120 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierModHigh', serviceWear: '@tierModHigh'
+          sprint0100: '7.0 s', topSpeed: '240 km/h', realWorldFuel: '5.5–6.3 L/100km', tankRange: '66 L (~1,120 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierModHigh', serviceWear: '@tierModHigh'
         },
         subStats: {
-          powertrainDurability: {
-            score: 7.4,
-            badges: {
-              en: ['500 Nm High-Output OM651', 'Post-2012 Units Strongly Preferred'],
-              de: ['500 Nm Top-OM651', 'Ab 2012 (Mopf) klar bevorzugt'],
-              ru: ['Мощный OM651 (500 Н·м)', 'Лучше брать рестайлинг 2012+']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'OM651 DE22 LA (204 HP) · 2,143 cc' }, { k: 'architecture', v: { en: 'Inline-4 Sequential Twin-Turbo · 500 Nm High-Output', de: 'Reihenvierzylinder Bi-Turbo · 500 Nm Top-Ausbaustufe', ru: 'Рядный 4-цил. би-турбо · 500 Н·м форсированная версия' } }], note: { en: 'V6-rivaling 500 Nm and 7.0 s pace with 4-cylinder 5.9 L/100km economy; change oil every 15,000 km to keep the high-boost chain and turbos happy.', de: 'V6-Drehmoment (500 Nm) und 7,0 s bei nur 5,9 L Verbrauch; bei dieser Literleistung Öl strikt alle 15.000 km wechseln.', ru: 'Тяга как у V6 (500 Н·м, 7,0 с) при расходе 5,9 л; из-за высокой форсировки меняйте масло каждые 15 000 км.' } },
-              forcedInduction: '@turboDiesel', injection: '@commonRailDi', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: '500 Nm From 2.1 Liters — Effortless Bi-Turbo Thrust With Frugal Economy (Choose 2012+ Facelift)',
-                strengths: [
-                  '500 Nm Sequential Bi-Turbo: Delivers huge mid-range overtaking thrust while sipping under 6.0 L/100km.',
-                  'Lower 2.1L Tax & Weight: Keeps displacement-based road tax reasonable and reduces weight over the front wheels.',
-                  'Reaches 200,000–250,000 km when oil, cooling, and timing care stay strictly on schedule.'
-                ],
-                watchouts: [
-                  '2008–2011 C 250 CDIs were the worst affected by the original Delphi piezo injector failures— confirm full solenoid replacement.',
-                  'Keep oil changes under 15,000 km and take regular highway runs to protect the DPF and turbo.'
-                ],
-                beforeYouBuy: [
-                  'Verify recall history for the piezo injectors— 204 hp twin-turbo models work injectors hard and need updated units.',
-                  'Check under the bonnet for split boost hoses, coolant crust near the water pump, and smooth twin-turbo surge without black smoke.',
-                  'Start the engine cold and verify smooth idle with no injector knock or blue-grey smoke.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km • 1–3 yrs',
-                    action: 'Annual 10–15,000 km low-ash oil (never 25k!), diesel fuel filter & regular highway runs',
-                    cost: '€190–310',
-                    ifIgnored: 'Diluted 25k oil wears chain/turbos early & city commutes choke soot filter',
-                    damageCost: '€1,600–2,800'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50,000–100,000 km • 4–7 yrs',
-                    action: 'Change 5-AT/7G auto oil (60–80k / 5 yrs) & check 6-yr aging rubber belt, hoses & twin-turbo boost hoses & plastic pump housing',
-                    cost: '€380–620',
-                    ifIgnored: 'Aged automatic oil shifts hard & 6-yr heat-aged plastic/rubber leaks coolant/boost',
-                    damageCost: '€1,400–2,400'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100,000–135,000 km • 7–9 yrs',
-                    action: 'Replace leaking plastic coolant neck, water pump & split boost hoses',
-                    cost: '€420–680',
-                    ifIgnored: 'High twin-turbo heat leaks coolant or dumps car into limp mode (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,600–2,700'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '135,000–180,000 km • 9–11 yrs',
-                    action: 'Clean soot filter + exhaust cooler & swap oil cooler housing seal',
-                    cost: '€580–950',
-                    ifIgnored: 'Blocked exhaust overheats twin turbos & oil drips onto belt (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,900–3,100'
-                  },
-                  {
-                    tier: 'red',
-                    km: '155,000–205,000 km • 11–13 yrs',
-                    action: 'Replace rear timing chain & tensioner (gearbox removal needed)',
-                    cost: '€1,400–2,150',
-                    ifIgnored: '500 Nm torque snaps worn chain & wrecks valves (components & fluids also degrade over years)',
-                    damageCost: '€4,200–6,400'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '195,000–245,000 km • 13–15+ yrs',
-                    action: 'Test injectors, turbo changeover valves & service 7-speed / clutch',
-                    cost: '€950–1,550',
-                    ifIgnored: 'Twin-turbo lag/hesitation & slipping drivetrain under load (components & fluids also degrade over years)',
-                    damageCost: '€2,400–3,600'
-                  }
-                ]
-              },
-              de: {
-                headline: '500 Nm aus 2,1 Litern — Bi-Turbo-Durchzug bei niedrigem Verbrauch (Mopf ab 2012 empfohlen)',
-                strengths: [
-                  '204 PS / 500 Nm sprinten in 7,0 Sekunden bei unter 6 L/100km Realverbrauch.',
-                  'Moderater 2,1-Liter-Steuersatz und angenehm geringes Gewicht auf der Vorderachse.',
-                  'Hält 200.000–250.000 km bei strikter Öl-, Kühlungs- und Steuerzeiten-Pflege.'
-                ],
-                watchouts: [
-                  'Frühe C 250 CDI (2008–2011) waren am stärksten vom Delphi-Piezo-Injektor-Problem betroffen— Umrüstungs-Nachweis prüfen!',
-                  'Ölwechsel unter 15.000 km einhalten und regelmäßig Autobahn fahren, um DPF und Turbo zu schonen.'
-                ],
-                beforeYouBuy: [
-                  'Rückruf-Belege zu den Piezo-Injektoren prüfen– der 204-PS-Biturbo fordert die Einspritzung stark und braucht den neueren Stand.',
-                  'Nach Kühlwasserresten an der Wasserpumpe sowie Rissen in Ladedruckschläuchen schauen und vollen Durchzug testen.',
-                  'Kalten Motor starten und auf ruhigen Leerlauf ohne Injektor-Nageln oder blauen Rauch achten.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km • 1–3 J.',
-                    action: 'Jährlich alle 10–15 Tkm Low-Ash-Öl (nie 25 Tkm!), Dieselfilter & regelmäßige Autobahnfahrten',
-                    cost: '190–310 €',
-                    ifIgnored: 'Mit Diesel verdünntes 25.000er-Öl verschleißt Kette/Lader; Stadtbetrieb verrußt DPF',
-                    damageCost: '1.600–2.800 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50.000–100.000 km • 4–7 J.',
-                    action: 'Automatiköl (60–80 Tkm / 5 J.) wechseln sowie 6-J.-Keilriemen, Schläuche & Biturbo-Schläuche & Pumpengehäuse prüfen',
-                    cost: '380–620 €',
-                    ifIgnored: 'Altes Getriebeöl ruckt & gealterte Kunststoff-/Gummiteile verlieren Wasser oder Druck',
-                    damageCost: '1.400–2.400 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100.000–135.000 km • 7–9 J.',
-                    action: 'Kunststoff-Kühlstutzen, Wasserpumpe & Ladedruckschläuche erneuern',
-                    cost: '420–680 €',
-                    ifIgnored: 'Hohe Biturbo-Hitze verursacht Wasserverlust oder sofortigen Notlauf (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.600–2.700 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '135.000–180.000 km • 9–11 J.',
-                    action: 'Partikelfilter samt Abgaskühler reinigen & Ölkühlerdichtung erneuern',
-                    cost: '580–950 €',
-                    ifIgnored: 'Abgasstau überhitzt beide Turbolader & Öl verdirbt den Riemen (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.900–3.100 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '155.000–205.000 km • 11–13 J.',
-                    action: 'Hintere Steuerkette & Spanner tauschen (Getriebe muss heraus)',
-                    cost: '1.400–2.150 €',
-                    ifIgnored: '500 Nm Drehmoment lassen alte Kette reißen – Motorschaden (Bauteile & Flüssigkeiten altern auch mit den Jahren)',
-                    damageCost: '4.200–6.400 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '195.000–245.000 km • 13–15+ J.',
-                    action: 'Injektoren, Turboumschalt-Ventile & Automatiköl / Kupplung warten',
-                    cost: '950–1.550 €',
-                    ifIgnored: 'Leistungslöcher beim Beschleunigen & rutschendes Getriebe (Bauteile & Flüssigkeiten altern auch mit den Jahren)',
-                    damageCost: '2.400–3.600 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: '500 Н·м с 2,1 литра — мощная би-турбо тяга при скромном расходе (рекомендуется с 2012 г.)',
-                strengths: [
-                  'Мощный подхват 500 Н·м на обгонах при реальном расходе ~5,9 л/100 км.',
-                  'Легче на переднюю ось и заметно дешевле в содержании и налоге в Европе.',
-                  'Проходит 200 000–250 000 км при строгом контроле масла, охлаждения и ГРМ.'
-                ],
-                watchouts: [
-                  'Ранние C 250 CDI (2008–2011) больше всех страдали от брака пьезофорсунок Delphi— обязательна проверка замены.',
-                  'Меняйте масло чаще 15 000 км и регулярно выезжайте на трассу для защиты DPF и турбины.'
-                ],
-                beforeYouBuy: [
-                  'Проверьте замену пьезофорсунок по отзыву— 204-сильный битурбо сильно нагружает топливную систему.',
-                  'Проверьте помпу на следы антифриза, шланги наддува на трещины и убедитесь в ровной мощной тяге без дыма.',
-                  'Запустить дизель на холодную— работа должна быть ровной без стука форсунок и дыма.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км • 1–3 года',
-                    action: 'Масло Low-Ash строго раз в 10–15 тыс. (не 25 тыс.!), топливный фильтр и выезд на трассу',
-                    cost: '€190–310',
-                    ifIgnored: 'Разжиженное масло изнашивает цепь и турбину, а пробки рано забивают фильтр сажи',
-                    damageCost: '€1 600–2 800'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '50 000–100 000 км • 4–7 лет',
-                    action: 'Сменить масло АКПП (60–80 тыс. / 5 лет), проверить старые к 6 годам ремень, шланги и патрубки битурбо и корпус помпы',
-                    cost: '€380–620',
-                    ifIgnored: 'Старая жидкость портит автомат, а пластик и резина к 6 годам теряют герметичность',
-                    damageCost: '€1 400–2 400'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100 000–135 000 км • 7–9 лет',
-                    action: 'Заменить пластиковые патрубки охлаждения, помпу и шланги наддува',
-                    cost: '€420–680',
-                    ifIgnored: 'Высокий нагрев битурбо ведёт к утечке антифриза и аварийному режиму (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 600–2 700'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '135 000–180 000 км • 9–11 лет',
-                    action: 'Почистить сажевый фильтр с теплообменником ЕГР и сменить прокладку маслоохладителя',
-                    cost: '€580–950',
-                    ifIgnored: 'Забитый выхлоп перегревает турбины, а масло заливает ремень (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 900–3 100'
-                  },
-                  {
-                    tier: 'red',
-                    km: '155 000–205 000 км • 11–13 лет',
-                    action: 'Заменить заднюю цепь ГРМ и натяжитель (со снятием КПП)',
-                    cost: '€1 400–2 150',
-                    ifIgnored: 'Крутящий момент в 500 Нм рвёт изношенную цепь и ломает клапаны (узлы и жидкости также стареют с годами)',
-                    damageCost: '€4 200–6 400'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '195 000–245 000 км • 13–15+ лет',
-                    action: 'Проверить форсунки, клапаны переключения турбин и обслужить АКПП/сцепление',
-                    cost: '€950–1 550',
-                    ifIgnored: 'Провалы при разгоне и износ сцепления или гидротрансформатора (узлы и жидкости также стареют с годами)',
-                    damageCost: '€2 400–3 600'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 9.0,
             badges: {
@@ -10223,14 +8639,6 @@ registerAutoDuelVehicle({
               en: ['0–100 km/h: 7.0 s', '240 km/h Top Speed'],
               de: ['0–100 km/h: 7,0 s', '240 km/h Spitze'],
               ru: ['0–100 км/ч: 7,0 с', 'Макс. 240 км/ч']
-            }
-          },
-          midRangeTorquePassing: {
-            score: 9.9,
-            badges: {
-              en: ['500 Nm Low-RPM Surge', 'Effortless 80–120 Passing'],
-              de: ['500 Nm ab 1.400/min', 'Müheloses Überholen im 6.'],
-              ru: ['500 Н·м с низов', 'Молниеносный обгон на трассе']
             }
           },
           handlingAgility: {
@@ -10762,6 +9170,7 @@ registerAutoDuelVehicle({
       },
       {
         id: 'c300-cdi-4matic',
+        engineRef: 'mb-3.0-om642-231',
         defaultGearboxId: '7g-tronic',
         gearboxes: [{ id: '7g-tronic', isDefault: true }],
         buyerFitGroup: 'v6-diesel',
@@ -10849,228 +9258,13 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '3.0L V6 OM642 4MATIC (Chain)', de: '3.0L V6 OM642 4MATIC (Kette)', ru: '3.0L V6 OM642 4MATIC (Цепь)' },
-          forcedInduction: '@turbo', injection: '@commonRail', timingDrive: '@chain',
-          gearbox: { en: '7G-Tronic + 4MATIC AWD', de: '7G-Tronic + 4MATIC Allrad', ru: '7G-Tronic + 4MATIC AWD' },
+ gearbox: { en: '7G-Tronic + 4MATIC AWD', de: '7G-Tronic + 4MATIC Allrad', ru: '7G-Tronic + 4MATIC AWD' },
           clutchDmf: '@torqueConv', driveline: '@awdFull',
           tractionDiff: { en: '4MATIC Full-Time AWD · ESP', de: '4MATIC Dauer-Allrad · ESP', ru: 'Постоянный 4MATIC · ESP' },
           payloadRoof: '540 kg · 100 kg', towingBraked: '1,800 kg',
-          sprint0100: '6.4 s', topSpeed: '250 km/h', peakTorque: '540 Nm @ 1,600 rpm',
-          passingPunch: { en: 'All-Weather 540 Nm V6', de: 'Allwetter-540-Nm-V6', ru: 'Всепогодные 540 Н·м V6' },
-          realWorldFuel: '7.1–7.9 L/100km', tankRange: '66 L (~880 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierHigh', serviceWear: '@tierHigh'
+          sprint0100: '6.4 s', topSpeed: '250 km/h', realWorldFuel: '7.1–7.9 L/100km', tankRange: '66 L (~880 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierHigh', serviceWear: '@tierHigh'
         },
         subStats: {
-          powertrainDurability: {
-            score: 8.5,
-            badges: {
-              en: ['Updated 231 HP OM642 V6', 'Watch V-Valley Oil Cooler Seals'],
-              de: ['Überarb. 231 PS OM642 V6', 'Ölkühlerdichtungen im V prüfen'],
-              ru: ['Обновл. V6 OM642 (231 л.с.)', 'Прокладки теплообменника в развале']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'OM642 DE30 LA (231 HP) · 2,987 cc V6' }, { k: 'architecture', v: { en: '72° V6 Aluminium Diesel · Standard 4MATIC + 540 Nm', de: '72°-V6 Alu-Diesel · Serien-4MATIC + 540 Nm', ru: 'V6 72° алюминиевый дизель · Полный 4MATIC + 540 Н·м' } }], note: { en: 'Ultimate all-season Autobahn cruiser combining 540 Nm V6 torque with full-time 4MATIC traction; watch V-valley oil cooler & transfer-case bearings.', de: 'Ultimativer Allwetter-Autobahngleiter mit 540 Nm und 4MATIC; Ölkühler im V und Verteilergetriebelager prüfen.', ru: 'Идеальный всепогодный экспресс с 540 Н·м и полным приводом 4MATIC; проверяйте теплообменник и подшипник раздатки.' } },
-              forcedInduction: '@turboDiesel', injection: '@commonRailDi', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'Updated 231 HP / 540 Nm OM642 V6 (Shared with 231 HP C 350 CDI BlueEfficiency) + 4Matic AWD',
-                strengths: [
-                  'Facelift 2011+ builds upgraded the infamous V-valley oil cooler seals from orange to durable purple Viton.',
-                  'Capable of 240,000–280,000+ km with timely 10,000–15,000 km oil changes.'
-                ],
-                watchouts: [
-                  'On 2009–2010 builds, check for V-valley oil cooler leaks and turbo-drip damage to the EKAS swirl-flap motor.',
-                  'Keep oil changes under 15,000 km and take regular highway runs to protect the DPF and turbo.'
-                ],
-                beforeYouBuy: [
-                  'Start the engine cold and verify smooth idle with no injector knock or blue-grey smoke.',
-                  'Check coolant level and inspect around the injectors and turbo pipes for oil mist or black tar.',
-                  'Verify regular highway mileage and 10,000–15,000 km low-ash oil changes in the service book.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km • 1–3 yrs',
-                    action: 'Annual 8-litre low-ash V6 diesel oil (10–15k), clean fuel filter & motorway runs for soot filter',
-                    cost: '€220–350',
-                    ifIgnored: 'Stretched oil services coke V6 turbo bearings & overload soot filter early',
-                    damageCost: '€1,800–3,000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '50,000–100,000 km • 4–7 yrs',
-                    action: 'Change 7G auto oil (60k / 4–5 yrs), check 6-yr aging red turbo intake seal/belt & 4MATIC transfer case & front differential oil',
-                    cost: '€460–750',
-                    ifIgnored: '500–620 Nm ages auto fluid fast & hardened 6-yr red rubber seal drips oil onto swirl motor',
-                    damageCost: '€1,900–3,300'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100,000–140,000 km • 7–9 yrs',
-                    action: 'Change 7-speed gearbox, 4MATIC transfer case & front differential oil + turbo seal',
-                    cost: '€450–700',
-                    ifIgnored: 'Grinding AWD bearings, bumpy shifts & oil dripping onto flap motor (rubber/plastic & seals also harden with age)',
-                    damageCost: '€2,200–3,800'
-                  },
-                  {
-                    tier: 'red',
-                    km: '140,000–190,000 km • 9–11 yrs',
-                    action: 'Replace V-valley oil cooler seals & inspect front propshaft joint',
-                    cost: '€1,050–1,650',
-                    ifIgnored: 'Seized front shaft can smash the gearbox housing; oil ruins hoses (rubber/plastic & seals also harden with age)',
-                    damageCost: '€3,500–6,000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '175,000–225,000 km • 11–13 yrs',
-                    action: 'Clean soot filter, replace exhaust backpressure sensor & glow module',
-                    cost: '€520–880',
-                    ifIgnored: 'Limp-mode cutouts & winter starting trouble (components & fluids also degrade over years)',
-                    damageCost: '€1,600–2,700'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '210,000–250,000 km • 13–15+ yrs',
-                    action: 'Check V6 timing chain, transfer case bearings & front 4MATIC driveshafts',
-                    cost: '€1,300–2,100',
-                    ifIgnored: 'Loud driveline whine & worn chain rattle on startup (components & fluids also degrade over years)',
-                    damageCost: '€3,200–5,200'
-                  }
-                ]
-              },
-              de: {
-                headline: 'Überarbeiteter 231-PS-V6 (technisch identisch zum C 350 CDI 231 PS) mit Allrad-Traktion',
-                strengths: [
-                  'Spätere Baujahre erhielten ab Werk die haltbareren lila Viton-Ölkühlerdichtungen.',
-                  'Erreicht bei Ölwechseln alle 10.000–15.000 km rund 240.000–280.000+ km.'
-                ],
-                watchouts: [
-                  'Vor-Facelift-Einheiten (2009–2010) auf Ölkühler-Undichtigkeit im V und den EKAS-Stellmotor kontrollieren.',
-                  'Ölwechsel unter 15.000 km einhalten und regelmäßig Autobahn fahren, um DPF und Turbo zu schonen.'
-                ],
-                beforeYouBuy: [
-                  'Am Getriebeübergang nach Ölpfützen (Ölkühler im V) und am Kreuzgelenk der vorderen Kardanwelle nach Spiel suchen.',
-                  'Kalten Motor starten und auf ruhigen Leerlauf ohne Injektor-Nageln oder blauen Rauch achten.',
-                  'Kühlmittelstand sowie Injektoren und Ladeluftrohre auf Ölnebel oder Verkokung prüfen.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km • 1–3 J.',
-                    action: 'Jährlich 8 Liter Low-Ash-V6-Öl (10–15 Tkm), Dieselfilter & regelmäßige Autobahn-Regeneration',
-                    cost: '220–350 €',
-                    ifIgnored: 'Überzogenes Altöl verkokt den großen V6-Turbolader & füllt den Partikelfilter früh',
-                    damageCost: '1.800–3.000 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '50.000–100.000 km • 4–7 J.',
-                    action: '7G-Automatiköl (60 Tkm / 4–5 J.) wechseln, rote 6-J.-Turbodichtung/Riemen & 4MATIC-Verteilergetriebe- & Vorderachsöl prüfen',
-                    cost: '460–750 €',
-                    ifIgnored: '500–620 Nm altern Getriebeöl rasch; harte rote Dichtung tropft auf den Stellmotor',
-                    damageCost: '1.900–3.300 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100.000–140.000 km • 7–9 J.',
-                    action: 'Automatik-, 4MATIC-Vorderachsöl & rote Turbodichtung tauschen',
-                    cost: '450–700 €',
-                    ifIgnored: 'Mahlende Allrad-Lager, harte Schaltung & verölter Klappenmotor (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '2.200–3.800 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '140.000–190.000 km • 9–11 J.',
-                    action: 'Ölkühler-Dichtungen im V erneuern & vordere Kardanwelle prüfen',
-                    cost: '1.050–1.650 €',
-                    ifIgnored: 'Ausgeschlagenes Kardangelenk zerschlägt das Getriebegehäuse (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '3.500–6.000 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '175.000–225.000 km • 11–13 J.',
-                    action: 'Partikelfilter reinigen sowie Abgassensor & Glühsteuergerät tauschen',
-                    cost: '520–880 €',
-                    ifIgnored: 'Notlauf bei Volllast & Startprobleme bei Minusgraden (Bauteile & Flüssigkeiten altern auch mit den Jahren)',
-                    damageCost: '1.600–2.700 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '210.000–250.000 km • 13–15+ J.',
-                    action: 'V6-Steuerkette, Verteilergetriebe-Lager & vordere Antriebswellen warten',
-                    cost: '1.300–2.100 €',
-                    ifIgnored: 'Lautes Heulen im Allradstrang & Kettenrasseln beim Start (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '3.200–5.200 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'Обновлённый V6 231 л.с. (идентичен C 350 CDI 231 л.с.) с постоянным полным приводом 4Matic',
-                strengths: [
-                  'Поздние версии с завода получили более стойкие фиолетовые прокладки теплообменника.',
-                  'Способен пройти 240 000–280 000+ км при замене масла каждые 10 000–15 000 км.'
-                ],
-                watchouts: [
-                  'На машинах 2009–2010 гг. проверять течь в развале V6 и сервопривод вихревых заслонок EKAS.',
-                  'Меняйте масло чаще 15 000 км и регулярно выезжайте на трассу для защиты DPF и турбины.'
-                ],
-                beforeYouBuy: [
-                  'Запустить дизель на холодную— работа должна быть ровной без стука форсунок и дыма.',
-                  'Проверить уровень антифриза, форсунки и патрубки турбины на отсутствие нагара и подтёков масла.',
-                  'Убедиться в трассовых пробегах и замене малозольного масла каждые 10 000–15 000 км.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км • 1–3 года',
-                    action: 'Ежегодно 8 л малозольного масла (10–15 тыс. км), топливный фильтр и прогоны по трассе',
-                    cost: '€220–350',
-                    ifIgnored: 'Старое масло коксует турбину V6 и ускоряет засорение сажевого фильтра',
-                    damageCost: '€1 800–3 000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '50 000–100 000 км • 4–7 лет',
-                    action: 'Сменить масло 7G-Tronic (60 тыс. / 4–5 лет), проверить красное кольцо турбины (6 лет), раздатку и редуктор 4MATIC',
-                    cost: '€460–750',
-                    ifIgnored: 'Момент 500–620 Нм быстро старит масло, а дубовая к 6 годам резинка льёт на моторчик',
-                    damageCost: '€1 900–3 300'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100 000–140 000 км • 7–9 лет',
-                    action: 'Сменить масло в АКПП, раздатке и переднем редукторе + кольцо турбины',
-                    cost: '€450–700',
-                    ifIgnored: 'Гул подшипников полного привода, пинки и поломка привода заслонок (узлы и жидкости также стареют с годами)',
-                    damageCost: '€2 200–3 800'
-                  },
-                  {
-                    tier: 'red',
-                    km: '140 000–190 000 км • 9–11 лет',
-                    action: 'Заменить прокладки теплообменника в развале и проверить передний кардан',
-                    cost: '€1 050–1 650',
-                    ifIgnored: 'Разбитая крестовина кардана пробивает корпус коробки передач (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€3 500–6 000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '175 000–225 000 км • 11–13 лет',
-                    action: 'Промыть сажевый фильтр, заменить датчик противодавления и блок розжига',
-                    cost: '€520–880',
-                    ifIgnored: 'Аварийный режим на трассе и проблемы с пуском зимой (узлы и жидкости также стареют с годами)',
-                    damageCost: '€1 600–2 700'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '210 000–250 000 км • 13–15+ лет',
-                    action: 'Проверить цепь V6, подшипники раздатки и передние приводы 4MATIC',
-                    cost: '€1 300–2 100',
-                    ifIgnored: 'Гул в трансмиссии и треск цепи при запуске (узлы и жидкости также стареют с годами)',
-                    damageCost: '€3 200–5 200'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 8.5,
             badges: {
@@ -11159,14 +9353,6 @@ registerAutoDuelVehicle({
               ru: ['0–100 км/ч: 6,4 с', 'Макс. 250 км/ч']
             }
           },
-          midRangeTorquePassing: {
-            score: 9.9,
-            badges: {
-              en: ['540 Nm Low-RPM Surge', 'Effortless 80–120 Passing'],
-              de: ['540 Nm ab 1.400/min', 'Müheloses Überholen im 6.'],
-              ru: ['540 Н·м с низов', 'Молниеносный обгон на трассе']
-            }
-          },
           handlingAgility: {
             score: 9.3,
             badges: {
@@ -11229,6 +9415,7 @@ registerAutoDuelVehicle({
       },
       {
         id: 'c350-cdi-265',
+        engineRef: 'mb-3.0-om642-265',
         defaultGearboxId: '7g-tronic-plus',
         gearboxes: [{ id: '7g-tronic-plus', isDefault: true }],
         buyerFitGroup: 'v6-diesel',
@@ -11315,229 +9502,11 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '3.0L V6 OM642 265 (620 Nm)', de: '3.0L V6 OM642 265 PS (620 Nm)', ru: '3.0L V6 OM642 265 (620 Н·м)' },
-          forcedInduction: '@turbo', injection: '@commonRail', timingDrive: '@chain',
-          gearbox: '@auto7',
+ gearbox: '@auto7',
           clutchDmf: '@torqueConv', payloadRoof: '540 kg · 100 kg', towingBraked: '1,800 kg',
-          sprint0100: '6.0 s', topSpeed: '250 km/h', peakTorque: '620 Nm @ 1,600 rpm',
-          passingPunch: { en: 'Locomotive 620 Nm V6 Thrust', de: 'Lokomotiv-Schub (620 Nm)', ru: 'Локомотивная тяга 620 Н·м' },
-          realWorldFuel: '6.8–7.6 L/100km', tankRange: '66 L (~915 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierHigh', serviceWear: '@tierHigh'
+          sprint0100: '6.0 s', topSpeed: '250 km/h', realWorldFuel: '6.8–7.6 L/100km', tankRange: '66 L (~915 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierHigh', serviceWear: '@tierHigh'
         },
         subStats: {
-          powertrainDurability: {
-            score: 8.8,
-            badges: {
-              en: ['Revised 265 HP OM642 LS', 'Factory Purple Viton Seals'],
-              de: ['Überarbeiteter OM642 LS (265 PS)', 'Ab Werk Viton-Dichtungen'],
-              ru: ['Доработанный OM642 LS (265 л.с.)', 'Усиленные прокладки Viton']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'OM642 LS (265 HP) · 2,987 cc V6' }, { k: 'architecture', v: { en: '72° V6 Upgraded Diesel · 620 Nm + 7G-Tronic Plus', de: '72°-V6 Überarbeiteter Diesel · 620 Nm + 7G-Tronic Plus', ru: 'V6 72° модернизированный дизель · 620 Н·м + 7G-Tronic Plus' } }], note: { en: 'The diesel flagship: 620 Nm (more than a C63 AMG!) and 6.0 s sprint while still returning 7.2 L/100km; keep 7G-Tronic Plus oil fresh every 60,000 km.', de: 'Das Diesel-Flaggschiff: 620 Nm (mehr als ein C63 AMG!) und 6,0 s bei 7,2 L Verbrauch; 7G-Tronic-Plus-Öl alle 60.000 km pflegen.', ru: 'Дизельный флагман: 620 Н·м (больше, чем у C63 AMG!) и 6,0 с до 100 при расходе 7,2 л; меняйте масло в 7G-Tronic каждые 60 000 км.' } },
-              forcedInduction: '@turboDiesel', injection: '@commonRailDi', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'Ultimate Non-AMG Diesel W204— Revised OM642 LS Delivers 620 Nm & Improved Reliability',
-                strengths: [
-                  'Upgraded ball-bearing Garrett turbocharger, improved oil cooler Viton seals, and cleaner combustion drop fuel consumption to ~7.2 L/100km.',
-                  'Matches the V8 C 55 AMG’s real-world highway acceleration from 80 to 200 km/h while cruising at 1,800 rpm.',
-                  'Expected to run 280,000–300,000+ km with basic scheduled maintenance.'
-                ],
-                watchouts: [
-                  'Even with factory Viton updates, check V-valley cooler and turbo inlet seals past 180,000+ km.',
-                  'Keep oil changes under 15,000 km and take regular highway runs to protect the DPF and turbo.'
-                ],
-                beforeYouBuy: [
-                  'Ensure the 620 Nm V6 shifts smoothly through all 7 gears under both gentle and brisk throttle with zero shudder.',
-                  'Inspect turbo intake seals, glow plug light behavior, and verify clean exhaust / soot filter status with zero fault lights.',
-                  'Start the engine cold and verify smooth idle with no injector knock or blue-grey smoke.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km • 1–3 yrs',
-                    action: 'Annual 8-litre low-ash V6 diesel oil (10–15k), clean fuel filter & motorway runs for soot filter',
-                    cost: '€220–350',
-                    ifIgnored: 'Stretched oil services coke V6 turbo bearings & overload soot filter early',
-                    damageCost: '€1,800–3,000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '50,000–100,000 km • 4–7 yrs',
-                    action: 'Change 7G auto oil (60k / 4–5 yrs), check 6-yr aging red turbo intake seal/belt & purple V-valley cooler seal dryness check',
-                    cost: '€460–750',
-                    ifIgnored: '500–620 Nm ages auto fluid fast & hardened 6-yr red rubber seal drips oil onto swirl motor',
-                    damageCost: '€1,900–3,300'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100,000–140,000 km • 7–9 yrs',
-                    action: 'Change 7-speed gearbox oil & replace weeping turbo air inlet seal',
-                    cost: '€380–600',
-                    ifIgnored: '620 Nm wears old fluid fast; oil drips spoil swirl motor below (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,600–2,800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '145,000–190,000 km • 9–11 yrs',
-                    action: 'Replace V6 exhaust backpressure sensor, glow plugs & worn engine mounts',
-                    cost: '€520–850',
-                    ifIgnored: 'Power cuts on motorway & heavy V6 torque shakes cabin (rubber/plastic & seals also harden with age)',
-                    damageCost: '€1,400–2,300'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '175,000–225,000 km • 11–13 yrs',
-                    action: 'Refresh purple V-valley oil cooler seals if weeping & clean soot filter',
-                    cost: '€950–1,500',
-                    ifIgnored: 'Oil puddles under car & choked exhaust straining turbocharger (rubber/plastic & seals also harden with age)',
-                    damageCost: '€2,400–3,800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '210,000–250,000 km • 13–15+ yrs',
-                    action: 'Check timing chain stretch, turbo actuator & propshaft flex discs',
-                    cost: '€1,200–1,950',
-                    ifIgnored: 'Chain rattle, driveline thump under hard pull & boost failure (rubber/plastic & seals also harden with age)',
-                    damageCost: '€3,000–4,800'
-                  }
-                ]
-              },
-              de: {
-                headline: 'Der ultimative nicht-AMG Diesel-W204— 620 Nm mit überarbeitetem OM642 LS & Top-Verbrauch',
-                strengths: [
-                  'Kugelgelagerter Garrett-Lader, verbesserte Viton-Ölkühlerdichtungen und geringere Reibung drücken den Verbrauch auf ~7,2 L/100km.',
-                  'Drückt zwischen 80 und 200 km/h wie ein Achtzylinder und bleibt dabei extrem sparsam.',
-                  'Läuft bei normaler Grundwartung zuverlässig 280.000–300.000+ km.'
-                ],
-                watchouts: [
-                  'Ab 180.000+ km trotzdem Ölkühler-Bereich und Turbo-Ansaugdichtung auf leichtes Schwitzen prüfen.',
-                  'Ölwechsel unter 15.000 km einhalten und regelmäßig Autobahn fahren, um DPF und Turbo zu schonen.'
-                ],
-                beforeYouBuy: [
-                  'Sicherstellen, dass die 7-Gang-Automatik die gewaltigen 620 Nm bei sanfter wie zügiger Fahrt völlig ruckfrei verarbeitet.',
-                  'Turbo-Dichtung, Vorglühleuchte und Partikelfilter-Status ohne Fehleranzeige prüfen.',
-                  'Kalten Motor starten und auf ruhigen Leerlauf ohne Injektor-Nageln oder blauen Rauch achten.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km • 1–3 J.',
-                    action: 'Jährlich 8 Liter Low-Ash-V6-Öl (10–15 Tkm), Dieselfilter & regelmäßige Autobahn-Regeneration',
-                    cost: '220–350 €',
-                    ifIgnored: 'Überzogenes Altöl verkokt den großen V6-Turbolader & füllt den Partikelfilter früh',
-                    damageCost: '1.800–3.000 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '50.000–100.000 km • 4–7 J.',
-                    action: '7G-Automatiköl (60 Tkm / 4–5 J.) wechseln, rote 6-J.-Turbodichtung/Riemen & trockenen Sitz im V-Motorraum prüfen',
-                    cost: '460–750 €',
-                    ifIgnored: '500–620 Nm altern Getriebeöl rasch; harte rote Dichtung tropft auf den Stellmotor',
-                    damageCost: '1.900–3.300 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100.000–140.000 km • 7–9 J.',
-                    action: '7G-Automatiköl frühzeitig wechseln & Turbo-Ansaugdichtung erneuern',
-                    cost: '380–600 €',
-                    ifIgnored: '620 Nm altern altes Öl schnell; Öltropfen schädigen Klappenmotor',
-                    damageCost: '1.600–2.800 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '145.000–190.000 km • 9–11 J.',
-                    action: 'Abgasgegendrucksensor, Glühkerzen & kräftig belastete Motorlager tauschen',
-                    cost: '520–850 €',
-                    ifIgnored: 'Notlauf bei Vollgas & spürbares Wanken beim Lastwechsel (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '1.400–2.300 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '175.000–225.000 km • 11–13 J.',
-                    action: 'Violette Ölkühler-Dichtungen bei Ölfeuchte erneuern & Partikelfilter reinigen',
-                    cost: '950–1.500 €',
-                    ifIgnored: 'Ölflecken unterm Auto & hohe Hitze am großen Turbolader (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '2.400–3.800 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '210.000–250.000 km • 13–15+ J.',
-                    action: 'Steuerkette, Turbo-Stellmotor & Kardan-Gelenkscheiben prüfen/tauschen',
-                    cost: '1.200–1.950 €',
-                    ifIgnored: 'Kettenrasseln, Schläge im Antrieb & aussetzender Ladedruck (Gummi, Kunststoff & Dichtungen altern auch zeitlich)',
-                    damageCost: '3.000–4.800 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'Вершина дизельных W204— обновлённый OM642 LS с 620 Н·м и улучшенными уплотнениями',
-                strengths: [
-                  'Новая турбина на шарикоподшипниках, заводские прокладки Viton и улучшенный тепловой режим снизили расход до ~7,2 л/100 км.',
-                  'На обгонах с 80 до 200 км/ч едет на уровне спорткаров при минимальных оборотах.',
-                  'При регулярном базовом обслуживании ресурс составляет 280 000–300 000+ км.'
-                ],
-                watchouts: [
-                  'К пробегу 180+ тыс. км всё равно стоит инспектировать сухость развала V6 и стык впуска турбины.',
-                  'Меняйте масло чаще 15 000 км и регулярно выезжайте на трассу для защиты DPF и турбины.'
-                ],
-                beforeYouBuy: [
-                  'Убедитесь, что V6 с 620 Н·м плавно переключает все 7 передач при мягком и резком газе без вибраций.',
-                  'Осмотрите входной патрубок турбины, работу свечей накала и отсутствие ошибок по сажевому фильтру.',
-                  'Запустить дизель на холодную — работа должна быть ровной без стука форсунок и сизого дыма.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км • 1–3 года',
-                    action: 'Ежегодно 8 л малозольного масла (10–15 тыс. км), топливный фильтр и прогоны по трассе',
-                    cost: '€220–350',
-                    ifIgnored: 'Старое масло коксует турбину V6 и ускоряет засорение сажевого фильтра',
-                    damageCost: '€1 800–3 000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '50 000–100 000 км • 4–7 лет',
-                    action: 'Сменить масло 7G-Tronic (60 тыс. / 4–5 лет), проверить красное кольцо турбины (6 лет) и сухость развала V6',
-                    cost: '€460–750',
-                    ifIgnored: 'Момент 500–620 Нм быстро старит масло, а дубовая к 6 годам резинка льёт на моторчик',
-                    damageCost: '€1 900–3 300'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '100 000–140 000 км • 7–9 лет',
-                    action: 'Сменить масло в 7-ступ. АКПП и заменить уплотнитель на впуске турбины',
-                    cost: '€380–600',
-                    ifIgnored: 'Момент 620 Нм быстро старит масло, а течь портит привод заслонок (узлы и жидкости также стареют с годами)',
-                    damageCost: '€1 600–2 800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '145 000–190 000 км • 9–11 лет',
-                    action: 'Заменить датчик противодавления выхлопа, свечи накала и опоры двигателя',
-                    cost: '€520–850',
-                    ifIgnored: 'Аварийный режим на обгоне и сильные толчки от тяги V6 (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€1 400–2 300'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '175 000–225 000 км • 11–13 лет',
-                    action: 'При появлении течи обновить прокладки в развале V6 и промыть сажевый фильтр',
-                    cost: '€950–1 500',
-                    ifIgnored: 'Лужи масла под машиной и перегрев турбины из-за забитого выхлопа (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€2 400–3 800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '210 000–250 000 км • 13–15+ лет',
-                    action: 'Проверить цепь ГРМ, актуатор турбины и эластичные муфты кардана',
-                    cost: '€1 200–1 950',
-                    ifIgnored: 'Звон цепи, удары в трансмиссии под газом и потеря наддува (резина, пластик и уплотнения стареют и по годам)',
-                    damageCost: '€3 000–4 800'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 9.0,
             badges: {
@@ -11624,14 +9593,6 @@ registerAutoDuelVehicle({
               en: ['0–100 km/h: 6.0 s', '250 km/h Top Speed'],
               de: ['0–100 km/h: 6,0 s', '250 km/h Spitze'],
               ru: ['0–100 км/ч: 6,0 с', 'Макс. 250 км/ч']
-            }
-          },
-          midRangeTorquePassing: {
-            score: 9.9,
-            badges: {
-              en: ['620 Nm Low-RPM Surge', 'Effortless 80–120 Passing'],
-              de: ['620 Nm ab 1.400/min', 'Müheloses Überholen im 6.'],
-              ru: ['620 Н·м с низов', 'Молниеносный обгон на трассе']
             }
           },
           handlingAgility: {

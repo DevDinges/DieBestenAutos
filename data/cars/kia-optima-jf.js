@@ -1316,7 +1316,7 @@ registerAutoDuelVehicle({
             }
           },
           interiorBootSpace: {
-            score: 8.7,
+            score: 8.8,
             badges: {
               en: ['552L / 1,686L', '40/20/40 Fold'],
               de: ['552L / 1.686L', '40/20/40 klappbar'],
@@ -1700,7 +1700,7 @@ registerAutoDuelVehicle({
             badges: { en: ['Huge Rear Room', '2.81m Wheelbase'], de: ['Riesiger Fond', '2,81m Radstand'], ru: ['Огромный ряд', 'База 2,81 м'] }
           },
           interiorBootSpace: {
-            score: 8.7,
+            score: 8.8,
             badges: { en: ['552L / 1,686L', '40/20/40 Fold'], de: ['552L / 1.686L', '40/20/40 klappbar'], ru: ['552 / 1 686 л', 'Спинка 40/20/40'] }
           },
           payloadTowing: {
@@ -2044,7 +2044,7 @@ registerAutoDuelVehicle({
             badges: { en: ['Huge Rear Room', '2.81m Wheelbase'], de: ['Riesiger Fond', '2,81m Radstand'], ru: ['Огромный ряд', 'База 2,81 м'] }
           },
           interiorBootSpace: {
-            score: 8.7,
+            score: 8.8,
             badges: { en: ['552L / 1,686L', '40/20/40 Fold'], de: ['552L / 1.686L', '40/20/40 klappbar'], ru: ['552 / 1 686 л', 'Спинка 40/20/40'] }
           },
           payloadTowing: {
@@ -2164,7 +2164,7 @@ registerAutoDuelVehicle({
           en: [
             'Mandatory dry 7-DCT dislikes heavy stop-and-go',
             'Direct injection risks intake-valve carbon over time',
-            'Noticeable 7.2–8.2 L/100km real fuel use',
+            'Noticeable 7.2–8.2 L/100km fuel use',
             'Long 4.86 m body complicates tight parking',
             'Higher purchase price than older 1.7 CRDi'
           ],
@@ -2359,7 +2359,7 @@ registerAutoDuelVehicle({
             badges: { en: ['Huge Rear Room', '2.81m Wheelbase'], de: ['Riesiger Fond', '2,81m Radstand'], ru: ['Огромный ряд', 'База 2,81 м'] }
           },
           interiorBootSpace: {
-            score: 8.7,
+            score: 8.8,
             badges: { en: ['552L / 1,686L', '40/20/40 Fold'], de: ['552L / 1.686L', '40/20/40 klappbar'], ru: ['552 / 1 686 л', 'Спинка 40/20/40'] }
           },
           payloadTowing: {
@@ -2679,7 +2679,7 @@ registerAutoDuelVehicle({
             badges: { en: ['Huge Rear Room', '2.81m Wheelbase'], de: ['Riesiger Fond', '2,81m Radstand'], ru: ['Огромный ряд', 'База 2,81 м'] }
           },
           interiorBootSpace: {
-            score: 7.4,
+            score: 7.6,
             badges: { en: ['440L / 1,574L', 'Raised Floor'], de: ['440L / 1.574L', 'Hoher Boden'], ru: ['440 / 1 574 л', 'Поднятый пол'] }
           },
           payloadTowing: {

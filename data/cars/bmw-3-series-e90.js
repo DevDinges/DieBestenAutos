@@ -2647,6 +2647,7 @@ registerAutoDuelVehicle({
       },
       {
         id: '335i-n55-306',
+        engineRef: 'bmw-3.0-n55-306',
         defaultGearboxId: '6-at',
         gearboxes: [
           { id: '6-at', isDefault: true },
@@ -2726,105 +2727,16 @@ registerAutoDuelVehicle({
           engineName: { en: '3.0L I6 Twin-Scroll Turbo (N55B30)', de: '3.0L Reihensechszylinder Twin-Scroll (N55)', ru: '3.0L R6 Twin-Scroll Турбо (N55B30)' },
           gearbox: '@auto6',
           clutchDmf: '@torqueConv',
-          forcedInduction: '@turbo',
-          injection: '@direct',
           towingBraked: '1,700 kg',
           sprint0100: '5.7 s',
           topSpeed: '250 km/h',
-          peakTorque: '400 Nm @ 1,200 rpm',
-          passingPunch: { en: 'Effortless · Instant 1,200 rpm Torque', de: 'Souverän · 400 Nm ab 1.200/min', ru: 'Ураганная · 400 Н·м с 1 200' },
           realWorldFuel: '9.2–10.6 L/100km',
           tankRange: '63 L (~630 km)',
           euroNorm: 'Euro 5',
           taxInsurance: '@tierHigh',
-          timingDrive: '@chain',
           serviceWear: '@tierModHigh'
         },
         subStats: {
-          powertrainDurability: {
-            score: 6.7,
-            badges: { en: ['Solenoid Injectors', 'Upgrade Charge Pipe'], de: ['Magnet-Injektoren', 'Alu-Chargepipe'], ru: ['Надёжней N54', 'Смени чарджпайп'] },
-            specBreakdown: {
-              engineName: {
-                specs: [
-                  { k: 'fullName', v: { en: '3.0L Inline-6 Twin-Scroll Turbo (N55B30)', de: '3.0L R6 Twin-Scroll Turbo (N55B30)', ru: '3.0L R6 Twin-Scroll турбо (N55B30)' } },
-                  { k: 'displacement', v: '2,979 cc' },
-                  { k: 'output', v: { en: '225 kW (306 HP)', de: '225 kW (306 PS)', ru: '225 кВт (306 л.с.)' } }
-                ],
-                note: { en: 'The smarter everyday 335i — swaps fragile piezo injectors and twin turbos for reliable solenoid injectors and a single twin-scroll unit.', de: 'Der vernünftigere Alltags-335i mit robusteren Magnet-Injektoren und einem einzigen Twin-Scroll-Lader.', ru: 'Более спокойный 335i на каждый день: соленоидные форсунки и одна турбина Twin-Scroll.' }
-              },
-              forcedInduction: {
-                specs: [
-                  { k: 'forcedInduction', v: { en: 'Single Twin-Scroll BorgWarner Turbo', de: 'Einzelner Twin-Scroll-Turbolader', ru: 'Одна турбина Twin-Scroll' } },
-                  { k: 'boostCooling', v: { en: 'Front-Mount Air-to-Air Intercooler', de: 'Front-Ladeluftkühler', ru: 'Фронтальный интеркулер' } }
-                ],
-                note: { en: 'Eliminates N54 dual wastegate rattle; fit an aluminum charge pipe preventively to prevent roadside splits.', de: 'Kein Biturbo-Wastegate-Rasseln; vorsorgliche Alu-Chargepipe verhindert geplatzte Ladeluftrohre.', ru: 'Без звона двойных вестгейтов; поставьте алюминиевый чарджпайп для спокойствия.' }
-              },
-              injection: {
-                specs: [
-                  { k: 'injectionSystem', v: { en: 'High-Pressure Solenoid Direct Injection', de: 'Hochdruck-Magnetventil-Direkteinspritzung', ru: 'Прямой впрыск (электромагнитные форсунки)' } },
-                  { k: 'valveWash', v: { en: '✕ Bypassed (Carbon Cleaning @ 100k)', de: '✕ Keine Spülung (Strahlen ab 100 Tkm)', ru: '✕ Не омываются (чистка к 100 тыс.)' } }
-                ],
-                note: { en: 'Far cheaper and more reliable long-term than N54/N53 piezo injectors.', de: 'Deutlich günstiger und haltbarer als die Piezo-Injektoren in N54 und N53.', ru: 'Заметно дешевле и долговечнее пьезофорсунок N54/N53.' }
-              }
-            },
-            dossier: {
-              en: {
-                headline: 'The Smarter Daily 335i — Upgrade Plastic Charge Pipe & Watch OFHG',
-                strengths: ['Replaces costly N54 piezo injectors and twin wastegates with simpler hardware.', 'Seamless 400 Nm punch from 1,200 rpm with crisp LCI sound.'],
-                watchouts: ['Factory plastic charge pipe cracks at the throttle body flange even on stock cars.', 'Leaking oil filter housing gasket can soften the drive belt and pull it past the front crank seal.'],
-                beforeYouBuy: [
-                  'Check if an aluminum charge pipe and oil filter housing gasket have already been fitted.',
-                  'Inspect the serpentine belt area for any oil mist or fraying edges.',
-                  'Ask for electric water pump receipts and strict 10,000 km oil-change stamps.'
-                ],
-                highMileage: [
-                  { tier: 'yellow', km: '0–60,000 km / 1–3 yrs', action: '10,000 km oil changes & aluminum charge pipe', cost: '€320–€480', ifIgnored: 'Split boost pipe leaves car limping', damageCost: '€550+' },
-                  { tier: 'orange', km: '60,000–100,000 km / 3–6 yrs', action: 'OFHG seal, spark plugs & ignition coils', cost: '€520–€820', ifIgnored: 'Belt shredded & ingested into oil pan', damageCost: '€4,500+' },
-                  { tier: 'red', km: '100,000–145,000 km / 6–9 yrs', action: 'Electric water pump & thermostat', cost: '€620–€920', ifIgnored: 'Sudden overheating on motorway', damageCost: '€2,500+' },
-                  { tier: 'orange', km: '130,000–175,000 km / 8–12 yrs', action: 'Valve cover gasket & walnut-blast intake valves', cost: '€750–€1,200', ifIgnored: 'Oil leaks & boost misfires', damageCost: '€1,800+' },
-                  { tier: 'orange', km: '160,000–210,000 km / 10–14 yrs', action: 'Oil pan gasket & ZF 6HP fluid/pan service', cost: '€1,050–€1,650', ifIgnored: 'Harsh shifts & persistent drips', damageCost: '€2,400+' },
-                  { tier: 'red', km: '210,000–260,000+ km / 13–17 yrs', action: 'Rod bearing check on tuned/tracked cars & turbo seals', cost: '€1,600–€2,600', ifIgnored: 'Spun bearing under heavy oil starvation', damageCost: '€5,500+' }
-                ]
-              },
-              de: {
-                headline: 'Der klügere Alltags-335i — Alu-Chargepipe & Ölfiltergehäuse prüfen',
-                strengths: ['Ersetzt anfällige N54-Piezo-Injektoren und Doppelturbos durch solidere Technik.', 'Druckvolle 400 Nm ab 1.200/min mit tollem Sechszylinder-Klang.'],
-                watchouts: ['Serienmäßiges Plastik-Ladeluftrohr reißt selbst bei Seriendruck.', 'Ölfiltergehäuse-Leck kann den Keilrippenriemen in den Motor ziehen.'],
-                beforeYouBuy: [
-                  'Prüfen, ob bereits eine Alu-Chargepipe und eine neue OFHG-Dichtung verbaut wurden.',
-                  'Keilrippenriemen-Bereich auf Ölnebel oder ausgefranste Kanten kontrollieren.',
-                  'Belege für Wasserpumpe und kurze 10.000-km-Ölwechsel einsehen.'
-                ],
-                highMileage: [
-                  { tier: 'yellow', km: '0–60.000 km / 1–3 J.', action: 'Öl alle 10 Tkm & Alu-Chargepipe', cost: '320–480 €', ifIgnored: 'Geplatztes Rohr → Notlauf', damageCost: '550 €+' },
-                  { tier: 'orange', km: '60.000–100.000 km / 3–6 J.', action: 'OFHG-Dichtung, Kerzen & Zündspulen', cost: '520–820 €', ifIgnored: 'Riemen gerissen & eingesaugt', damageCost: '4.500 €+' },
-                  { tier: 'red', km: '100.000–145.000 km / 6–9 J.', action: 'Elektrische Wasserpumpe & Thermostat', cost: '620–920 €', ifIgnored: 'Plötzliche Überhitzung', damageCost: '2.500 €+' },
-                  { tier: 'orange', km: '130.000–175.000 km / 8–12 J.', action: 'Ventildeckel & Walnussstrahlen', cost: '750–1.200 €', ifIgnored: 'Ölverlust & Aussetzer', damageCost: '1.800 €+' },
-                  { tier: 'orange', km: '160.000–210.000 km / 10–14 J.', action: 'Ölwannendichtung & ZF-6HP-Ölwechsel', cost: '1.050–1.650 €', ifIgnored: 'Schaltstöße & Ölflecken', damageCost: '2.400 €+' },
-                  { tier: 'red', km: '210.000–260.000+ km / 13–17 J.', action: 'Pleuellager bei Tuning prüfen & Turbo-Dichtungen', cost: '1.600–2.600 €', ifIgnored: 'Lagerschaden bei Ölmangel', damageCost: '5.500 €+' }
-                ]
-              },
-              ru: {
-                headline: 'Более умный 335i на каждый день — проверьте чарджпайп и стакан фильтра',
-                strengths: ['Надёжнее N54 благодаря соленоидным форсункам и одной турбине Twin-Scroll.', 'Мощнейшие 400 Н·м уже с 1 200 об/мин и породистый звук R6.'],
-                watchouts: ['Заводской пластиковый чарджпайп трескается даже на стоковом давлении.', 'Течь прокладки стакана фильтра грозит затягиванием ремня в двигатель.'],
-                beforeYouBuy: [
-                  'Проверьте, установлен ли алюминиевый чарджпайп и менялась ли прокладка стакана фильтра.',
-                  'Осмотрите приводной ремень на наличие масла и бахромы.',
-                  'Спросите чеки на электропомпу и интервалы замены масла (10 тыс. км).'
-                ],
-                highMileage: [
-                  { tier: 'yellow', km: '0–60 тыс. км / 1–3 г.', action: 'Масло каждые 10 тыс. км и алюм. чарджпайп', cost: '€320–480', ifIgnored: 'Лопнет пайп и уйдёт в аварию', damageCost: '€550+' },
-                  { tier: 'orange', km: '60–100 тыс. км / 3–6 лет', action: 'Прокладка стакана фильтра, свечи и катушки', cost: '€520–820', ifIgnored: 'Ремень затянет внутрь мотора', damageCost: '€4 500+' },
-                  { tier: 'red', km: '100–145 тыс. км / 6–9 лет', action: 'Электропомпа и термостат', cost: '€620–920', ifIgnored: 'Внезапный перегрев', damageCost: '€2 500+' },
-                  { tier: 'orange', km: '130–175 тыс. км / 8–12 лет', action: 'Прокладка крышки и чистка впуска орехом', cost: '€750–1 200', ifIgnored: 'Течи масла и пропуски', damageCost: '€1 800+' },
-                  { tier: 'orange', km: '160–210 тыс. км / 10–14 лет', action: 'Прокладка поддона и масло с поддоном ZF', cost: '€1 050–1 650', ifIgnored: 'Толчки АКПП и течи', damageCost: '€2 400+' },
-                  { tier: 'red', km: '210–260+ тыс. км / 13–17 лет', action: 'Проверка вкладышей (после тюнинга) и турбины', cost: '€1 600–2 600', ifIgnored: 'Проворот вкладышей', damageCost: '€5 500+' }
-                ]
-              }
-            }
-          },
           transmissionDriveline: { score: 8.2, badges: { en: ['ZF 6HP21 Std.', 'Manual Sought-After'], de: ['ZF 6HP21 Serie', 'Schalter begehrt'], ru: ['ZF 6HP21 база', 'МКПП ценятся'] } },
           buildQualityRust: { score: 7.8, badges: { en: ['Galvanized Shell', 'Check Subframe'], de: ['Verzinkter Aufbau', 'Achsträger prüfen'], ru: ['Оцинковка кузова', 'Осмотр подрамника'] } },
           electronicsReliability: { score: 6.7, badges: { en: ['CIC iDrive Std.', 'Watch FRM Module'], de: ['CIC-iDrive Serie', 'FRM-Modul prüfen'], ru: ['CIC iDrive база', 'Проверь FRM'] } },
@@ -2836,7 +2748,6 @@ registerAutoDuelVehicle({
           interiorBootSpace: { score: 6.4, badges: { en: ['460L Sedan Boot', 'Fold Seat Opt.'], de: ['460L Kofferraum', 'Klappbank optional'], ru: ['Багажник 460 л', 'Спинка опция'] } },
           payloadTowing: { score: 7.9, badges: { en: ['1,700 kg Braked', '75 kg Roof Load'], de: ['1.700 kg Zuglast', '75 kg Dachlast'], ru: ['Прицеп 1 700 кг', 'Крыша 75 кг'] } },
           accelerationOvertaking: { score: 9.5, badges: { en: ['5.7s 0–100 km/h', '250 km/h Vmax'], de: ['5,7s 0–100 km/h', '250 km/h Vmax'], ru: ['5,7с до 100 км/ч', '250 км/ч'] } },
-          midRangeTorquePassing: { score: 9.2, badges: { en: ['400 Nm @ 1,200', 'Zero-Lag Surge'], de: ['400 Nm ab 1.200', 'Sofort-Schub'], ru: ['400 Н·м с 1 200', 'Без турбоямы'] } },
           handlingAgility: { score: 9.0, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
           brakingPerformance: { score: 8.0, badges: { en: ['348 mm 335i Discs', '~34.8m 100–0'], de: ['348-mm-335i-Bremse', '~34,8m 100–0'], ru: ['Диски 348 мм', '~34,8м 100–0'] } },
           efficiencyFuel: { score: 3.7, badges: { en: ['9.2–10.6 L/100km', '630 km Range'], de: ['9,2–10,6 L/100km', '630 km Reichweite'], ru: ['9,2–10,6 л/100 км', 'Запас 630 км'] } },
@@ -4033,6 +3944,7 @@ registerAutoDuelVehicle({
       },
       {
         id: '320d-n47-184',
+        engineRef: 'bmw-2.0-n47-184',
         defaultGearboxId: '6-mt',
         gearboxes: [
           { id: '6-mt', isDefault: true },
@@ -4109,111 +4021,16 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '2.0L I4 Turbo-Diesel (N47D20C)', de: '2.0L Reihenvierzylinder Turbodiesel (N47)', ru: '2.0L R4 Турбодизель (N47D20C)' },
-          forcedInduction: '@turbo',
-          injection: '@commonRail',
           towingBraked: '1,600 kg',
           sprint0100: '7.5 s',
           topSpeed: '235 km/h',
-          peakTorque: '380 Nm @ 1,750 rpm',
-          passingPunch: { en: 'Effortless · 380 Nm Mid-Range', de: 'Souverän · 380 Nm Durchzug', ru: 'Уверенная · 380 Н·м' },
           realWorldFuel: '5.0–5.8 L/100km',
           tankRange: '61 L (~1,120 km)',
           euroNorm: 'Euro 5',
           taxInsurance: '@tierMod',
-          timingDrive: '@chain',
           serviceWear: '@tierMod'
         },
         subStats: {
-          powertrainDurability: {
-            score: 6.2,
-            badges: { en: ['Check Rear Chain', 'Strong Core Block'], de: ['Hintere Kette prüfen', 'Robuster Grundblock'], ru: ['Проверь заднюю цепь', 'Крепкий блок'] },
-            specBreakdown: {
-              engineName: {
-                specs: [
-                  { k: 'fullName', v: { en: '2.0L Inline-4 Turbo-Diesel (N47D20C)', de: '2.0L Reihenvierzylinder Turbodiesel (N47)', ru: '2.0L R4 турбодизель (N47D20C)' } },
-                  { k: 'displacement', v: '1,995 cc' },
-                  { k: 'output', v: { en: '135 kW (184 HP)', de: '135 kW (184 PS)', ru: '135 кВт (184 л.с.)' } }
-                ],
-                note: { en: 'Updated 184 HP N47C improves refinement, but rear timing chain wear remains the key inspection point.', de: 'Der überarbeitete 184-PS-N47C läuft kultivierter, die rückseitige Steuerkette bleibt aber der wichtigste Prüfpunkt.', ru: 'Обновлённый N47C (184 л.с.) тише, но задняя цепь ГРМ остаётся главным пунктом проверки.' }
-              },
-              forcedInduction: '@turboDiesel',
-              injection: '@commonRailDi'
-            },
-            dossier: {
-              en: {
-                headline: 'Frugal 184 HP Diesel — Rear Timing Chain Is the Make-or-Break Item',
-                strengths: [
-                  'Core block, injectors, and turbo handle 300,000+ km comfortably on highway commutes.',
-                  'Exceptional torque-to-fuel ratio unmatched by petrol rivals of the same era.'
-                ],
-                watchouts: [
-                  'Rear-mounted timing chain sits against the firewall, requiring engine/gearbox removal if worn.',
-                  'Short city drives rapidly clog the particulate filter and EGR cooler.'
-                ],
-                beforeYouBuy: [
-                  'Listen dead cold near the rear of the engine bay for rhythmic metallic scraping or chain ticking.',
-                  'Ask for invoices proving updated timing chain guides or 10–15k km oil-change intervals.',
-                  'Check exhaust tailpipe for soot indicating a cracked or gutted particulate filter.'
-                ],
-                highMileage: [
-                  { tier: 'yellow', km: '0–60,000 km / 1–3 yrs', action: '12,000–15,000 km oil changes (halve factory interval)', cost: '€180–€250', ifIgnored: 'Accelerated timing chain guide wear', damageCost: '€1,800+' },
-                  { tier: 'yellow', km: '60,000–110,000 km / 3–6 yrs', action: 'Fuel filter, glow plugs & harmonic balancer inspection', cost: '€240–€380', ifIgnored: 'Cold-start failures & shredded belt', damageCost: '€800–€1,500' },
-                  { tier: 'orange', km: '110,000–150,000 km / 6–9 yrs', action: 'EGR valve cleaning & crankcase breather check', cost: '€220–€390', ifIgnored: 'Rough idle & intake soot buildup', damageCost: '€750–€1,300' },
-                  { tier: 'red', km: '150,000–190,000 km / 8–12 yrs', action: 'Preventive timing chain kit (if any noise appears)', cost: '€1,500–€2,400', ifIgnored: 'Snapped chain destroying valves', damageCost: '€4,500–€6,500' },
-                  { tier: 'orange', km: '180,000–220,000 km / 10–14 yrs', action: 'DPF ash cleaning & dual-mass flywheel / clutch', cost: '€1,100–€1,700', ifIgnored: 'Limp mode & heavy driveline vibration', damageCost: '€2,200+' },
-                  { tier: 'red', km: '220,000–260,000+ km / 12–16 yrs', action: 'Turbo cartridge & high-pressure pump check', cost: '€950–€1,800', ifIgnored: 'Metal filings contaminating fuel system', damageCost: '€3,500–€5,000' }
-                ]
-              },
-              de: {
-                headline: 'Sparsamer 184-PS-Diesel — Hintere Steuerkette entscheidet über den Kauf',
-                strengths: [
-                  'Grundmotor, Injektoren und Lader schaffen auf Langstrecke problemlos 300.000+ km.',
-                  'Starkes Verhältnis aus 380 Nm Durchzug und 5,0–5,8 L/100km im Alltag.'
-                ],
-                watchouts: [
-                  'Steuerkette sitzt spritzwandseitig — ein Wechsel erfordert den Ausbau von Motor oder Getriebe.',
-                  'Viel Stadtverkehr setzt Partikelfilter (DPF) und AGR-System schnell zu.'
-                ],
-                beforeYouBuy: [
-                  'Motor absolut kalt starten und hinten am Block auf metallisches Schaben oder Tickern hören.',
-                  'Rechnungen für einen Steuerkettenwechsel oder verkürzte 15.000-km-Ölwechsel verlangen.',
-                  'Endrohr auf schwarzen Ruß prüfen (Hinweis auf defekten oder entfernten DPF).'
-                ],
-                highMileage: [
-                  { tier: 'yellow', km: '0–60.000 km / 1–3 J.', action: 'Ölwechsel alle 12–15 Tkm (Werksintervall halbieren)', cost: '180–250 €', ifIgnored: 'Schnellerer Ketten- & Spannerverschleiß', damageCost: '1.800 €+' },
-                  { tier: 'yellow', km: '60.000–110.000 km / 3–6 J.', action: 'Kraftstofffilter, Glühkerzen & Schwingungsdämpfer', cost: '240–380 €', ifIgnored: 'Kaltstartprobleme & Riemenriss', damageCost: '800–1.500 €' },
-                  { tier: 'orange', km: '110.000–150.000 km / 6–9 J.', action: 'AGR-Ventil reinigen & Kurbelgehäuseentlüftung', cost: '220–390 €', ifIgnored: 'Unrunder Lauf & starke Verkokung', damageCost: '750–1.300 €' },
-                  { tier: 'red', km: '150.000–190.000 km / 8–12 J.', action: 'Steuerketten-Satz vorsorglich bei Geräuschen', cost: '1.500–2.400 €', ifIgnored: 'Kettenriss mit Motorschaden', damageCost: '4.500–6.500 €' },
-                  { tier: 'orange', km: '180.000–220.000 km / 10–14 J.', action: 'DPF-Reinigung sowie Kupplung & ZMS', cost: '1.100–1.700 €', ifIgnored: 'Notlauf & starke Vibrationen', damageCost: '2.200 €+' },
-                  { tier: 'red', km: '220.000–260.000+ km / 12–16 J.', action: 'Turbolader & Hochdruckpumpe prüfen', cost: '950–1.800 €', ifIgnored: 'Späne im gesamten Kraftstoffsystem', damageCost: '3.500–5.000 €' }
-                ]
-              },
-              ru: {
-                headline: 'Экономичный дизель 184 л.с. — всё решает состояние задней цепи ГРМ',
-                strengths: [
-                  'Блок, форсунки и турбина легко проходят 300 000+ км в трассовом режиме.',
-                  'Выдающийся баланс тяги 380 Н·м и расхода 5,0–5,8 л/100 км.'
-                ],
-                watchouts: [
-                  'Цепь ГРМ расположена у моторного щита — замена требует снятия мотора или КПП.',
-                  'Короткие городские поездки быстро забивают DPF и клапан EGR.'
-                ],
-                beforeYouBuy: [
-                  'Запустите полностью холодный мотор и послушайте у моторного щита, нет ли шарканья цепи.',
-                  'Запросите заказ-наряды на замену цепи или частые замены масла (10–15 тыс. км).',
-                  'Проверьте выхлопную трубу на чёрную сажу (признак проблем с DPF).'
-                ],
-                highMileage: [
-                  { tier: 'yellow', km: '0–60 тыс. км / 1–3 г.', action: 'Замена масла каждые 12–15 тыс. км', cost: '€180–250', ifIgnored: 'Ускоренный износ цепи ГРМ', damageCost: '€1 800+' },
-                  { tier: 'yellow', km: '60–110 тыс. км / 3–6 лет', action: 'Топливный фильтр, свечи накала и демпфер коленвала', cost: '€240–380', ifIgnored: 'Тяжёлый пуск и обрыв ремня', damageCost: '€800–1 500' },
-                  { tier: 'orange', km: '110–150 тыс. км / 6–9 лет', action: 'Чистка EGR и проверка вентиляции картера', cost: '€220–390', ifIgnored: 'Нагар во впуске и потеря тяги', damageCost: '€750–1 300' },
-                  { tier: 'red', km: '150–190 тыс. км / 8–12 лет', action: 'Превентивная замена комплекта цепей ГРМ', cost: '€1 500–2 400', ifIgnored: 'Обрыв цепи и гибель клапанов', damageCost: '€4 500–6 500' },
-                  { tier: 'orange', km: '180–220 тыс. км / 10–14 лет', action: 'Чистка сажевого фильтра (DPF) и замена сцепления/ДММ', cost: '€1 100–1 700', ifIgnored: 'Аварийный режим и вибрации', damageCost: '€2 200+' },
-                  { tier: 'red', km: '220–260+ тыс. км / 12–16 лет', action: 'Ревизия турбины и проверка ТНВД', cost: '€950–1 800', ifIgnored: 'Стружка в топливной системе', damageCost: '€3 500–5 000' }
-                ]
-              }
-            }
-          },
           transmissionDriveline: { score: 8.3, badges: { en: ['Crisp GS6 6-MT', 'ZF 6HP Optional'], de: ['Präzise 6-Gang', 'ZF 6HP optional'], ru: ['Чёткая 6-МКПП', 'Опция ZF 6HP'] } },
           buildQualityRust: { score: 7.8, badges: { en: ['Galvanized Shell', 'Check Subframe'], de: ['Verzinkter Aufbau', 'Achsträger prüfen'], ru: ['Оцинковка кузова', 'Осмотр подрамника'] } },
           electronicsReliability: { score: 6.7, badges: { en: ['Watch FRM Module', 'CIC Beats CCC'], de: ['FRM-Modul prüfen', 'CIC top'], ru: ['Проверь блок FRM', 'CIC лучше CCC'] } },
@@ -4225,7 +4042,6 @@ registerAutoDuelVehicle({
           interiorBootSpace: { score: 6.4, badges: { en: ['460L Sedan Boot', 'Fold Seat Opt.'], de: ['460L Kofferraum', 'Klappbank optional'], ru: ['Багажник 460 л', 'Спинка опция'] } },
           payloadTowing: { score: 7.7, badges: { en: ['1,600 kg Braked', '75 kg Roof Load'], de: ['1.600 kg Zuglast', '75 kg Dachlast'], ru: ['Прицеп 1 600 кг', 'Крыша 75 кг'] } },
           accelerationOvertaking: { score: 8.1, badges: { en: ['7.5s 0–100 km/h', '235 km/h Vmax'], de: ['7,5s 0–100 km/h', '235 km/h Vmax'], ru: ['7,5с до 100 км/ч', '235 км/ч'] } },
-          midRangeTorquePassing: { score: 8.9, badges: { en: ['380 Nm @ 1,750', 'Strong Highway'], de: ['380 Nm ab 1.750', 'Starker Durchzug'], ru: ['380 Н·м с 1 750', 'Мощный обгон'] } },
           handlingAgility: { score: 8.9, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
           brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Firm Pedal Feel'], de: ['4× Scheiben · ~35,5m', 'Direktes Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 8.2, badges: { en: ['5.0–5.8 L/100km', '1,120 km Range'], de: ['5,0–5,8 L/100km', '1.120 km Reichweite'], ru: ['5,0–5,8 л/100 км', 'Запас 1 120 км'] } },

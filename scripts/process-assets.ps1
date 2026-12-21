@@ -2,6 +2,7 @@ param(
   [string]$CarId = '',
   [switch]$All,
   [switch]$Force,
+  [switch]$CheckOnly,
   [double]$AngleQuality = 0.88,
   [double]$ThumbQuality = 0.82,
   [int]$ThumbWidth = 600
@@ -10,7 +11,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 if (-not $All -and [string]::IsNullOrWhiteSpace($CarId)) {
-  throw "Usage: ./scripts/process-assets.ps1 -All [-Force]  OR  ./scripts/process-assets.ps1 -CarId <brand>-<model>-<chassis> [-Force]"
+  throw "Usage: ./scripts/process-assets.ps1 -All [-Force] [-CheckOnly]  OR  ./scripts/process-assets.ps1 -CarId <brand>-<model>-<chassis> [-Force] [-CheckOnly]"
 }
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
@@ -20,7 +21,9 @@ try {
   $rawDir = Join-Path $assetsDir 'raw'
   $thumbsDir = Join-Path $assetsDir 'thumbs'
   $backupPngDir = Join-Path $repoRoot 'backups\assets-png'
-  New-Item -ItemType Directory -Force -Path $assetsDir, $thumbsDir | Out-Null
+  if (-not $CheckOnly) {
+    New-Item -ItemType Directory -Force -Path $assetsDir, $thumbsDir | Out-Null
+  }
 
   # Resolve car IDs
   $targetIds = New-Object System.Collections.Generic.List[string]
@@ -35,6 +38,11 @@ try {
       throw "Invalid -CarId '$CarId'. Expected lowercase <brand>-<model>-<chassis> slug."
     }
     $targetIds.Add($cleanId)
+  }
+
+  function Test-ValidImageFile([string]$filePath) {
+    if (-not (Test-Path -LiteralPath $filePath -PathType Leaf)) { return $false }
+    return (Get-Item -LiteralPath $filePath).Length -gt 1024
   }
 
   function Find-AngleSource([string]$id, [string]$suf, [bool]$allowDestWebp) {
@@ -52,7 +60,7 @@ try {
       $candidates += (Join-Path $assetsDir "$id$suf.webp")
     }
     foreach ($c in $candidates) {
-      if (Test-Path -LiteralPath $c -PathType Leaf) { return $c }
+      if (Test-ValidImageFile $c) { return $c }
     }
     return $null
   }
@@ -67,6 +75,36 @@ try {
   }
 
   $suffixes = @('', '-front', '-side', '-side-rear', '-rear')
+
+  if ($CheckOnly) {
+    $anyMissing = $false
+    foreach ($cid in $targetIds) {
+      $foundCount = 0
+      $missingFiles = New-Object System.Collections.Generic.List[string]
+      foreach ($suf in $suffixes) {
+        $destAngle = Join-Path $assetsDir "$cid$suf.webp"
+        $hasProcessed = (-not $Force) -and (Test-WebpMagic $destAngle) -and (Test-ValidImageFile $destAngle)
+        $src = Find-AngleSource $cid $suf ($Force.IsPresent)
+        $hasSource = $src -and (Test-ValidImageFile $src)
+        if ($hasProcessed -or $hasSource) {
+          $foundCount++
+        } else {
+          $missingFiles.Add("assets/raw/$cid$suf.png")
+        }
+      }
+      if ($missingFiles.Count -eq 0) {
+        Write-Host ("READY (5/5): All 5 angle images present for '{0}'." -f $cid) -ForegroundColor Green
+      } else {
+        $anyMissing = $true
+        Write-Host ("INCOMPLETE ({0}/5): Missing {1} angle image(s) for '{2}':" -f $foundCount, $missingFiles.Count, $cid) -ForegroundColor Yellow
+        foreach ($m in $missingFiles) {
+          Write-Host ("  - {0}" -f $m) -ForegroundColor Yellow
+        }
+      }
+    }
+    if ($anyMissing) { exit 1 } else { exit 0 }
+  }
+
   $jobs = New-Object System.Collections.Generic.List[object]
 
   foreach ($cid in $targetIds) {

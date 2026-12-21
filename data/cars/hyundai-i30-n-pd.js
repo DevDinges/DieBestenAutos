@@ -486,8 +486,8 @@ registerAutoDuelVehicle({
           safetyProtection: { score: 8.2, badges: { en: ['5★ Euro NCAP', 'ESC Off Mode'], de: ['5★ Euro NCAP', 'ESP abschaltbar'], ru: ['5★ Euro NCAP', 'ESC отключаемая'] } },
           passengerSpaceErgonomics: { score: 7.4, badges: { en: ['5-Door Practical', '2.65m Wheelbase'], de: ['5-Türer-Alltag', '2,65m Radstand'], ru: ['5-дверный', 'База 2,65 м'] } },
           interiorBootSpace: { score: 6.6, badges: { en: ['381L / 1,287L', 'Rear Strut Bar'], de: ['381L / 1.287L', 'Domstrebe hinten'], ru: ['381 / 1 287 л', 'Задняя распорка'] } },
-          payloadTowing: { score: 3.1, badges: { en: ['0 kg Towing', '440 kg Payload'], de: ['0 kg Anhängelast', '440 kg Zuladung'], ru: ['Прицеп 0 кг', 'Нагрузка 440 кг'] } },
-          accelerationOvertaking: { score: 9.4, badges: { en: ['5.9s 0–100 km/h', '250 km/h Vmax'], de: ['5,9s 0–100 km/h', '250 km/h Vmax'], ru: ['5,9с до 100 км/ч', '250 км/ч макс.'] } },
+          payloadTowing: { score: 3.3, badges: { en: ['0 kg Towing', '440 kg Payload'], de: ['0 kg Anhängelast', '440 kg Zuladung'], ru: ['Прицеп 0 кг', 'Нагрузка 440 кг'] } },
+          accelerationOvertaking: { score: 9.3, badges: { en: ['5.9s 0–100 km/h', '250 km/h Vmax'], de: ['5,9s 0–100 km/h', '250 km/h Vmax'], ru: ['5,9с до 100 км/ч', '250 км/ч макс.'] } },
           midRangeTorquePassing: { score: 8.8, badges: { en: ['392 Nm @ 2,100 rpm', 'Huge Pull'], de: ['392 Nm ab 2.100/min', 'Brachialer Zug'], ru: ['392 Н·м с 2 100 об.', 'Мощный подхват'] } },
           handlingAgility: { score: 9.1, badges: { en: ['e-LSD Cornering', 'Forged 19"'], de: ['e-LSD Kurven', 'Schmiede-19"'], ru: ['Зацеп e-LSD', 'Ковка 19"'] } },
           brakingPerformance: { score: 9.4, badges: { en: ['360mm Front Discs', '~34.0m 100–0'], de: ['360mm Bremse', '~34,0m 100–0'], ru: ['Диски 360 мм', '~34,0 м 100–0'] } },
@@ -665,8 +665,8 @@ registerAutoDuelVehicle({
           safetyProtection: { score: 8.1, badges: { en: ['5★ Euro NCAP', 'ESC Off Mode'], de: ['5★ Euro NCAP', 'ESP abschaltbar'], ru: ['5★ Euro NCAP', 'ESC отключаемая'] } },
           passengerSpaceErgonomics: { score: 7.4, badges: { en: ['5-Door Practical', '2.65m Wheelbase'], de: ['5-Türer-Alltag', '2,65m Radstand'], ru: ['5-дверный', 'База 2,65 м'] } },
           interiorBootSpace: { score: 6.6, badges: { en: ['381L / 1,287L', 'Rear Strut Bar'], de: ['381L / 1.287L', 'Domstrebe hinten'], ru: ['381 / 1 287 л', 'Задняя распорка'] } },
-          payloadTowing: { score: 3.1, badges: { en: ['0 kg Towing', '440 kg Payload'], de: ['0 kg Anhängelast', '440 kg Zuladung'], ru: ['Прицеп 0 кг', 'Нагрузка 440 кг'] } },
-          accelerationOvertaking: { score: 9.2, badges: { en: ['6.1s 0–100 km/h', '250 km/h Vmax'], de: ['6,1s 0–100 km/h', '250 km/h Vmax'], ru: ['6,1с до 100 км/ч', '250 км/ч макс.'] } },
+          payloadTowing: { score: 3.3, badges: { en: ['0 kg Towing', '440 kg Payload'], de: ['0 kg Anhängelast', '440 kg Zuladung'], ru: ['Прицеп 0 кг', 'Нагрузка 440 кг'] } },
+          accelerationOvertaking: { score: 9.3, badges: { en: ['6.1s 0–100 km/h', '250 km/h Vmax'], de: ['6,1s 0–100 km/h', '250 km/h Vmax'], ru: ['6,1с до 100 км/ч', '250 км/ч макс.'] } },
           midRangeTorquePassing: { score: 8.4, badges: { en: ['353 Nm @ 1,450 rpm', 'Instant Pull'], de: ['353 Nm ab 1.450/min', 'Direkter Schub'], ru: ['353 Н·м с 1 450 об.', 'Ранний подхват'] } },
           handlingAgility: { score: 9.0, badges: { en: ['e-LSD Cornering', 'Playful Rear'], de: ['e-LSD Kurven', 'Lebendiges Heck'], ru: ['Зацеп e-LSD', 'Живой баланс'] } },
           brakingPerformance: { score: 9.4, badges: { en: ['345mm Front Discs', '~34.0m 100–0'], de: ['345mm Bremse', '~34,0m 100–0'], ru: ['Диски 345 мм', '~34,0 м 100–0'] } },
@@ -795,7 +795,7 @@ registerAutoDuelVehicle({
                 headline: 'Entry 250 HP i30 N — Same Engine, Open Diff & Softer 18" Wheels',
                 strengths: ['Shares the Performance model’s stout chain-driven 2.0T engine and 353 Nm torque.', 'Cheaper 18-inch tyres and softer everyday compliance.'],
                 watchouts: ['No electronic LSD, smaller 330 mm brakes, and no valved exhaust limit resale appeal versus Performance trims.'],
-                beforeYouBuy: ['Verify stock ECU and 10,000 km oil changes.', 'Check cold start and 5th/6th gear shift smoothness on pre-2020 cars.'],
+                beforeYouBuy: ['Verify stock ECU and 10,000 km oil changes.', 'Check cold start and 5th/6th gear shift smoothness on pre-2020 cars.', 'Inspect brake calipers, tyres, and full-throttle pull for fuel-cut hesitation or hard circuit wear.'],
                 highMileage: [
                   { tier: 'yellow', km: '0–40,000 km / 1–3 yrs', action: '10,000 km oil service', cost: '€210–€290', ifIgnored: 'Dilution', damageCost: '€1,000+' },
                   { tier: 'yellow', km: '40,000–80,000 km / 3–6 yrs', action: 'Spark plugs, DOT 4 & gearbox oil', cost: '€310–€460', ifIgnored: 'Misfires', damageCost: '€800+' },
@@ -809,7 +809,7 @@ registerAutoDuelVehicle({
                 headline: 'Einstiegs-i30-N (250 PS) — gleicher Motor ohne Sperre',
                 strengths: ['Identischer 2.0T-Block mit 353 Nm.', 'Günstigere 18"-Reifen und etwas sanfterer Alltagskomfort.'],
                 watchouts: ['Ohne e-LSD, ohne Klappenauspuff und mit kleinerer Bremse — gebraucht weniger gefragt als Performance.'],
-                beforeYouBuy: ['Serienzustand und 10-Tkm-Ölwechsel prüfen.', 'Bei frühen Baujahren 5./6. Gang sauber schalten testen.'],
+                beforeYouBuy: ['Serienzustand und 10-Tkm-Ölwechsel prüfen.', 'Bei frühen Baujahren 5./6. Gang sauber schalten testen.', 'Bremssättel, Reifen und Vollgas-Durchzug auf Aussetzer oder harte Rennstrecken-Spuren prüfen.'],
                 highMileage: [
                   { tier: 'yellow', km: '0–40.000 km / 1–3 J.', action: 'Ölwechsel alle 10.000 km', cost: '210–290 €', ifIgnored: 'Ölverdünnung', damageCost: '1.000 €+' },
                   { tier: 'yellow', km: '40.000–80.000 km / 3–6 J.', action: 'Zündkerzen, DOT 4 & Getriebeöl', cost: '310–460 €', ifIgnored: 'Aussetzer', damageCost: '800 €+' },
@@ -823,7 +823,7 @@ registerAutoDuelVehicle({
                 headline: 'Базовый i30 N (250 л.с.) — тот же мотор без блокировки',
                 strengths: ['Тот же крепкий 2.0T с моментом 353 Н·м.', 'Дешевле шины 18" и чуть мягче ход.'],
                 watchouts: ['Нет e-LSD, меньше тормоза и нет заслонок выхлопа — слабее спрос на вторичке.'],
-                beforeYouBuy: ['Проверьте отсутствие чипа и замену масла раз в 10 тыс. км.', 'На ранних авто проверьте 5/6 передачи.'],
+                beforeYouBuy: ['Проверьте отсутствие чипа и замену масла раз в 10 тыс. км.', 'На ранних авто проверьте 5/6 передачи.', 'Осмотрите тормоза, шины и проверьте разгон в пол на отсутствие провалов тяги.'],
                 highMileage: [
                   { tier: 'yellow', km: '0–40 тыс. км / 1–3 г.', action: 'Замена масла каждые 10 тыс. км', cost: '€210–290', ifIgnored: 'Разжижение', damageCost: '€1 000+' },
                   { tier: 'yellow', km: '40–80 тыс. км / 3–6 лет', action: 'Свечи, DOT 4 и масло КПП', cost: '€310–460', ifIgnored: 'Пропуски', damageCost: '€800+' },
@@ -843,8 +843,8 @@ registerAutoDuelVehicle({
           visibilityManeuverability: { score: 6.7, badges: { en: ['18" Slightly Nimbler', 'Rear Camera Std'], de: ['Etwas handlicher', 'Kamera Serie'], ru: ['Чуть манёвреннее', 'Камера в базе'] } },
           safetyProtection: { score: 8.1, badges: { en: ['5★ Euro NCAP', 'ESC Off Mode'], de: ['5★ Euro NCAP', 'ESP abschaltbar'], ru: ['5★ Euro NCAP', 'ESC отключаемая'] } },
           passengerSpaceErgonomics: { score: 7.4, badges: { en: ['5-Door Practical', '2.65m Wheelbase'], de: ['5-Türer-Alltag', '2,65m Radstand'], ru: ['5-дверный', 'База 2,65 м'] } },
-          interiorBootSpace: { score: 6.7, badges: { en: ['395L / 1,301L', 'No Rear Bar'], de: ['395L / 1.301L', 'Ohne Strebe'], ru: ['395 / 1 301 л', 'Без распорки'] } },
-          payloadTowing: { score: 3.1, badges: { en: ['0 kg Towing', '440 kg Payload'], de: ['0 kg Anhängelast', '440 kg Zuladung'], ru: ['Прицеп 0 кг', 'Нагрузка 440 кг'] } },
+          interiorBootSpace: { score: 6.6, badges: { en: ['395L / 1,301L', 'No Rear Bar'], de: ['395L / 1.301L', 'Ohne Strebe'], ru: ['395 / 1 301 л', 'Без распорки'] } },
+          payloadTowing: { score: 3.3, badges: { en: ['0 kg Towing', '440 kg Payload'], de: ['0 kg Anhängelast', '440 kg Zuladung'], ru: ['Прицеп 0 кг', 'Нагрузка 440 кг'] } },
           accelerationOvertaking: { score: 9.0, badges: { en: ['6.4s 0–100 km/h', '250 km/h Vmax'], de: ['6,4s 0–100 km/h', '250 km/h Vmax'], ru: ['6,4с до 100 км/ч', '250 км/ч макс.'] } },
           midRangeTorquePassing: { score: 8.4, badges: { en: ['353 Nm @ 1,450 rpm', 'Strong Pull'], de: ['353 Nm ab 1.450/min', 'Starker Zug'], ru: ['353 Н·м с 1 450 об.', 'Хороший подхват'] } },
           handlingAgility: { score: 8.3, badges: { en: ['Sharp Turn-In', 'No e-LSD Lock'], de: ['Agil & Präzise', 'Ohne Sperre'], ru: ['Острый руль', 'Без e-LSD'] } },
@@ -852,7 +852,7 @@ registerAutoDuelVehicle({
           efficiencyFuel: { score: 4.5, badges: { en: ['8.6–9.6 L/100km', '98 RON Best'], de: ['8,6–9,6 L/100km', 'Super Plus'], ru: ['8,6–9,6 л/100 км', 'АИ-98/100'] } },
           taxInsuranceNorm: { score: 4.8, badges: { en: ['Hot-Hatch Ins.', 'Euro 6 Tax'], de: ['Sport-Versicherung', 'Euro-6-Steuer'], ru: ['Дорогая страх.', 'Euro 6 налог'] } },
           maintenanceRepairCosts: {
-            score: 7.2,
+            score: 7.3,
             badges: { en: ['Cheaper 18" Tyres', '10k Oil Service'], de: ['Günstigere 18"-Reifen', '10-Tkm-Öl'], ru: ['Дешевле 18" шины', 'Масло раз в 10к'] },
             repairGuide: {
               routine: [

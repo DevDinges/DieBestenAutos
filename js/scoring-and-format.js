@@ -268,12 +268,26 @@ function getEngineDisplacement(eng) {
   return wltpDisp !== null ? wltpDisp : 99;
 }
 
-function sortEnginesByDisplacement(engines) {
+function getEngineStartDateSortKey(eng, carId) {
+  const raw =
+    typeof getEngineDateSpan === 'function'
+      ? getEngineDateSpan(carId, eng)
+      : (eng && eng.engineSubLabel && eng.engineSubLabel.en) || '';
+  const mMonthYear = String(raw).match(/(\d{2})\/(\d{4})/);
+  if (mMonthYear) return Number(mMonthYear[2]) * 100 + Number(mMonthYear[1]);
+  const mYear = String(raw).match(/(\d{4})/);
+  if (mYear) return Number(mYear[1]) * 100;
+  return 999999;
+}
+
+function sortEnginesByHp(engines, carId) {
   return [...(engines || [])].sort((a, b) => {
-    const dispDiff = getEngineDisplacement(a) - getEngineDisplacement(b);
-    if (Math.abs(dispDiff) > 0.001) return dispDiff;
     const hpDiff = getEngineHp(a) - getEngineHp(b);
     if (hpDiff !== 0) return hpDiff;
+    const dateDiff = getEngineStartDateSortKey(a, carId) - getEngineStartDateSortKey(b, carId);
+    if (dateDiff !== 0) return dateDiff;
+    const dispDiff = getEngineDisplacement(a) - getEngineDisplacement(b);
+    if (Math.abs(dispDiff) > 0.001) return dispDiff;
     return String(a.engineBadge || '').localeCompare(String(b.engineBadge || ''));
   });
 }

@@ -1082,7 +1082,7 @@ registerAutoDuelVehicle({
             badges: { en: ['2.67m Wheelbase', 'Good Rear Knees'], de: ['2,67m Radstand', 'Guter Fondplatz'], ru: ['База 2,67 м', 'Просторно сзади'] }
           },
           interiorBootSpace: {
-            score: 6.6,
+            score: 6.7,
             badges: { en: ['406L / 1,206L', '60/40 Fold'], de: ['406L / 1.206L', '60/40 klappbar'], ru: ['406 / 1 206 л', 'Спинка 60/40'] }
           },
           payloadTowing: {
@@ -1221,7 +1221,7 @@ registerAutoDuelVehicle({
         },
         notableNegatives: {
           en: [
-            'Thirsty 7.4–8.2 L/100km real petrol consumption',
+            'Thirsty 7.4–8.2 L/100km petrol consumption',
             'Optional CVT drones loudly under hard throttle',
             'Still lacks a 6th gear on manual cars',
             'Older platform cabin feels dated inside',
@@ -1397,15 +1397,15 @@ registerAutoDuelVehicle({
             badges: { en: ['2.67m Wheelbase', 'Good Rear Knees'], de: ['2,67m Radstand', 'Guter Fondplatz'], ru: ['База 2,67 м', 'Просторно сзади'] }
           },
           interiorBootSpace: {
-            score: 6.6,
+            score: 6.7,
             badges: { en: ['406L / 1,206L', '60/40 Fold'], de: ['406L / 1.206L', '60/40 klappbar'], ru: ['406 / 1 206 л', 'Спинка 60/40'] }
           },
           payloadTowing: {
-            score: 6.9,
+            score: 7.1,
             badges: { en: ['1,300 kg Braked', '80 kg Roof'], de: ['1.300 kg Zuglast', '80 kg Dach'], ru: ['Прицеп 1 300 кг', 'Крыша 80 кг'] }
           },
           accelerationOvertaking: {
-            score: 5.8,
+            score: 5.9,
             badges: { en: ['10.2s 0–100 km/h', '190 km/h Vmax'], de: ['10,2s 0–100 km/h', '190 km/h Vmax'], ru: ['10,2с до 100 км/ч', '190 км/ч макс.'] }
           },
           midRangeTorquePassing: {
@@ -1691,11 +1691,11 @@ registerAutoDuelVehicle({
             badges: { en: ['2.67m Wheelbase', 'Good Rear Knees'], de: ['2,67m Radstand', 'Guter Fondplatz'], ru: ['База 2,67 м', 'Просторно сзади'] }
           },
           interiorBootSpace: {
-            score: 6.6,
+            score: 6.7,
             badges: { en: ['406L / 1,206L', '60/40 Fold'], de: ['406L / 1.206L', '60/40 klappbar'], ru: ['406 / 1 206 л', 'Спинка 60/40'] }
           },
           payloadTowing: {
-            score: 7.3,
+            score: 7.4,
             badges: { en: ['1,400 kg Braked', '80 kg Roof'], de: ['1.400 kg Zuglast', '80 kg Dach'], ru: ['Прицеп 1 400 кг', 'Крыша 80 кг'] }
           },
           accelerationOvertaking: {
@@ -1986,11 +1986,11 @@ registerAutoDuelVehicle({
             badges: { en: ['2.67m Wheelbase', 'Good Rear Knees'], de: ['2,67m Radstand', 'Guter Fondplatz'], ru: ['База 2,67 м', 'Просторно сзади'] }
           },
           interiorBootSpace: {
-            score: 6.6,
+            score: 6.7,
             badges: { en: ['406L / 1,206L', '60/40 Fold'], de: ['406L / 1.206L', '60/40 klappbar'], ru: ['406 / 1 206 л', 'Спинка 60/40'] }
           },
           payloadTowing: {
-            score: 7.3,
+            score: 7.4,
             badges: { en: ['1,400 kg Braked', '80 kg Roof'], de: ['1.400 kg Zuglast', '80 kg Dach'], ru: ['Прицеп 1 400 кг', 'Крыша 80 кг'] }
           },
           accelerationOvertaking: {
@@ -2105,7 +2105,7 @@ registerAutoDuelVehicle({
         notableNegatives: {
           en: [
             'Highest diesel tax and insurance in lineup',
-            'Heavier 6.3–7.1 L/100km real fuel consumption',
+            'Heavier 6.3–7.1 L/100km fuel consumption',
             'Short trips still trigger DPF oil dilution',
             'Noticeable wind noise and dated cabin trim',
             'Underbody rust requires regular winter care'
@@ -2281,11 +2281,11 @@ registerAutoDuelVehicle({
             badges: { en: ['2.67m Wheelbase', 'Good Rear Knees'], de: ['2,67m Radstand', 'Guter Fondplatz'], ru: ['База 2,67 м', 'Просторно сзади'] }
           },
           interiorBootSpace: {
-            score: 6.6,
+            score: 6.7,
             badges: { en: ['406L / 1,206L', '60/40 Fold'], de: ['406L / 1.206L', '60/40 klappbar'], ru: ['406 / 1 206 л', 'Спинка 60/40'] }
           },
           payloadTowing: {
-            score: 7.3,
+            score: 7.4,
             badges: { en: ['1,400 kg Braked', '80 kg Roof'], de: ['1.400 kg Zuglast', '80 kg Dach'], ru: ['Прицеп 1 400 кг', 'Крыша 80 кг'] }
           },
           accelerationOvertaking: {

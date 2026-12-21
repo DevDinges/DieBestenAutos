@@ -415,18 +415,18 @@
   min-width: 0;
 }
 
+/* Temporarily hidden while Enthusiast mode is WIP so brand stays centered */
+#mode-switcher {
+  display: none;
+}
+
 body.is-home-view .topbar-left,
-body.is-home-view #mode-switcher,
 body.is-home-view #car-request-open-btn,
 body.is-home-view #weight-menu-wrapper,
 body.is-home-view #class-menu-wrapper {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-}
-
-body.is-home-view #mode-switcher {
-  display: none;
 }
 
 body.is-home-view #class-menu-wrapper:has(.class-menu-popover.open),

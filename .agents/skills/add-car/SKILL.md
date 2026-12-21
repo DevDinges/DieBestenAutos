@@ -37,7 +37,7 @@ Confirm or clarify these inputs before writing files if anything is missing or a
 - **ID & Slot:** `<brand>-<model>-<chassis>` slug (lowercase, never `-YYYY` year suffix), body `carType` (`subcompact | hatchback | hot-hatch | sedan | suv`), European production span (`YYYY-YYYY BRAND`), and `drivetrain` (`FWD | RWD | AWD`).
 - **Engine & Gearbox Lineup:** Specific European market engines, `fuelType` (`petrol | diesel | hybrid`), `hp`, `MM/YYYY–MM/YYYY` production dates, `defaultEngineId`, European `sharedGearboxes` + `gearboxes[]` (`category: 'manual' | 'automatic'`, 2-line OEM `subLabel` = `OEM Code · Architecture` with no fluff or service-interval tails, single-variant `specOverrides` without `MT/AT` dual strings), approximate original MSRP & used market values (`€`), and all authentic OEM factory paint colors (`>= 5`; `7+` triggers the horizontal slider; mark exactly one entry with `isDefault: true` matching the default `frontSide` showroom image color).
 - **Popularity Rank (`data/popularity.json`):** Auto-estimate the vehicle's realistic German search & click popularity slot inside `data/popularity.json` (`standard[]` and, if `--enthusiast`, `enthusiast[]`) and state the proposed rank in the Pre-Execution Gate so the user can adjust it.
-- **5-Angle Source Renders:** Confirm raw/source images exist in `assets/raw/` or `assets/` matching `<id>.{png,jpg,jpeg,webp}`, `<id>-front.*`, `<id>-side.*`, `<id>-side-rear.*`, `<id>-rear.*`.
+- **5-Angle Source Renders:** Check readiness with `powershell -ExecutionPolicy Bypass -File ./scripts/process-assets.ps1 -CarId <id> -CheckOnly` (looks up `<id>.{png,jpg,jpeg,webp}`, `<id>-front.*`, `<id>-side.*`, `<id>-side-rear.*`, `<id>-rear.*` in `assets/raw/` or `assets/`, plus already-valid WebPs in `assets/`, requiring each file to be `> 1 KB`).
 
 *(If the user already provided unambiguous specs + images are staged, execute immediately; otherwise output the compact Gate block and wait for go-ahead.)*
 
@@ -45,7 +45,14 @@ Confirm or clarify these inputs before writing files if anything is missing or a
 
 ## Step 2.5 — Strict Two-Phase Handoff: Google Flow Prompts FIRST, Data Work SECOND
 
-Whenever `/add-car` is invoked and raw images for `<id>` are **not** already staged in `assets/raw/`, strictly enforce **Phase 1 → Phase 2** in order:
+Before Phase 1, run the read-only `5/5` readiness check:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ./scripts/process-assets.ps1 -CarId <id> -CheckOnly
+```
+
+- **If it exits `0` (`READY (5/5)`):** Skip Phase 1 (do not emit Google Flow prompts) and run data authoring → `calibrate-scores.ps1 -Apply` → `build-manifest.ps1` → `process-assets.ps1 -CarId <id>` → `validate.ps1` end-to-end without pausing.
+- **If it exits non-zero (`< 5/5`):** Strictly enforce **Phase 1 → Phase 2** in order:
 
 ### Phase 1 — Emit the 5 Standalone Prompts FIRST (Visible User Message, Before Any File Edits)
 1. **Trigger immediately** once `<id>`, facelift/trim, body style, and OEM factory paint color are confirmed (right away if unambiguous, or immediately after Step 2 Gate / `/grill-me` answers).
@@ -64,7 +71,12 @@ Whenever `/add-car` is invoked and raw images for `<id>` are **not** already sta
 Once the Phase 1 message has been visibly sent to the user (without waiting for the user to finish generating the images), proceed immediately to:
 1. Author `data/cars/<id>.js` (plus any new/updated shared `data/engines/<ref>.js` and `data/enthusiast-cars/<id>.js` if requested).
 2. Run `calibrate-scores.ps1 -Apply` and `build-manifest.ps1`.
-3. Pause before `process-assets.ps1 -CarId <id>`, final `validate.ps1`, and doc/version bumps until the user confirms the 5 images are saved in `assets/raw/`.
+3. Run the read-only `5/5` readiness check again:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File ./scripts/process-assets.ps1 -CarId <id> -CheckOnly
+   ```
+   - **If exit code is `0` (`5/5` present):** Do **not** pause — continue automatically into Step 3 (`process-assets.ps1 -CarId <id>`), Step 5 (`validate.ps1`), and completion.
+   - **If exit code is non-zero (`< 5/5`, even `4/5`):** Pause immediately, report the exact `X/5` count and list the exact missing `assets/raw/<id>*.png` filename(s) reported by `-CheckOnly`, and wait for the user's command to continue before running `process-assets.ps1 -CarId <id>`, final `validate.ps1`, and doc/version bumps.
 
 ---
 
@@ -76,6 +88,7 @@ Generate standardized `1376×768` WebP renders (`q=0.88`) and the `600px` card t
 powershell -ExecutionPolicy Bypass -File ./scripts/process-assets.ps1 -CarId <id>
 ```
 
+- Use `-CheckOnly` as the read-only `5/5` pre-flight check (`process-assets.ps1 -CarId <id> -CheckOnly`) called in Step 2.5; it exits `0` only when all `5` angles (`> 1 KB` each) are present and exits `1` printing exact missing `assets/raw/<id>*.png` filenames otherwise.
 - Verifies all `5` angles (`assets/<id>.webp`, `-front.webp`, `-side.webp`, `-side-rear.webp`, `-rear.webp`) plus `assets/thumbs/<id>.webp` with valid `RIFF....WEBP` headers.
 - Always generate `frontSide`, `side`, and `sideRear` with the **front of the car facing RIGHT** so `GOLF`/model badges and number plates read forward natively (never rely on `mirroredAngles` for generated renders). Set `mirroredAngles` or `imageFacing: 'left'` only for genuine legacy exceptions.
 
