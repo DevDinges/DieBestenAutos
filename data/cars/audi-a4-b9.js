@@ -2867,7 +2867,7 @@ registerAutoDuelVehicle({
           midRangeTorquePassing: { score: 9.9, badges: { en: ['500 Nm @ 1,750', 'Commanding V6'], de: ['500 Nm ab 1.750', 'Souveräner V6'], ru: ['500 Н·м с 1 750', 'Мощный V6'] } },
           handlingAgility: { score: 7.9, badges: { en: ['Torsen Grip', 'Heavier Nose'], de: ['Torsen-Traktion', 'Kopflastiger'], ru: ['Зацеп Torsen', 'Тяжелее нос'] } },
           brakingPerformance: { score: 9.2, badges: { en: ['~33.8m Stop', 'Upgraded Discs'], de: ['~33,8m Bremsweg', 'Größere Scheiben'], ru: ['~33,8м тормоз', 'Усиленные диски'] } },
-          efficiencyFuel: { score: 7.1, badges: { en: ['6.0–6.9 L/100km', '900 km Range'], de: ['6,0–6,9 L/100km', '900 km Reichweite'], ru: ['6,0–6,9 л/100 км', '900 км запас'] } },
+          efficiencyFuel: { score: 7.2, badges: { en: ['6.0–6.9 L/100km', '900 km Range'], de: ['6,0–6,9 L/100km', '900 km Reichweite'], ru: ['6,0–6,9 л/100 км', '900 км запас'] } },
           taxInsuranceNorm: { score: 5.5, badges: { en: ['Euro 6d-TEMP', '3.0L Tax Class'], de: ['Euro 6d-TEMP', '3.0L Steuer'], ru: ['Euro 6d-TEMP', 'Налог 3.0L'] } },
           maintenanceRepairCosts: {
             score: 6.6,
@@ -3008,7 +3008,7 @@ registerAutoDuelVehicle({
           midRangeTorquePassing: { score: 9.9, badges: { en: ['600 Nm @ 1,500', 'Freight-Train Pull'], de: ['600 Nm ab 1.500', 'Brachialer Zug'], ru: ['600 Н·м с 1 500', 'Мощнейшая тяга'] } },
           handlingAgility: { score: 8.0, badges: { en: ['Torsen Grip', 'Heavy Front End'], de: ['Torsen-Traktion', 'Kopflastig'], ru: ['Зацеп Torsen', 'Тяжёлый передок'] } },
           brakingPerformance: { score: 9.2, badges: { en: ['~33.8m Stop', 'Large Discs'], de: ['~33,8m Bremsweg', 'Große Scheiben'], ru: ['~33,8м тормоз', 'Большие диски'] } },
-          efficiencyFuel: { score: 6.9, badges: { en: ['6.2–7.1 L/100km', '870 km Range'], de: ['6,2–7,1 L/100km', '870 km Reichweite'], ru: ['6,2–7,1 л/100 км', '870 км запас'] } },
+          efficiencyFuel: { score: 7.0, badges: { en: ['6.2–7.1 L/100km', '870 km Range'], de: ['6,2–7,1 L/100km', '870 km Reichweite'], ru: ['6,2–7,1 л/100 км', '870 км запас'] } },
           taxInsuranceNorm: { score: 5.3, badges: { en: ['Euro 6b · 272 HP', 'High Tax/Ins.'], de: ['Euro 6b · 272 PS', 'Hohe Steuer'], ru: ['Euro 6b · 272 л.с.', 'Высокий налог'] } },
           maintenanceRepairCosts: {
             score: 6.6,

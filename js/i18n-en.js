@@ -98,6 +98,7 @@ const UI_TRANSLATIONS = {
     carTypeHotHatch: 'Hot-Hatch',
     carTypeSedan: 'Sedan',
     carTypeSuv: 'SUV',
+    carTypeMpv: 'MPV / Van',
     dossierStrengths: 'Key Strengths',
     dossierWatchouts: 'Watch-Outs & Trade-Offs',
     dossierBeforeYouBuy: 'Before You Buy:',
@@ -559,6 +560,7 @@ const VEHICLE_TABS_I18N = {
       'hot-hatch': 'vs. Hot-Hatch Class Avg.',
       sedan: 'vs. Mid-Size / Exec Class Avg.',
       suv: 'vs. Compact SUV Class Avg.',
+      mpv: 'vs. MPV / Van Class Avg.',
       roadster: 'vs. Roadster Class Avg.',
       coupe: 'vs. Coupé Class Avg.'
     },

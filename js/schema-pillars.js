@@ -541,6 +541,7 @@ const CAR_TYPE_ORDER = [
   'hot-hatch',
   'sedan',
   'suv',
+  'mpv',
   'roadster',
   'coupe'
 ];
@@ -575,6 +576,7 @@ const ORIGIN_COUNTRIES = {
   BE: { code: 'BE', continent: 'EU', label: { en: 'Belgium', de: 'Belgien', ru: 'Бельгия' } },
   SK: { code: 'SK', continent: 'EU', label: { en: 'Slovakia', de: 'Slowakei', ru: 'Словакия' } },
   TR: { code: 'TR', continent: 'EU', label: { en: 'Turkey', de: 'Türkei', ru: 'Турция' } },
+  PL: { code: 'PL', continent: 'EU', label: { en: 'Poland', de: 'Polen', ru: 'Польша' } },
   CN: { code: 'CN', continent: 'AS', label: { en: 'China', de: 'China', ru: 'Китай' } }
 };
 
@@ -609,6 +611,7 @@ const BRAND_ORIGIN_MAP = {
   chevrolet: 'US',
   volvo: 'SE',
   fiat: 'IT',
+  abarth: 'IT',
   'alfa romeo': 'IT',
   mini: 'UK',
   'land rover': 'UK',
@@ -631,6 +634,7 @@ const ORIGIN_FLAG_SVGS = {
   BE: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="6" height="12" fill="#111"/><rect x="6" width="6" height="12" fill="#fae042"/><rect x="12" width="6" height="12" fill="#ed2939"/></svg>',
   SK: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#0b4ea2"/><rect y="8" width="18" height="4" fill="#ee1c25"/><rect x="3" y="3.2" width="3.8" height="5" rx="1.6" fill="#ee1c25" stroke="#fff" stroke-width="0.6"/></svg>',
   TR: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#e30a17"/><circle cx="7.5" cy="6" r="3" fill="#fff"/><circle cx="8.3" cy="6" r="2.4" fill="#e30a17"/><polygon points="11.2,4.5 11.7,5.8 13,5.8 11.9,6.6 12.3,7.8 11.2,7 10.1,7.8 10.5,6.6 9.5,5.8 10.8,5.8" fill="#fff"/></svg>',
+  PL: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="6" fill="#fff"/><rect y="6" width="18" height="6" fill="#dc143c"/></svg>',
   CN: '<svg class="origin-flag-svg" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#de2910"/><polygon points="4,2 4.6,3.8 6.5,3.8 5,4.9 5.5,6.7 4,5.6 2.5,6.7 3,4.9 1.5,3.8 3.4,3.8" fill="#ffde00"/></svg>'
 };
 

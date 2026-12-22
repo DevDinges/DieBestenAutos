@@ -139,8 +139,8 @@ registerAutoDuelVehicle({
           de: 'Praktischer, unkomplizierter Alltagswagen mit Fokus auf planbare Kosten und gute Ergonomie.',
           ru: 'Практичный и простой городской автомобиль с понятными расходами на содержание.'
         },
-        ideal: ['templateSimpleCommute', 'globalPetrolCityZones'],
-        skip: ['templateModestSprint']
+        ideal: ['templateSimpleCommute', 'globalSimpleNoTurbo', 'globalPetrolCityZones'],
+        skip: ['templateModestSprint', 'globalHotHatchStiff', 'globalHotHatchRunningCosts']
       }
     },
 

@@ -950,7 +950,7 @@ registerAutoDuelVehicle({
             badges: { en: ['1,071 kg Nimble', 'Upright Roll'], de: ['1.071 kg wendig', 'Seitenneigung'], ru: ['Лёгкий 1 071 кг', 'Крены в виражах'] }
           },
           brakingPerformance: {
-            score: 5.5,
+            score: 5.4,
             badges: { en: ['4× Discs', '~39.5m Stop'], de: ['4× Scheiben', '~39,5m Bremsweg'], ru: ['4× диски', '~39,5м торможение'] }
           },
           efficiencyFuel: {
@@ -1296,7 +1296,7 @@ registerAutoDuelVehicle({
             badges: { en: ['1,071 kg Nimble', 'Upright Roll'], de: ['1.071 kg wendig', 'Seitenneigung'], ru: ['Лёгкий 1 071 кг', 'Крены в виражах'] }
           },
           brakingPerformance: {
-            score: 5.5,
+            score: 5.4,
             badges: { en: ['4× Discs', '~39.5m Stop'], de: ['4× Scheiben', '~39,5m Bremsweg'], ru: ['4× диски', '~39,5м торможение'] }
           },
           efficiencyFuel: {

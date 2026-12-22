@@ -96,6 +96,7 @@ UI_TRANSLATIONS.ru = {
   carTypeHotHatch: 'Хот-хэтч',
   carTypeSedan: 'Седан',
   carTypeSuv: 'SUV (Кроссовер)',
+  carTypeMpv: 'Минивэн',
   dossierStrengths: 'Ключевые преимущества',
   dossierWatchouts: 'Слабые места и нюансы',
   dossierBeforeYouBuy: 'Перед покупкой:',
@@ -554,6 +555,7 @@ VEHICLE_TABS_I18N.ru = {
     'hot-hatch': 'vs. средний хот-хэтч',
     sedan: 'vs. средний D-класс',
     suv: 'vs. средний компакт-кроссовер',
+    mpv: 'vs. средний минивэн',
     roadster: 'vs. средний родстер',
     coupe: 'vs. среднее купе'
   },

@@ -182,7 +182,19 @@ public static class JsInDepthValidator {
         if (!inDepth.ContainsKey("verdict")) {
             errs.Add(cid + ": inDepth missing 'verdict' ({ en, de, ru })");
         } else {
-            CheckLangs(ParseObj(inDepth["verdict"]), cid + ".inDepth.verdict", errs);
+            var vObj = ParseObj(inDepth["verdict"]);
+            CheckLangs(vObj, cid + ".inDepth.verdict", errs);
+            foreach (string lang in new[] { "en", "de", "ru" }) {
+                if (vObj.ContainsKey(lang)) {
+                    string vt = Unquote(vObj[lang]);
+                    if (!vt.Contains("\\n\\n") && !vt.Contains("\n\n")) {
+                        errs.Add(cid + ".inDepth.verdict." + lang + " must contain 2+ paragraphs separated by \\n\\n");
+                    }
+                    if (!vt.Contains("**")) {
+                        errs.Add(cid + ".inDepth.verdict." + lang + " must contain **bold** highlight phrases");
+                    }
+                }
+            }
         }
         var engineCosts = ParseObj(inDepth.ContainsKey("engineCosts") ? inDepth["engineCosts"] : "");
         var groups = ParseObj(inDepth.ContainsKey("groups") ? inDepth["groups"] : "");
@@ -214,7 +226,18 @@ public static class JsInDepthValidator {
             foreach (string req in new[] { "stats", "extendedChecks", "savingsNote", "market", "watchoutExtra" }) {
                 if (!g.ContainsKey(req)) errs.Add(cid + ": groups." + kv.Key + " missing '" + req + "'");
             }
-            if (g.ContainsKey("stats")) CheckLangs(ParseObj(g["stats"]), cid + ".groups." + kv.Key + ".stats", errs);
+            if (g.ContainsKey("stats")) {
+                var stObj = ParseObj(g["stats"]);
+                CheckLangs(stObj, cid + ".groups." + kv.Key + ".stats", errs);
+                foreach (string lang in new[] { "en", "de", "ru" }) {
+                    if (stObj.ContainsKey(lang)) {
+                        var stItems = ParseArrayItems(stObj[lang]);
+                        if (stItems.Count < 3) {
+                            errs.Add(cid + ".groups." + kv.Key + ".stats." + lang + " must have at least 3 cards (found " + stItems.Count + ")");
+                        }
+                    }
+                }
+            }
             if (g.ContainsKey("extendedChecks")) CheckLangs(ParseObj(g["extendedChecks"]), cid + ".groups." + kv.Key + ".extendedChecks", errs);
             if (g.ContainsKey("savingsNote")) CheckLangs(ParseObj(g["savingsNote"]), cid + ".groups." + kv.Key + ".savingsNote", errs);
             if (g.ContainsKey("watchoutExtra")) CheckLangs(ParseObj(g["watchoutExtra"]), cid + ".groups." + kv.Key + ".watchoutExtra", errs);
@@ -255,6 +278,9 @@ public static class JsInDepthValidator {
         if (matrix.Count < 6) errs.Add(cid + ": matrix has fewer than 6 rows (" + matrix.Count + ")");
         for (int r = 0; r < matrix.Count; r++) {
             var row = ParseObj(matrix[r]);
+            if (!row.ContainsKey("feature")) {
+                errs.Add(cid + ": matrix row " + r + " missing 'feature' key" + (row.ContainsKey("label") ? " (found legacy 'label')" : ""));
+            }
             var vals = ParseArrayItems(row.ContainsKey("vals") ? row["vals"] : "");
             if (vals.Count != trims.Count) {
                 errs.Add(cid + ": matrix row " + r + " vals count (" + vals.Count + ") != trims count (" + trims.Count + ")");
@@ -264,6 +290,30 @@ public static class JsInDepthValidator {
                 if (vc != "std" && vc != "opt" && vc != "no") {
                     errs.Add(cid + ": matrix row " + r + " val[" + v + "] invalid '" + vc + "' (must be std|opt|no)");
                 }
+            }
+        }
+        foreach (string listKey in new[] { "interiorNotes", "faceliftUpgrades" }) {
+            if (!td.ContainsKey(listKey)) {
+                errs.Add(cid + ": trimsData missing '" + listKey + "'");
+            } else {
+                var lkObj = ParseObj(td[listKey]);
+                CheckLangs(lkObj, cid + ".trimsData." + listKey, errs);
+                foreach (string lang in new[] { "en", "de", "ru" }) {
+                    if (lkObj.ContainsKey(lang)) {
+                        string rawArr = lkObj[lang].Trim();
+                        if (!rawArr.StartsWith("[") || ParseArrayItems(rawArr).Count == 0) {
+                            errs.Add(cid + ".trimsData." + listKey + "." + lang + " must be a non-empty array");
+                        }
+                    }
+                }
+            }
+        }
+        if (!td.ContainsKey("cabinByPowertrain")) {
+            errs.Add(cid + ": trimsData missing 'cabinByPowertrain'");
+        } else {
+            var cbpObj = ParseObj(td["cabinByPowertrain"]);
+            if (cbpObj.ContainsKey("en") || cbpObj.ContainsKey("de") || cbpObj.ContainsKey("ru")) {
+                errs.Add(cid + ": trimsData.cabinByPowertrain must be keyed by powertrain or 'default', not flat en/de/ru");
             }
         }
         if (!td.ContainsKey("interiorNotes")) errs.Add(cid + ": trimsData missing interiorNotes");
@@ -362,7 +412,7 @@ public static class JsInDepthValidator {
         }
 
         string carType = roster.ContainsKey("carType") ? Unquote(roster["carType"]) : "";
-        var allowedTypes = new HashSet<string>(new[] { "subcompact", "hatchback", "hot-hatch", "sedan", "suv", "roadster", "coupe" });
+        var allowedTypes = new HashSet<string>(new[] { "subcompact", "hatchback", "hot-hatch", "sedan", "suv", "mpv", "roadster", "coupe" });
         if (!allowedTypes.Contains(carType)) errs.Add(cid + ": invalid carType '" + carType + "'");
 
         string drive = roster.ContainsKey("drivetrain") ? Unquote(roster["drivetrain"]) : "";
@@ -550,6 +600,13 @@ public static class JsInDepthValidator {
                 } else {
                     var grpObj = ParseObj(bfGroups[bfg]);
                     var ovrObj = ep.ContainsKey("buyerFitOverrides") ? ParseObj(ep["buyerFitOverrides"]) : new Dictionary<string, string>();
+                    foreach (string listKey in new[] { "ideal", "skip" }) {
+                        string resolvedList = ovrObj.ContainsKey(listKey) ? ovrObj[listKey] : (grpObj.ContainsKey(listKey) ? grpObj[listKey] : "");
+                        int resolvedCount = ParseArrayItems(resolvedList).Count;
+                        if (resolvedCount < 3) {
+                            errs.Add(cid + "/" + eid + ": buyerFit." + listKey + " has fewer than 3 items (" + resolvedCount + ")");
+                        }
+                    }
                     foreach (var dict in new[] { grpObj, ovrObj }) {
                         foreach (string listKey in new[] { "ideal", "skip" }) {
                             if (!dict.ContainsKey(listKey)) continue;

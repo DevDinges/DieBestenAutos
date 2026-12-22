@@ -5,9 +5,9 @@ registerAutoDuelVehicle({
     number: '25',
     carType: 'hatchback',
     gridOrder: 25,
-    gridLabel: 'SEAT Leon III (5F)',
+    gridLabel: 'SEAT Leon (5F)',
     yearMake: '2012-2020 SEAT',
-    shortTitle: 'LEON III (5F)',
+    shortTitle: 'LEON (5F)',
     fullName: '2012-2020 SEAT Leon III (5F)',
     rarityClass: 'rarity-dependable',
     rarityLabel: { en: 'SHARP MQB VALUE', de: 'SPORTLICHER MQB-TIPP', ru: 'ВЫГОДНЫЙ MQB-ХЭТЧ' },
@@ -302,6 +302,11 @@ registerAutoDuelVehicle({
           en: 'You want modern tech & crisp styling: 2017+ facelift Xcellence and FR trims deliver Full LED lamps, CarPlay, and great ergonomics.',
           de: 'Du suchst moderne Technik & scharfes Design: Facelift-Modelle ab 2017 glänzen mit Voll-LED, CarPlay und klarer Bedienung.',
           ru: 'Тебе важен современный свет и мультимедиа: рестайлинг 2017+ радует фарами Full LED, CarPlay и понятной эргономикой.'
+        },
+        leonFrFirmCosts: {
+          en: 'You prefer soft ride & base-spec upkeep: FR sport suspension, 18" tyres, and higher insurance cost more than Style trims.',
+          de: 'Du willst maximalen Komfort & Basiskosten: FR-Sportfahrwerk, 18"-Reifen und höhere Versicherung kosten spürbar mehr als beim Style.',
+          ru: 'Тебе нужен мягкий ход и минимум трат: подвеска FR, шины 18" и страховка обходятся дороже комплектации Style.'
         }
       }
     },
@@ -350,7 +355,7 @@ registerAutoDuelVehicle({
           ru: 'Бодрый тёплый хэтч 180–190 л.с. с задней многорычажкой и тормозами 312 мм без переплаты за содержание Cupra.'
         },
         ideal: ['leonFrSharpHandling', 'leonFullLedValue', 'leonMqbSportyValue', 'globalPetrolCityZones'],
-        skip: ['leonWaterPumpWatch', 'leonDryDsgCheck']
+        skip: ['leonWaterPumpWatch', 'leonDryDsgCheck', 'leonFrFirmCosts']
       },
       'tdi-16': {
         summary: {
@@ -377,7 +382,7 @@ registerAutoDuelVehicle({
           ru: 'Альтернатива VW Golf GTD: 184-сильный дизель (380 Н·м) с многорычажкой, мокрым 6-DSG и тормозами 312 мм.'
         },
         ideal: ['leonFrSharpHandling', 'globalDieselLongRange', 'leonMqbSportyValue', 'leonFullLedValue'],
-        skip: ['globalDieselShortTripRisk', 'leonWaterPumpWatch']
+        skip: ['globalDieselShortTripRisk', 'leonWaterPumpWatch', 'leonFrFirmCosts']
       }
     },
 
@@ -2780,7 +2785,7 @@ registerAutoDuelVehicle({
             de: ['312-mm-FR-Bremse · ~34,2m', 'Zupackend'],
             ru: ['Диски 312 мм FR · ~34,2м', 'Цепкие тормоза']
           } },
-          efficiencyFuel: { score: 6.5, badges: {
+          efficiencyFuel: { score: 6.6, badges: {
             en: ['6.6–7.5 L/100km', '50 L (~710 km)'],
             de: ['6,6–7,5 L/100km', '50 L (~710 km)'],
             ru: ['6,6–7,5 л/100 км', '50 L (~710 km)']

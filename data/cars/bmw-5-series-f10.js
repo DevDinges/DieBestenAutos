@@ -1916,6 +1916,7 @@ registerAutoDuelVehicle({
       },
       {
         id: '520d-b47-190',
+        engineRef: 'bmw-2.0-b47-190',
         defaultGearboxId: '8-at',
         gearboxes: [
           { id: '8-at', isDefault: true },
@@ -1953,81 +1954,16 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '520d (2.0L B47)', de: '520d (2.0L B47)', ru: '520d (2.0L B47)' },
-          forcedInduction: '@turbo',
-          injection: '@commonRail',
           towingBraked: '2,000 kg',
           sprint0100: '7.7 s',
           topSpeed: '233 km/h',
-          peakTorque: '400 Nm @ 1,750 rpm',
-          passingPunch: { en: 'Effortless · 400 Nm Sweet Spot', de: 'Souverän · 400 Nm Sweet-Spot', ru: 'Уверенная · 400 Н·м' },
           realWorldFuel: '5.1–5.9 L/100km',
           tankRange: '70 L (~1,270 km)',
           euroNorm: 'Euro 6',
           taxInsurance: '@tierMod',
-          timingDrive: '@chain',
           serviceWear: '@tierMod'
         },
         subStats: {
-          powertrainDurability: {
-            score: 7.9,
-            badges: { en: ['B47 LCI Benchmark', '400 Nm · Euro 6'], de: ['B47-LCI-Maßstab', '400 Nm · Euro 6'], ru: ['Эталон LCI B47', '400 Н·м · Euro 6'] },
-            specBreakdown: {
-              engineName: {
-                specs: [
-                  { k: 'fullName', v: { en: '2.0L Inline-4 Turbo-Diesel (B47D20A)', de: '2.0L Reihenvierzylinder Turbodiesel (B47)', ru: '2.0L R4 турбодизель (B47D20A)' } },
-                  { k: 'displacement', v: '1,995 cc' },
-                  { k: 'output', v: { en: '140 kW (190 HP)', de: '140 kW (190 PS)', ru: '140 кВт (190 л.с.)' } }
-                ],
-                note: { en: 'The definitive F10 daily driver — 400 Nm, Euro 6, ZF 8HP, and dramatically improved chain reliability.', de: 'Der perfekte Alltags-F10 — 400 Nm, Euro 6, ZF 8HP und deutlich verbesserte Kettentechnik.', ru: 'Идеальный F10 на каждый день — 400 Н·м, Euro 6, ZF 8HP и крепкий блок.' }
-              },
-              forcedInduction: '@turboDiesel',
-              injection: '@commonRailDi'
-            },
-            dossier: {
-              en: {
-                headline: 'The F10 LCI Sweet Spot — Quieter, Cleaner & Far Tougher Than Early N47',
-                strengths: ['Redesigned B47 modular block largely resolves the dreaded N47 timing chain anxiety.', 'Smooth Euro 6 compliance with effortless 1,250+ km highway tank range.'],
-                watchouts: ['Check BMW EGR cooler safety recall completion to prevent coolant leaks or intake soot.', 'Intake manifold swirl-flap buildup appears on city-only diesels past 130,000 km.'],
-                beforeYouBuy: ['Verify the BMW EGR cooler recall invoice is stamped complete.', 'Inspect the exhaust tip for clean metal (no black soot) confirming healthy DPF.', 'Test smooth cold-to-warm shifts on the ZF 8HP automatic.'],
-                highMileage: [
-                  { tier: 'yellow', km: '0–60,000 km / 1–3 yrs', action: '12–15k km oil changes & fuel filter', cost: '€195–€280', ifIgnored: 'Earlier turbo & chain wear', damageCost: '€1,600+' },
-                  { tier: 'yellow', km: '60,000–110,000 km / 3–6 yrs', action: 'ZF 8HP oil/pan service & brake fluid', cost: '€580–€820', ifIgnored: 'Harsh shifts / valve wear', damageCost: '€2,200+' },
-                  { tier: 'orange', km: '110,000–155,000 km / 6–9 yrs', action: 'EGR cooler check & intake cleaning', cost: '€420–€780', ifIgnored: 'Soot buildup & limp mode', damageCost: '€1,600+' },
-                  { tier: 'orange', km: '150,000–195,000 km / 8–12 yrs', action: 'Crank pulley damper & glow plugs', cost: '€480–€760', ifIgnored: 'Thrown serpentine belt', damageCost: '€1,300+' },
-                  { tier: 'orange', km: '190,000–240,000 km / 10–14 yrs', action: 'DPF ash cleaning & NOx/boost sensors', cost: '€650–€1,150', ifIgnored: 'Exhaust backpressure wears turbo', damageCost: '€2,400+' },
-                  { tier: 'red', km: '235,000–300,000+ km / 13–16 yrs', action: 'Timing chain & injector flow inspection', cost: '€1,550–€2,350', ifIgnored: 'Chain skip / fuel failure', damageCost: '€4,500+' }
-                ]
-              },
-              de: {
-                headline: 'Der F10-LCI-Sweet-Spot — Leiser, sauberer & haltbarer als der frühe N47',
-                strengths: ['Neu konstruierter B47-Block entschärft das bekannte N47-Steuerkettenrisiko deutlich.', 'Euro-6-Norm kombiniert mit mühelosen 1.250+ km Reichweite auf der Autobahn.'],
-                watchouts: ['Erledigten BMW-Rückruf für den AGR-Kühler unbedingt schriftlich prüfen.', 'Ansaugbrücke verkokt bei viel Kurzstrecke ab ca. 130.000 km.'],
-                beforeYouBuy: ['Nachweis über den getauschten AGR-Kühler (BMW-Rückruf) kontrollieren.', 'Auspuffendrohr auf blankes Metall (ohne Ruß) für intakten DPF prüfen.', 'Sanfte Schaltvorgänge der ZF-8HP-Automatik kalt und warm testen.'],
-                highMileage: [
-                  { tier: 'yellow', km: '0–60.000 km / 1–3 J.', action: 'Öl alle 12–15 Tkm & Kraftstofffilter', cost: '195–280 €', ifIgnored: 'Früherer Turbo-/Kettenverschleiß', damageCost: '1.600 €+' },
-                  { tier: 'yellow', km: '60.000–110.000 km / 3–6 J.', action: 'ZF-8HP-Ölwanne & Bremsflüssigkeit', cost: '580–820 €', ifIgnored: 'Schaltstöße / Verschleiß', damageCost: '2.200 €+' },
-                  { tier: 'orange', km: '110.000–155.000 km / 6–9 J.', action: 'AGR-Kühler-Check & Ansaugung reinigen', cost: '420–780 €', ifIgnored: 'Verkokung & Notlauf', damageCost: '1.600 €+' },
-                  { tier: 'orange', km: '150.000–195.000 km / 8–12 J.', action: 'Schwingungsdämpfer & Glühkerzen', cost: '480–760 €', ifIgnored: 'Riemenriss', damageCost: '1.300 €+' },
-                  { tier: 'orange', km: '190.000–240.000 km / 10–14 J.', action: 'DPF-Reinigung & Ladedrucksensoren', cost: '650–1.150 €', ifIgnored: 'Gegendruck schadet Turbo', damageCost: '2.400 €+' },
-                  { tier: 'red', km: '235.000–300.000+ km / 13–16 J.', action: 'Steuerkette & Injektor-Prüfung', cost: '1.550–2.350 €', ifIgnored: 'Ketten-/Einspritzschaden', damageCost: '4.500 €+' }
-                ]
-              },
-              ru: {
-                headline: 'Лучший выбор среди F10 LCI — тише, чище и крепче раннего N47',
-                strengths: ['Новый блок B47 в значительной степени решил проблему задней цепи N47.', 'Экологичный Euro 6 и реальные 1 250+ км запаса хода на одном баке.'],
-                watchouts: ['Обязательно проверьте выполнение отзывной кампании BMW по охладителю EGR.', 'Впускной коллектор зарастает сажей на городских авто к 130 тыс. км.'],
-                beforeYouBuy: ['Убедитесь по документам, что охладитель EGR заменён по отзыву BMW.', 'Осмотрите выхлопную трубу — отсутствие сажи говорит о живом DPF.', 'Проверьте мягкость переключений ZF 8HP на холодную и горячую.'],
-                highMileage: [
-                  { tier: 'yellow', km: '0–60 тыс. км / 1–3 г.', action: 'Масло 12–15 тыс. км и топливный фильтр', cost: '€195–280', ifIgnored: 'Ускоренный износ турбины', damageCost: '€1 600+' },
-                  { tier: 'yellow', km: '60–110 тыс. км / 3–6 лет', action: 'Масло с поддоном ZF 8HP и тормозная', cost: '€580–820', ifIgnored: 'Толчки и износ АКПП', damageCost: '€2 200+' },
-                  { tier: 'orange', km: '110–155 тыс. км / 6–9 лет', action: 'Охладитель EGR и чистка впуска', cost: '€420–780', ifIgnored: 'Нагар и аварийный режим', damageCost: '€1 600+' },
-                  { tier: 'orange', km: '150–195 тыс. км / 8–12 лет', action: 'Демпфер коленвала и свечи накала', cost: '€480–760', ifIgnored: 'Обрыв приводного ремня', damageCost: '€1 300+' },
-                  { tier: 'orange', km: '190–240 тыс. км / 10–14 лет', action: 'Чистка DPF и датчики наддува', cost: '€650–1 150', ifIgnored: 'Износ турбины от давления', damageCost: '€2 400+' },
-                  { tier: 'red', km: '235–300+ тыс. км / 13–16 лет', action: 'Проверка цепи ГРМ и форсунок', cost: '€1 550–2 350', ifIgnored: 'Обрыв цепи / топливная', damageCost: '€4 500+' }
-                ]
-              }
-            }
-          },
           transmissionDriveline: { score: 8.8, badges: { en: ['ZF 8HP Steptronic', '50:50 RWD'], de: ['ZF 8HP Steptronic', '50:50 Heckantrieb'], ru: ['ZF 8HP Steptronic', 'Задний 50:50'] } },
           buildQualityRust: { score: 8.2, badges: { en: ['Galvanized Shell', 'Alu Front Doors'], de: ['Verzinkter Aufbau', 'Alu-Türen vorn'], ru: ['Оцинкованный кузов', 'Алюминиевый передок'] } },
           electronicsReliability: { score: 7.4, badges: { en: ['NBT Beats CIC', 'Check Battery'], de: ['NBT top', 'Batterie prüfen'], ru: ['NBT лучше CIC', 'Проверь АКБ'] } },
@@ -2039,7 +1975,6 @@ registerAutoDuelVehicle({
           interiorBootSpace: { score: 8, badges: { en: ['520L Sedan Boot', '60/40 Opt. Fold'], de: ['520L Kofferraum', 'Klappbank opt.'], ru: ['Багажник 520 л', 'Спинка опция'] } },
           payloadTowing: { score: 9.3, badges: { en: ['2,000 kg Braked', '100 kg Roof Load'], de: ['2.000 kg Zuglast', '100 kg Dachlast'], ru: ['Прицеп 2 000 кг', 'Крыша 100 кг'] } },
           accelerationOvertaking: { score: 8.0, badges: { en: ['7.7 s 0–100 km/h', '233 km/h Vmax'], de: ['7,7 s 0–100 km/h', '233 km/h Vmax'], ru: ['7,7 s до 100', '233 км/ч'] } },
-          midRangeTorquePassing: { score: 9.2, badges: { en: ['400 Nm', '400 Nm Sweet Spot'], de: ['400 Nm', '400 Nm Sweet-Spot'], ru: ['400 Н·м', '400 Н·м'] } },
           handlingAgility: { score: 7.8, badges: { en: ['50:50 Balance', 'Composed Chassis'], de: ['50:50-Balance', 'Souveränes Fahrwerk'], ru: ['Баланс 50:50', 'Собранное шасси'] } },
           brakingPerformance: { score: 8.4, badges: { en: ['4× Large Discs', '~35.0m 100–0'], de: ['4× Große Scheiben', '~35,0m 100–0'], ru: ['Крупные диски', '~35,0м 100–0'] } },
           efficiencyFuel: { score: 8.1, badges: { en: ['5.1–5.9 L/100km', '~1,270 km Range'], de: ['5,1–5,9 L/100km', '~1.270 km Reichweite'], ru: ['5,1–5,9 л/100 км', 'Запас ~1 270 км'] } },

@@ -230,7 +230,8 @@ test('searching "ea888" in showroom matches all VAG EA888 models', async ({ page
     'seat-leon-5f',
     'skoda-octavia-nx',
     'skoda-superb-3y',
-    'vw-golf-gti-5g'
+    'vw-golf-gti-5g',
+    'vw-passat-b8'
   ]);
   expect(errors).toEqual([]);
 });

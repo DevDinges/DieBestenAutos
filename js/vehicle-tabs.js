@@ -469,6 +469,7 @@ const SEGMENT_COST_BASELINES = {
   'hot-hatch': { fuelL100: 8.8, tax: 210, ins: 880, service: 520 },
   sedan: { fuelL100: 7.8, tax: 175, ins: 690, service: 390 },
   suv: { fuelL100: 8.4, tax: 195, ins: 680, service: 380 },
+  mpv: { fuelL100: 7.4, tax: 175, ins: 660, service: 370 },
   roadster: { fuelL100: 7.4, tax: 155, ins: 720, service: 380 },
   coupe: { fuelL100: 9.6, tax: 260, ins: 980, service: 560 }
 };

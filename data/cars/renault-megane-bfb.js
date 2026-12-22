@@ -5,9 +5,9 @@ registerAutoDuelVehicle({
     number: '24',
     carType: 'hatchback',
     gridOrder: 24,
-    gridLabel: 'Renault Mégane IV (BFB)',
+    gridLabel: 'Renault Mégane (BFB)',
     yearMake: '2016-2024 RENAULT',
-    shortTitle: 'MÉGANE IV',
+    shortTitle: 'MÉGANE (BFB)',
     fullName: '2016-2024 Renault Mégane IV',
     rarityClass: 'rarity-dependable',
     rarityLabel: { en: 'STYLISH COMPACT', de: 'DESIGN-KOMPAKT', ru: 'СТИЛЬНЫЙ ХЭТЧ' },
@@ -308,6 +308,26 @@ registerAutoDuelVehicle({
           en: 'You cover big motorway mileage cheaply: Proven K9K 1.5 dCi / Blue dCi diesels deliver 1,000+ km tank range and effortless cruising.',
           de: 'Du spulst viele Autobahnkilometer günstig ab: Die sparsamen 1.5 dCi / Blue dCi schaffen über 1.000 km pro Tankfüllung.',
           ru: 'Ты много ездишь по трассе: Экономичные дизели 1.5 dCi / Blue dCi обеспечивают свыше 1 000 км на одном баке.'
+        },
+        meganeNaSlowPass: {
+          en: 'You overtake often on motorways: The 114 HP 1.6 SCe naturally aspirated petrol needs high revs and patience when loaded.',
+          de: 'Du überholst oft auf der Autobahn: Der 114-PS-1.6-SCe-Sauger braucht beladen hohe Drehzahl und Geduld.',
+          ru: 'Ты часто обгоняешь на трассе: атмосферному 1.6 SCe (114 л.с.) под нагрузкой не хватает тяги.'
+        },
+        meganeLowResale: {
+          en: 'You hate fast depreciation: French compact hatches lose value faster than comparable VW Golf or Audi A3 rivals.',
+          de: 'Du legst Wert auf maximalen Werterhalt: Französische Kompaktwagen verlieren spürbar schneller an Wert als Golf oder A3.',
+          ru: 'Ты хочешь минимум потери цены: французские хэтчбеки дешевеют быстрее VW Golf и Audi A3.'
+        },
+        meganeGtRunningCosts: {
+          en: 'You want economy-hatch service bills: GT brakes, 18" tyres, 4Control alignment, and EDC fluid service cost noticeably more.',
+          de: 'Du suchst günstige Standard-Unterhaltskosten: GT-Bremsen, 18"-Reifen und EDC-Service kosten spürbar mehr.',
+          ru: 'Ты хочешь бюджетного ТО: тормоза GT, шины 18" и обслуживание робота EDC заметно дороже обычных версий.'
+        },
+        meganeValueBuy: {
+          en: 'You want modern looks for less money: Used Mégane IV prices undercut comparable Golf VII builds significantly.',
+          de: 'Du willst viel Ausstattung fürs Geld: Gebrauchte Mégane IV kosten deutlich weniger als vergleichbare Golf VII.',
+          ru: 'Ты хочешь максимум опций за свои деньги: Mégane IV заметно дешевле схожих по году Golf VII.'
         }
       }
     },
@@ -319,7 +339,7 @@ registerAutoDuelVehicle({
           ru: 'Простой цепной атмосферник 1.6 SCe для города и коротких поездок — неторопливый на трассе, но в разы надёжнее проблемного 1.2 TCe.'
         },
         ideal: ['meganeStyleComfort', 'globalSimpleNoTurbo', 'globalPetrolCityZones'],
-        skip: ['meganeRearSpaceNote', 'meganeElectronicsNote']
+        skip: ['meganeNaSlowPass', 'meganeRearSpaceNote', 'meganeElectronicsNote']
       },
       'tce-12-warn': {
         summary: {
@@ -327,7 +347,7 @@ registerAutoDuelVehicle({
           de: 'Nur mit belegtem Austauschmotor kaufen — frühe 1.2 TCe leiden häufig an massivem Ölverbrauch, Kettenproblemen und Motorschäden.',
           ru: 'Покупать крайне осторожно и только с историей замены/ремонта — ранние 1.2 TCe склонны к жору масла, растяжению цепи и поломкам.'
         },
-        ideal: ['meganeStyleComfort', 'globalPetrolCityZones'],
+        ideal: ['meganeStyleComfort', 'meganeValueBuy', 'globalPetrolCityZones'],
         skip: ['megane12TceWarning', 'meganeRearSpaceNote', 'meganeElectronicsNote']
       },
       'tce-13': {
@@ -337,7 +357,7 @@ registerAutoDuelVehicle({
           ru: 'Оптимальный выбор в линейке Mégane IV — особенно рестайлинг 2020+ с тяговитым 1.3 TCe и мультимедиа Easy Link с физическими крутилками.'
         },
         ideal: ['meganeStyleComfort', 'megane13TceSweetSpot', 'globalPetrolCityZones'],
-        skip: ['meganeRearSpaceNote', 'meganeElectronicsNote']
+        skip: ['meganeRearSpaceNote', 'meganeElectronicsNote', 'meganeLowResale']
       },
       'gt-4control': {
         summary: {
@@ -346,7 +366,7 @@ registerAutoDuelVehicle({
           ru: 'Подогретые версии GT с подруливающей задней осью 4Control, спортивными креслами и мокрыми роботами — азартнее обычных версий без расходов уровня R.S.'
         },
         ideal: ['meganeStyleComfort', 'meganeGt4Control', 'globalPetrolCityZones'],
-        skip: ['meganeRearSpaceNote', 'meganeElectronicsNote']
+        skip: ['meganeRearSpaceNote', 'meganeElectronicsNote', 'meganeGtRunningCosts']
       },
       'phev': {
         summary: {
@@ -2977,7 +2997,7 @@ registerAutoDuelVehicle({
           safetyProtection: { score: 8.3, badges: { en: ['5★ Euro NCAP', '2020+ Motorway Assist'], de: ['5★ Euro NCAP', 'Ab 2020 Stauassistent'], ru: ['5★ Euro NCAP', 'С 2020 автопилот 2 ур.'] } },
           passengerSpaceErgonomics: { score: 6.9, badges: { en: ['2,669 mm Wheelbase', 'Cozy Rear Knee Room'], de: ['2.669 mm Radstand', 'Knapperer Fondraum'], ru: ['База 2 669 мм', 'Умеренно сзади'] } },
           interiorBootSpace: { score: 5.3, badges: { en: ['261–1,124 L Reduced Boot', 'Battery Under Floor'], de: ['261–1.124 L Kofferraum', 'Akku unterm Ladeboden'], ru: ['Багажник 261–1 124 л', 'Батарея под полом'] } },
-          payloadTowing: { score: 5.6, badges: { en: ['450 kg Payload', '750 kg Braked Cap'], de: ['450 kg Zuladung', '750 kg Anhängelast'], ru: ['Нагрузка 450 кг', 'Прицеп до 750 кг'] } },
+          payloadTowing: { score: 5.5, badges: { en: ['450 kg Payload', '750 kg Braked Cap'], de: ['450 kg Zuladung', '750 kg Anhängelast'], ru: ['Нагрузка 450 кг', 'Прицеп до 750 кг'] } },
           accelerationOvertaking: { score: 6.3, badges: { en: ['9.4 s 0–100 km/h', '183 km/h Top Speed'], de: ['9,4 s 0–100 km/h', '183 km/h Spitze'], ru: ['9,4 с 0–100 км/ч', '183 км/ч макс.'] } },
           midRangeTorquePassing: { score: 7.0, badges: { en: ['250 Nm Combined', 'Instant Electric Assist'], de: ['250 Nm Systemschub', 'Sofortiger E-Boost'], ru: ['250 Н·м суммарно', 'Мгновенный электроподхват'] } },
           handlingAgility: { score: 6.9, badges: { en: ['+230 kg Battery Mass', 'Safe Everyday Balance'], de: ['+230 kg Akku-Gewicht', 'Gutmütiges Fahrverhalten'], ru: ['+230 кг массы батареи', 'Спокойное шасси'] } },

@@ -2593,7 +2593,7 @@ registerAutoDuelVehicle({
             }
           },
           efficiencyFuel: {
-            score: 8.7,
+            score: 8.6,
             badges: {
               en: ['Efficient (4.8 L/100km)', '104 g/km CO2'],
               de: ['Sparsam (4,8 L/100km)', '104 g/km CO2'],

@@ -8,9 +8,9 @@ registerAutoDuelVehicle({
     number: '38',
     carType: 'subcompact',
     gridOrder: 38,
-    gridLabel: 'VW Polo V (6R/6C)',
+    gridLabel: 'VW Polo (6R/6C)',
     yearMake: '2009-2017 VOLKSWAGEN',
-    shortTitle: 'VW Polo V',
+    shortTitle: 'POLO (6R/6C)',
     fullName: '2009-2017 Volkswagen Polo V (6R/6C)',
     rarityClass: 'rarity-common',
     rarityLabel: {
@@ -1861,7 +1861,7 @@ registerAutoDuelVehicle({
             '175 Nm turbo torque hits 100 in 9.7 s',
             '6-speed manual cruises relaxed on highways',
             '1,200 kg braked towing for a small car',
-            '5.6–6.4 L/100km real-world economy',
+            '5.6–6.4 L/100km everyday economy',
             'Strong Polo resale & parts availability'
           ],
           de: [
@@ -3326,7 +3326,7 @@ registerAutoDuelVehicle({
           en: [
             'Modern belt-driven EA211 1.0 TSI reliability',
             '160 Nm turbo pull beats every MPI engine',
-            '4.9–5.7 L/100km real-world petrol economy',
+            '4.9–5.7 L/100km everyday petrol economy',
             'Low Euro 6 tax and cheap insurance',
             'Crisp 6C cabin with modern optional LEDs'
           ],
@@ -4253,7 +4253,7 @@ registerAutoDuelVehicle({
           en: [
             'Smooth 4-cylinder EA211 beats 3-cyl vibes',
             'Belt drive ends early EA111 chain worries',
-            '5.2–6.0 L/100km real-world petrol economy',
+            '5.2–6.0 L/100km everyday petrol economy',
             '10.6 m turning circle & crisp 6C controls',
             'Top resale demand across German used market'
           ],
@@ -5752,7 +5752,7 @@ registerAutoDuelVehicle({
             'Cheap commuter entry price under €5,000'
           ],
           de: [
-            'Extrem sparsame 3,9–4,5 L/100km real',
+            'Extrem sparsame 3,9–4,5 L/100km im Alltag',
             '~1.070 km Reichweite aus 45-Liter-Tank',
             'Niedrige Steuer & robustes 5-Gang-Getriebe',
             'Langes 210.000-km-Zahnriemenintervall',
@@ -6979,7 +6979,7 @@ registerAutoDuelVehicle({
         remarkablePositives: {
           en: [
             'Euro 6 compliant for urban low-emission zones',
-            '4.0–4.6 L/100km real economy (~1,050 km)',
+            '4.0–4.6 L/100km everyday economy (~1,050 km)',
             '230 Nm at 1,500 rpm pulls cleanly',
             '1,100 kg braked towing & 210k timing belt',
             'Updated 6C cabin & safety features'
@@ -7098,7 +7098,7 @@ registerAutoDuelVehicle({
               en: {
                 headline: 'Euro 6 Highway Economizer — Watch Switchable Water Pump',
                 strengths: [
-                  '4.0–4.6 L/100km real consumption with 230 Nm low-end pull.',
+                  '4.0–4.6 L/100km consumption with 230 Nm low-end pull.',
                   'Euro 6 status avoids older Euro 5 urban diesel restrictions.'
                 ],
                 watchouts: [
@@ -7164,7 +7164,7 @@ registerAutoDuelVehicle({
               de: {
                 headline: 'Euro-6-Sparer für Vielfahrer — Schaltbare Wasserpumpe prüfen',
                 strengths: [
-                  '4,0–4,6 L/100km real mit kräftigen 230 Nm ab 1.500 U/min.',
+                  '4,0–4,6 L/100km im Alltag mit kräftigen 230 Nm ab 1.500 U/min.',
                   'Euro 6 sichert Zufahrt in alle gängigen Umweltzonen.'
                 ],
                 watchouts: [

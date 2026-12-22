@@ -7555,9 +7555,9 @@ registerAutoDuelVehicle({
   },
   inDepth: {
     verdict: {
-      en: 'The W212 Mercedes-Benz E-Class marks the return of old-school "over-engineered" German solidity after the troubled early W211 era. With its galvanized shell, whisper-quiet 64–65 dB Autobahn cabin, 540 L boot, and proven torque-converter automatics (5G/7G/9G-Tronic), it easily crosses 300,000–500,000 km with regular servicing. The 2013 Facelift (MoPf) is the sweet spot thanks to crisp single-piece LED headlights, upgraded Euro 6 engines (M274 petrol, BlueTEC diesels), and optional 9G-Tronic. Pick the E 220 BlueTEC for everyday economy, the E 350 M276 V6 or E 400 BiTurbo for long-term petrol bliss, or a carefully inspected E 500 if you crave flagship V8 magic.',
-      de: 'Die Mercedes-Benz E-Klasse (W212) steht für die Rückkehr zur legendären, grundsoliden Mercedes-Qualität nach den Problemen der frühen W211-Jahre. Verzinkte Karosserie, 64–65 dB Autobahnruhe, 540 L Kofferraum und ausgereifte Wandlerautomaten (5G-/7G-/9G-Tronic) ermöglichen bei Pflege problemlos 300.000–500.000 km. Besonders begehrt ist die Modellpflege (MoPf) ab 2013 mit einteiligen LED-Scheinwerfern, Euro-6-Motoren (M274, BlueTEC) und optionaler 9G-Tronic. Der E 220 BlueTEC ist der kluge Alltags-Bestseller, E 350 V6 (M276) und E 400 glänzen als Dauerläufer-Benziner, und der E 500 liefert klassische V8-Oberklasse-Faszination.',
-      ru: 'Mercedes-Benz E-класс (W212) вернул бренду легендарную монументальную надёжность после проблемных ранних лет W211. Оцинкованный кузов, тишина 64–65 дБ на автобане, багажник 540 л и проверенные классические автоматы (5G/7G/9G-Tronic) позволяют легко проходить 300 000–500 000 км. Рестайлинг 2013 года — золотая середина благодаря цельной LED-оптике, моторам Euro 6 (M274, BlueTEC) и опциональной 9G-Tronic. Выбирайте E 220 BlueTEC для экономии, E 350 V6 (M276) или E 400 для бензинового кайфа, либо тщательно проверенный E 500 ради магии V8.'
+      en: 'The **W212 Mercedes-Benz E-Class** marks the return of old-school "over-engineered" German solidity after the troubled early W211 era. With its galvanized shell, **whisper-quiet 64–65 dB Autobahn cabin**, **540 L boot**, and proven torque-converter automatics (**5G/7G/9G-Tronic**), it easily crosses **300,000–500,000 km** with regular servicing.\n\nThe **2013 Facelift (MoPf)** is the sweet spot thanks to crisp single-piece **LED headlights**, upgraded Euro 6 engines (**M274 petrol, BlueTEC diesels**), and optional **9G-Tronic**. Pick the **E 220 BlueTEC** for everyday economy, the **E 350 M276 V6** or **E 400 BiTurbo** for long-term petrol bliss, or a carefully inspected **E 500** if you crave flagship V8 magic.',
+      de: 'Die **Mercedes-Benz E-Klasse (W212)** steht für die Rückkehr zur legendären, grundsoliden Mercedes-Qualität nach den Problemen der frühen W211-Jahre. Verzinkte Karosserie, **64–65 dB Autobahnruhe**, **540 L Kofferraum** und ausgereifte Wandlerautomaten (**5G-/7G-/9G-Tronic**) ermöglichen bei Pflege problemlos **300.000–500.000 km**.\n\nBesonders begehrt ist die **Modellpflege (MoPf) ab 2013** mit einteiligen **LED-Scheinwerfern**, Euro-6-Motoren (**M274, BlueTEC**) und optionaler **9G-Tronic**. Der **E 220 BlueTEC** ist der kluge Alltags-Bestseller, **E 350 V6 (M276)** und **E 400** glänzen als Dauerläufer-Benziner, und der **E 500** liefert klassische V8-Oberklasse-Faszination.',
+      ru: '**Mercedes-Benz E-класс (W212)** вернул бренду легендарную монументальную надёжность после проблемных ранних лет W211. Оцинкованный кузов, **тишина 64–65 дБ на автобане**, **багажник 540 л** и проверенные классические автоматы (**5G/7G/9G-Tronic**) позволяют легко проходить **300 000–500 000 км**.\n\n**Рестайлинг 2013 года** — золотая середина благодаря цельной **LED-оптике**, моторам Euro 6 (**M274, BlueTEC**) и опциональной **9G-Tronic**. Выбирайте **E 220 BlueTEC** для экономии, **E 350 V6 (M276)** или **E 400** для бензинового кайфа, либо тщательно проверенный **E 500** ради магии V8.'
     },
     engineCosts: {
       'e200-cgi': { group: 'petrol-m271', avgFuelL100: 8, fuelPrice: 1.75, tax: 176, ins: 640, service: 520 },
@@ -8310,19 +8310,42 @@ registerAutoDuelVehicle({
         }
       ],
       interiorNotes: {
-        en: 'Look for genuine leather or ARTICO/Dinamica seats paired with COMAND Online, heated seats, and the optional split-folding rear backrest — base fixed rear seats limit carrying long items.',
-        de: 'Achte auf Leder oder ARTICO/Dinamica, COMAND Online, Sitzheizung und vor allem die optionale umklappbare Rückbank (Durchlade) — ohne sie bleiben lange Gegenstände draußen.',
-        ru: 'Ищите салон в коже или ARTICO/Dinamica, мультимедиа COMAND Online, подогрев сидений и особенно складную спинку заднего дивана — в базе она глухая.'
+        en: [
+          'Look for genuine leather or ARTICO/Dinamica seats paired with COMAND Online and heated seats.',
+          'Check for the optional split-folding rear backrest — base fixed rear seats limit carrying long items.'
+        ],
+        de: [
+          'Achte auf Leder oder ARTICO/Dinamica, COMAND Online und Sitzheizung für optimalen Langstreckenkomfort.',
+          'Die optionale umklappbare Rückbank (Durchlade) ist sehr hilfreich — ohne sie bleiben lange Gegenstände draußen.'
+        ],
+        ru: [
+          'Ищите салон в коже или ARTICO/Dinamica, мультимедиа COMAND Online и подогрев сидений.',
+          'Обратите внимание на опциональную складную спинку заднего дивана — в базе она глухая.'
+        ]
       },
       cabinByPowertrain: {
-        en: 'All E 500 models include full Airmatic air suspension, larger brakes, and the 80 L fuel tank as standard; 4- and 6-cylinder W212 sedans come standard with a 59 L tank (80 L optional).',
-        de: 'Alle E 500 bieten Serien-Airmatic, größere Bremsen und den 80-L-Tank; 4- und 6-Zylinder kommen ab Werk meist mit 59-L-Tank (80 L war eine sehr sinnvolle Option).',
-        ru: 'Все E 500 оснащаются пневмоподвеской Airmatic, крупными тормозами и баком на 80 л; 4- и 6-цилиндровые версии в базе имеют бак 59 л (80 л — отличная опция).'
+        default: {
+          en: 'All E 500 models include full Airmatic air suspension, larger brakes, and the 80 L fuel tank as standard; 4- and 6-cylinder W212 sedans come standard with a 59 L tank (80 L optional).',
+          de: 'Alle E 500 bieten Serien-Airmatic, größere Bremsen und den 80-L-Tank; 4- und 6-Zylinder kommen ab Werk meist mit 59-L-Tank (80 L war eine sehr sinnvolle Option).',
+          ru: 'Все E 500 оснащаются пневмоподвеской Airmatic, крупными тормозами и баком на 80 л; 4- и 6-цилиндровые версии в базе имеют бак 59 л (80 л — отличная опция).'
+        }
       },
       faceliftUpgrades: {
-        en: 'The April 2013 Facelift (MoPf) completely transformed the W212: single-piece LED headlights replaced the quad lamps, bumpers and taillights were redesigned, electric power steering arrived, Euro 6 M274/BlueTEC engines debuted, and the optional 9G-Tronic arrived in 2014.',
-        de: 'Die Modellpflege (MoPf) im April 2013 veränderte den W212 tiefgreifend: einteilige LED-Scheinwerfer ersetzten das Vieraugengesicht, dazu kamen neue Schürzen, elektromechanische Lenkung, Euro-6-Motoren (M274 / BlueTEC) und ab 2014 optional die 9G-Tronic.',
-        ru: 'Рестайлинг апреля 2013 года заметно обновил W212: цельные LED-фары заменили «четырёхглазую» оптику, обновились бамперы и фонари, появился электроусилитель руля, моторы Euro 6 (M274 / BlueTEC) и опциональная 9G-Tronic с 2014 года.'
+        en: [
+          'April 2013 Facelift (MoPf) replaced quad headlights with single-piece LED lamps, new bumpers, and redesigned taillights.',
+          'Introduced electric power steering, updated interior switchgear, and Euro 6 M274 petrol / BlueTEC diesel engines.',
+          'Optional 9G-Tronic automatic gearbox debuted from 2014 alongside enhanced Driver Assistance systems.'
+        ],
+        de: [
+          'Die Modellpflege (MoPf) ab April 2013 ersetzte das Vieraugengesicht durch einteilige LED-Scheinwerfer und neue Schürzen.',
+          'Neu an Bord: elektromechanische Lenkung, aufgewertetes Cockpit sowie Euro-6-Motoren (M274 / BlueTEC).',
+          'Ab 2014 folgte optional die 9G-Tronic-Automatik zusammen mit erweiterten Fahrassistenzsystemen.'
+        ],
+        ru: [
+          'Рестайлинг апреля 2013 года заменил «четырёхглазую» оптику на цельные LED-фары, обновив бамперы и фонари.',
+          'Появились электроусилитель руля, обновлённая отделка салона и моторы Euro 6 (M274 / BlueTEC).',
+          'С 2014 года стала доступна опциональная 9G-Tronic и улучшенные ассистенты водителя.'
+        ]
       }
     }
   }

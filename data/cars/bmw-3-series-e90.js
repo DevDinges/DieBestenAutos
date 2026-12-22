@@ -804,7 +804,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 5.7, badges: { en: ['10.8s 0–100 km/h', '210 km/h Vmax'], de: ['10,8s 0–100 km/h', '210 km/h Vmax'], ru: ['10,8с до 100 км/ч', '210 км/ч'] } },
           midRangeTorquePassing: { score: 4.5, badges: { en: ['160 Nm @ 4,250', 'Needs Downshifts'], de: ['160 Nm bei 4.250', 'Braucht Drehzahl'], ru: ['160 Н·м @ 4 250', 'Нужны обороты'] } },
           handlingAgility: { score: 9.0, badges: { en: ['Lightest Nose', '50:50 Balance'], de: ['Leichteste Front', '50:50-Balance'], ru: ['Лёгкий передок', 'Баланс 50:50'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 6.6, badges: { en: ['6.5–7.5 L/100km', '900 km Range'], de: ['6,5–7,5 L/100km', '900 km Reichweite'], ru: ['6,5–7,5 л/100 км', 'Запас 900 км'] } },
           taxInsuranceNorm: { score: 8.6, badges: { en: ['Euro 5 · 1.6L Tax', 'Lowest Class'], de: ['Euro 5 · 1,6L Steuer', 'Günstigste Klasse'], ru: ['Euro 5 · 1.6L налог', 'Минимум'] } },
           maintenanceRepairCosts: {
@@ -1002,7 +1002,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 6.3, badges: { en: ['10.0s 0–100 km/h', '208 km/h Vmax'], de: ['10,0s 0–100 km/h', '208 km/h Vmax'], ru: ['10,0с до 100 км/ч', '208 км/ч'] } },
           midRangeTorquePassing: { score: 5.0, badges: { en: ['180 Nm @ 3,250', 'Smooth Daily'], de: ['180 Nm bei 3.250', 'Ruhiger Alltag'], ru: ['180 Н·м @ 3 250', 'Для города'] } },
           handlingAgility: { score: 9.0, badges: { en: ['Lightest Nose', '50:50 Balance'], de: ['Leichteste Front', '50:50-Balance'], ru: ['Лёгкий передок', 'Баланс 50:50'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 5.8, badges: { en: ['7.3–8.3 L/100km', '805 km Range'], de: ['7,3–8,3 L/100km', '805 km Reichweite'], ru: ['7,3–8,3 л/100 км', 'Запас 805 км'] } },
           taxInsuranceNorm: { score: 8.3, badges: { en: ['Euro 4 Petrol', 'Low Tax Class'], de: ['Euro-4-Benziner', 'Günstige Steuer'], ru: ['Euro 4 Бензин', 'Низкий налог'] } },
           maintenanceRepairCosts: {
@@ -1206,7 +1206,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 6.8, badges: { en: ['9.1s 0–100 km/h', '210 km/h Vmax'], de: ['9,1s 0–100 km/h', '210 km/h Vmax'], ru: ['9,1с до 100 км/ч', '210 км/ч'] } },
           midRangeTorquePassing: { score: 5.0, badges: { en: ['190 Nm @ 4,250', 'Needs Downshifts'], de: ['190 Nm bei 4.250', 'Braucht Drehzahl'], ru: ['190 Н·м @ 4 250', 'Нужны обороты'] } },
           handlingAgility: { score: 9.0, badges: { en: ['Lightest Nose', '50:50 Balance'], de: ['Leichteste Front', '50:50-Balance'], ru: ['Лёгкий передок', 'Баланс 50:50'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 6.3, badges: { en: ['6.8–7.8 L/100km', '860 km Range'], de: ['6,8–7,8 L/100km', '860 km Reichweite'], ru: ['6,8–7,8 л/100 км', 'Запас 860 км'] } },
           taxInsuranceNorm: { score: 8.2, badges: { en: ['Euro 5 Petrol', 'Low Tax Class'], de: ['Euro-5-Benziner', 'Günstige Steuer'], ru: ['Euro 5 Бензин', 'Низкий налог'] } },
           maintenanceRepairCosts: {
@@ -1404,7 +1404,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 7.0, badges: { en: ['9.0s 0–100 km/h', '220 km/h Vmax'], de: ['9,0s 0–100 km/h', '220 km/h Vmax'], ru: ['9,0с до 100 км/ч', '220 км/ч'] } },
           midRangeTorquePassing: { score: 5.3, badges: { en: ['200 Nm @ 3,600', 'Smooth Pull'], de: ['200 Nm bei 3.600', 'Ruhiger Zug'], ru: ['200 Н·м @ 3 600', 'Ровная тяга'] } },
           handlingAgility: { score: 9.0, badges: { en: ['Lightest Nose', '50:50 Balance'], de: ['Leichteste Front', '50:50-Balance'], ru: ['Лёгкий передок', 'Баланс 50:50'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 5.6, badges: { en: ['7.5–8.5 L/100km', '780 km Range'], de: ['7,5–8,5 L/100km', '780 km Reichweite'], ru: ['7,5–8,5 л/100 км', 'Запас 780 км'] } },
           taxInsuranceNorm: { score: 7.9, badges: { en: ['Euro 4 Petrol', 'Low Tax Class'], de: ['Euro-4-Benziner', 'Günstige Steuer'], ru: ['Euro 4 Бензин', 'Низкий налог'] } },
           maintenanceRepairCosts: {
@@ -1608,7 +1608,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 7.6, badges: { en: ['8.2s 0–100 km/h', '228 km/h Vmax'], de: ['8,2s 0–100 km/h', '228 km/h Vmax'], ru: ['8,2с до 100 км/ч', '228 км/ч'] } },
           midRangeTorquePassing: { score: 5.3, badges: { en: ['210 Nm @ 4,250', 'Needs Revs'], de: ['210 Nm bei 4.250', 'Drehzahl nötig'], ru: ['210 Н·м @ 4 250', 'Любит обороты'] } },
           handlingAgility: { score: 9.0, badges: { en: ['Lightest Nose', '50:50 Balance'], de: ['Leichteste Front', '50:50-Balance'], ru: ['Лёгкий передок', 'Баланс 50:50'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 6.1, badges: { en: ['7.0–8.0 L/100km', '840 km Range'], de: ['7,0–8,0 L/100km', '840 km Reichweite'], ru: ['7,0–8,0 л/100 км', 'Запас 840 км'] } },
           taxInsuranceNorm: { score: 8.0, badges: { en: ['Euro 5 Petrol', 'Modest Tax Class'], de: ['Euro-5-Benziner', 'Günstige Steuer'], ru: ['Euro 5 Бензин', 'Низкий налог'] } },
           maintenanceRepairCosts: {
@@ -1806,7 +1806,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 8.6, badges: { en: ['7.0s 0–100 km/h', '245 km/h Vmax'], de: ['7,0s 0–100 km/h', '245 km/h Vmax'], ru: ['7,0с до 100 км/ч', '245 км/ч'] } },
           midRangeTorquePassing: { score: 6.4, badges: { en: ['250 Nm @ 2,750', 'Linear 7k Pull'], de: ['250 Nm bei 2.750', 'Linear bis 7k'], ru: ['250 Н·м @ 2 750', 'Ровно до 7 000'] } },
           handlingAgility: { score: 8.9, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Strong Modulation'], de: ['4× Scheiben · ~35,5m', 'Sauberes Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Strong Modulation'], de: ['4× Scheiben · ~35,5m', 'Sauberes Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 4.3, badges: { en: ['8.8–9.8 L/100km', '670 km Range'], de: ['8,8–9,8 L/100km', '670 km Reichweite'], ru: ['8,8–9,8 л/100 км', 'Запас 670 км'] } },
           taxInsuranceNorm: { score: 6.4, badges: { en: ['Euro 4 · 2.5L I6', 'Mod–High Ins.'], de: ['Euro 4 · 2,5L R6', 'Versicherung höher'], ru: ['Euro 4 · 2.5L R6', 'Налог выше'] } },
           maintenanceRepairCosts: {
@@ -2010,7 +2010,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 8.9, badges: { en: ['6.7s 0–100 km/h', '250 km/h Vmax'], de: ['6,7s 0–100 km/h', '250 km/h Vmax'], ru: ['6,7с до 100 км/ч', '250 км/ч'] } },
           midRangeTorquePassing: { score: 6.8, badges: { en: ['270 Nm @ 2,400', 'Strong 3.0L Pull'], de: ['270 Nm ab 2.400', 'Satter 3,0L'], ru: ['270 Н·м с 2 400', 'Тяга 3.0L'] } },
           handlingAgility: { score: 8.8, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Firm Pedal Feel'], de: ['4× Scheiben · ~35,5m', 'Direktes Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Firm Pedal Feel'], de: ['4× Scheiben · ~35,5m', 'Direktes Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 5.3, badges: { en: ['7.8–8.8 L/100km', '750 km Range'], de: ['7,8–8,8 L/100km', '750 km Reichweite'], ru: ['7,8–8,8 л/100 км', 'Запас 750 км'] } },
           taxInsuranceNorm: { score: 5.9, badges: { en: ['Euro 5 · 3.0L Tax', 'Higher Insurance'], de: ['Euro 5 · 3,0L Steuer', 'Höhere Vers.'], ru: ['Euro 5 · 3.0L налог', 'Выше страховка'] } },
           maintenanceRepairCosts: {
@@ -2208,7 +2208,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 9.1, badges: { en: ['6.3s 0–100 km/h', '250 km/h Vmax'], de: ['6,3s 0–100 km/h', '250 km/h Vmax'], ru: ['6,3с до 100 км/ч', '250 км/ч'] } },
           midRangeTorquePassing: { score: 7.3, badges: { en: ['300 Nm @ 2,500', 'Crisp 7k Pull'], de: ['300 Nm ab 2.500', 'Stark bis 7k'], ru: ['300 Н·м с 2 500', 'Тяга до 7 000'] } },
           handlingAgility: { score: 9.0, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['Larger 330i Discs', '~35.0m 100–0'], de: ['Größere 330i-Bremse', '~35,0m 100–0'], ru: ['Усиленные диски', '~35,0м 100–0'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['Larger 330i Discs', '~35.0m 100–0'], de: ['Größere 330i-Bremse', '~35,0m 100–0'], ru: ['Усиленные диски', '~35,0м 100–0'] } },
           efficiencyFuel: { score: 3.9, badges: { en: ['9.2–10.2 L/100km', '640 km Range'], de: ['9,2–10,2 L/100km', '640 km Reichweite'], ru: ['9,2–10,2 л/100 км', 'Запас 640 км'] } },
           taxInsuranceNorm: { score: 5.7, badges: { en: ['Euro 4 · 3.0L Tax', 'Higher Insurance'], de: ['Euro 4 · 3,0L Steuer', 'Höhere Vers.'], ru: ['Euro 4 · 3.0L налог', 'Выше страховка'] } },
           maintenanceRepairCosts: {
@@ -2412,7 +2412,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 9.3, badges: { en: ['6.1s 0–100 km/h', '250 km/h Vmax'], de: ['6,1s 0–100 km/h', '250 km/h Vmax'], ru: ['6,1с до 100 км/ч', '250 км/ч'] } },
           midRangeTorquePassing: { score: 7.6, badges: { en: ['320 Nm @ 2,750', 'Crisp 7k Pull'], de: ['320 Nm ab 2.750', 'Stark bis 7k'], ru: ['320 Н·м с 2 750', 'Тяга до 7 000'] } },
           handlingAgility: { score: 9.0, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['Larger 330i Discs', '~35.0m 100–0'], de: ['Größere 330i-Bremse', '~35,0m 100–0'], ru: ['Усиленные диски', '~35,0м 100–0'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['Larger 330i Discs', '~35.0m 100–0'], de: ['Größere 330i-Bremse', '~35,0m 100–0'], ru: ['Усиленные диски', '~35,0м 100–0'] } },
           efficiencyFuel: { score: 4.9, badges: { en: ['8.2–9.2 L/100km', '720 km Range'], de: ['8,2–9,2 L/100km', '720 km Reichweite'], ru: ['8,2–9,2 л/100 км', 'Запас 720 км'] } },
           taxInsuranceNorm: { score: 5.5, badges: { en: ['Euro 5 · 3.0L Tax', 'Higher Insurance'], de: ['Euro 5 · 3,0L Steuer', 'Höhere Vers.'], ru: ['Euro 5 · 3.0L налог', 'Выше страховка'] } },
           maintenanceRepairCosts: {
@@ -2625,7 +2625,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 9.4, badges: { en: ['5.8s 0–100 km/h', '250 km/h Vmax'], de: ['5,8s 0–100 km/h', '250 km/h Vmax'], ru: ['5,8с до 100 км/ч', '250 км/ч'] } },
           midRangeTorquePassing: { score: 9.2, badges: { en: ['400 Nm @ 1,300', 'Zero-Lag Thrust'], de: ['400 Nm ab 1.300', 'Sofort-Schub'], ru: ['400 Н·м с 1 300', 'Без турбоямы'] } },
           handlingAgility: { score: 9.0, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['348 mm 335i Discs', '~34.8m 100–0'], de: ['348-mm-335i-Bremse', '~34,8m 100–0'], ru: ['Диски 348 мм', '~34,8м 100–0'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['348 mm 335i Discs', '~34.8m 100–0'], de: ['348-mm-335i-Bremse', '~34,8m 100–0'], ru: ['Диски 348 мм', '~34,8м 100–0'] } },
           efficiencyFuel: { score: 3.0, badges: { en: ['9.8–11.4 L/100km', '590 km Range'], de: ['9,8–11,4 L/100km', '590 km Reichweite'], ru: ['9,8–11,4 л/100 км', 'Запас 590 км'] } },
           taxInsuranceNorm: { score: 4.1, badges: { en: ['Euro 4 · 306 HP', 'High Ins. Tier'], de: ['Euro 4 · 306 PS', 'Hohe Vers.'], ru: ['Euro 4 · 306 л.с.', 'Высокий налог'] } },
           maintenanceRepairCosts: {
@@ -2749,7 +2749,7 @@ registerAutoDuelVehicle({
           payloadTowing: { score: 7.9, badges: { en: ['1,700 kg Braked', '75 kg Roof Load'], de: ['1.700 kg Zuglast', '75 kg Dachlast'], ru: ['Прицеп 1 700 кг', 'Крыша 75 кг'] } },
           accelerationOvertaking: { score: 9.5, badges: { en: ['5.7s 0–100 km/h', '250 km/h Vmax'], de: ['5,7s 0–100 km/h', '250 km/h Vmax'], ru: ['5,7с до 100 км/ч', '250 км/ч'] } },
           handlingAgility: { score: 9.0, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['348 mm 335i Discs', '~34.8m 100–0'], de: ['348-mm-335i-Bremse', '~34,8m 100–0'], ru: ['Диски 348 мм', '~34,8м 100–0'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['348 mm 335i Discs', '~34.8m 100–0'], de: ['348-mm-335i-Bremse', '~34,8m 100–0'], ru: ['Диски 348 мм', '~34,8м 100–0'] } },
           efficiencyFuel: { score: 3.7, badges: { en: ['9.2–10.6 L/100km', '630 km Range'], de: ['9,2–10,6 L/100km', '630 km Reichweite'], ru: ['9,2–10,6 л/100 км', 'Запас 630 км'] } },
           taxInsuranceNorm: { score: 4.5, badges: { en: ['Euro 5 · 306 HP', 'High Ins. Tier'], de: ['Euro 5 · 306 PS', 'Hohe Vers.'], ru: ['Euro 5 · 306 л.с.', 'Высокий налог'] } },
           maintenanceRepairCosts: {
@@ -2936,7 +2936,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 5.6, badges: { en: ['10.9s 0–100 km/h', '202 km/h Vmax'], de: ['10,9s 0–100 km/h', '202 km/h Vmax'], ru: ['10,9с до 100 км/ч', '202 км/ч'] } },
           midRangeTorquePassing: { score: 6.9, badges: { en: ['260 Nm @ 1,750', 'Calm Cruise'], de: ['260 Nm ab 1.750', 'Entspannte Tour'], ru: ['260 Н·м с 1 750', 'Спокойная трасса'] } },
           handlingAgility: { score: 8.9, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 8.4, badges: { en: ['4.8–5.6 L/100km', '1,170 km Range'], de: ['4,8–5,6 L/100km', '1.170 km Reichweite'], ru: ['4,8–5,6 л/100 км', 'Запас 1 170 км'] } },
           taxInsuranceNorm: { score: 7.3, badges: { en: ['Euro 5 Diesel', 'Lower Ins. Tier'], de: ['Euro-5-Diesel', 'Günstige Vers.'], ru: ['Euro 5 Дизель', 'Ниже страховка'] } },
           maintenanceRepairCosts: {
@@ -3123,7 +3123,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 5.8, badges: { en: ['10.6s 0–100 km/h', '206 km/h Vmax'], de: ['10,6s 0–100 km/h', '206 km/h Vmax'], ru: ['10,6с до 100 км/ч', '206 км/ч'] } },
           midRangeTorquePassing: { score: 7.2, badges: { en: ['280 Nm @ 1,750', 'Steady Pull'], de: ['280 Nm ab 1.750', 'Solider Durchzug'], ru: ['280 Н·м с 1 750', 'Ровная тяга'] } },
           handlingAgility: { score: 8.8, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 7.8, badges: { en: ['5.4–6.2 L/100km', '1,050 km Range'], de: ['5,4–6,2 L/100km', '1.050 km Reichweite'], ru: ['5,4–6,2 л/100 км', 'Запас 1 050 км'] } },
           taxInsuranceNorm: { score: 6.7, badges: { en: ['Euro 4 Diesel', 'Modest Ins.'], de: ['Euro-4-Diesel', 'Faire Vers.'], ru: ['Euro 4 Дизель', 'Выше налог'] } },
           maintenanceRepairCosts: {
@@ -3145,6 +3145,7 @@ registerAutoDuelVehicle({
       },
       {
         id: '318d-n47-143',
+        engineRef: 'bmw-2.0-n47-143',
         defaultGearboxId: '6-mt',
         gearboxes: [
           { id: '6-mt', isDefault: true },
@@ -3221,93 +3222,16 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '2.0L I4 Turbo-Diesel (N47D20)', de: '2.0L Reihenvierzylinder Turbodiesel (N47)', ru: '2.0L R4 Турбодизель (N47D20)' },
-          forcedInduction: '@turbo',
-          injection: '@commonRail',
           towingBraked: '1,600 kg',
           sprint0100: '9.1 s',
           topSpeed: '210 km/h',
-          peakTorque: '320 Nm @ 1,750 rpm',
-          passingPunch: { en: 'Strong · 320 Nm Effortless Cruise', de: 'Kräftig · 320 Nm Reisetempo', ru: 'Уверенная · 320 Н·м' },
           realWorldFuel: '4.9–5.7 L/100km',
           tankRange: '61 L (~1,150 km)',
           euroNorm: 'Euro 5',
           taxInsurance: '@tierLowMod',
-          timingDrive: '@chain',
           serviceWear: '@tierMod'
         },
         subStats: {
-          powertrainDurability: {
-            score: 5.9,
-            badges: { en: ['Check Rear Chain', 'Broad Parts Supply'], de: ['Hintere Kette prüfen', 'Großer Teilemarkt'], ru: ['Проверь заднюю цепь', 'Много запчастей'] },
-            specBreakdown: {
-              engineName: {
-                specs: [
-                  { k: 'fullName', v: { en: '2.0L Inline-4 Turbo-Diesel (N47D20)', de: '2.0L R4 Turbodiesel (N47D20)', ru: '2.0L R4 турбодизель (N47D20)' } },
-                  { k: 'displacement', v: '1,995 cc' },
-                  { k: 'output', v: { en: '105 kW (143 HP)', de: '105 kW (143 PS)', ru: '105 кВт (143 л.с.)' } }
-                ],
-                note: { en: 'Massive EU fleet bestseller — prioritize post-2010 cars or verified timing chain replacement.', de: 'Riesiger Flotten-Bestseller — bevorzugt ab 2010 oder mit belegtem Kettenwechsel kaufen.', ru: 'Популярнейший корпоративный мотор — выбирайте выпуск от 2010 года или с заменённой цепью.' }
-              },
-              forcedInduction: '@turboDiesel',
-              injection: '@commonRailDi'
-            },
-            dossier: {
-              en: {
-                headline: 'Europe’s Favorite Fleet E90 — Verify Rear Timing Chain First',
-                strengths: ['320 Nm hits the daily-driver sweet spot with near-5.0 L/100km economy.', 'Excellent parts availability and strong core durability once chain is done.'],
-                watchouts: ['Firewall-side N47 timing chain wear affects 2007–2009 builds most sharply.', 'DPF and EGR clog rapidly on urban short-hop schedules.'],
-                beforeYouBuy: [
-                  'Listen dead cold at the rear of the block for metallic chain scraping.',
-                  'Request invoices confirming updated timing chain guides or 12–15k km oil changes.',
-                  'Check exhaust tip for soot indicating particulate filter failure.'
-                ],
-                highMileage: [
-                  { tier: 'yellow', km: '0–60,000 km / 1–3 yrs', action: '12–15k km oil changes', cost: '€180–€245', ifIgnored: 'Accelerated chain wear', damageCost: '€1,800+' },
-                  { tier: 'yellow', km: '60,000–110,000 km / 3–6 yrs', action: 'Fuel filter, glow plugs & pulley check', cost: '€240–€370', ifIgnored: 'Cold-start failures & belt risk', damageCost: '€800+' },
-                  { tier: 'orange', km: '110,000–150,000 km / 6–9 yrs', action: 'EGR cleaning & crankcase breather', cost: '€220–€390', ifIgnored: 'Soot buildup & limp mode', damageCost: '€750+' },
-                  { tier: 'red', km: '140,000–185,000 km / 8–12 yrs', action: 'Preventive timing chain kit if noisy', cost: '€1,500–€2,400', ifIgnored: 'Snapped chain wrecks valves', damageCost: '€4,500–€6,500' },
-                  { tier: 'orange', km: '180,000–220,000 km / 10–14 yrs', action: 'DPF cleaning & clutch/DMF kit', cost: '€1,100–€1,700', ifIgnored: 'Heavy vibration & limp mode', damageCost: '€2,200+' },
-                  { tier: 'red', km: '220,000–265,000+ km / 12–16 yrs', action: 'Turbo cartridge & HPFP inspection', cost: '€950–€1,800', ifIgnored: 'Metal filings in fuel rail', damageCost: '€3,500+' }
-                ]
-              },
-              de: {
-                headline: 'Deutschlands beliebtester Flotten-E90 — Zuerst die N47-Kette prüfen',
-                strengths: ['320 Nm treffen den Alltags-Sweet-Spot bei rund 5,3 L/100km.', 'Sehr große Teileversorgung und langlebiger Kern nach Kettenwechsel.'],
-                watchouts: ['Spritzwandseitige N47-Steuerkette trifft Baujahre 2007–2009 besonders oft.', 'DPF und AGR leiden stark unter Kurzstrecke.'],
-                beforeYouBuy: [
-                  'Absolut kalt starten und hinten am Block auf metallisches Schaben hören.',
-                  'Belege für Steuerketten-Tausch oder 15.000-km-Ölwechsel verlangen.',
-                  'Auspuffendrohr auf schwarzen Ruß prüfen.'
-                ],
-                highMileage: [
-                  { tier: 'yellow', km: '0–60.000 km / 1–3 J.', action: 'Öl alle 12–15 Tkm', cost: '180–245 €', ifIgnored: 'Schnellerer Kettenverschleiß', damageCost: '1.800 €+' },
-                  { tier: 'yellow', km: '60.000–110.000 km / 3–6 J.', action: 'Kraftstofffilter & Glühkerzen', cost: '240–370 €', ifIgnored: 'Kaltstartprobleme', damageCost: '800 €+' },
-                  { tier: 'orange', km: '110.000–150.000 km / 6–9 J.', action: 'AGR reinigen & Entlüftung prüfen', cost: '220–390 €', ifIgnored: 'Verkokung & Notlauf', damageCost: '750 €+' },
-                  { tier: 'red', km: '140.000–185.000 km / 8–12 J.', action: 'Steuerketten-Satz vorsorglich bei Geräusch', cost: '1.500–2.400 €', ifIgnored: 'Kettenriss / Motorschaden', damageCost: '4.500–6.500 €' },
-                  { tier: 'orange', km: '180.000–220.000 km / 10–14 J.', action: 'DPF-Reinigung & Kupplung/ZMS', cost: '1.100–1.700 €', ifIgnored: 'Vibrationen & Notlauf', damageCost: '2.200 €+' },
-                  { tier: 'red', km: '220.000–265.000+ km / 12–16 J.', action: 'Turbo & Hochdruckpumpe prüfen', cost: '950–1.800 €', ifIgnored: 'Späne im Kraftstoffsystem', damageCost: '3.500 €+' }
-                ]
-              },
-              ru: {
-                headline: 'Самый массовый дизельный E90 — сначала проверьте цепь N47',
-                strengths: ['320 Н·м идеально подходят на каждый день при расходе ~5,3 л.', 'Огромный выбор запчастей и крепкий блок после замены цепи.'],
-                watchouts: ['Задняя цепь ГРМ особенно часто беспокоит машины 2007–2009 гг.', 'Городские пробки быстро забивают DPF и EGR.'],
-                beforeYouBuy: [
-                  'Запустите холодный мотор и послушайте у моторного щита шум цепи.',
-                  'Спросите чеки на замену цепи или интервалы масла 12–15 тыс. км.',
-                  'Проверьте чистоту выхлопной трубы (DPF).'
-                ],
-                highMileage: [
-                  { tier: 'yellow', km: '0–60 тыс. км / 1–3 г.', action: 'Масло каждые 12–15 тыс. км', cost: '€180–245', ifIgnored: 'Износ цепи ГРМ', damageCost: '€1 800+' },
-                  { tier: 'yellow', km: '60–110 тыс. км / 3–6 лет', action: 'Топливный фильтр и свечи накала', cost: '€240–370', ifIgnored: 'Тяжёлый старт', damageCost: '€800+' },
-                  { tier: 'orange', km: '110–150 тыс. км / 6–9 лет', action: 'Чистка EGR и вентиляция картера', cost: '€220–390', ifIgnored: 'Нагар во впуске', damageCost: '€750+' },
-                  { tier: 'red', km: '140–185 тыс. км / 8–12 лет', action: 'Комплект задних цепей ГРМ', cost: '€1 500–2 400', ifIgnored: 'Обрыв цепи', damageCost: '€4 500–6 500' },
-                  { tier: 'orange', km: '180–220 тыс. км / 10–14 лет', action: 'Чистка DPF и сцепление/ДММ', cost: '€1 100–1 700', ifIgnored: 'Вибрации / авар. режим', damageCost: '€2 200+' },
-                  { tier: 'red', km: '220–265+ тыс. км / 12–16 лет', action: 'Ревизия турбины и ТНВД', cost: '€950–1 800', ifIgnored: 'Стружка в системе', damageCost: '€3 500+' }
-                ]
-              }
-            }
-          },
           transmissionDriveline: { score: 8.3, badges: { en: ['Crisp GS6 6-MT', 'ZF 6HP Optional'], de: ['Präzise 6-Gang', 'ZF 6HP optional'], ru: ['Чёткая 6-МКПП', 'Опция ZF 6HP'] } },
           buildQualityRust: { score: 7.8, badges: { en: ['Galvanized Shell', 'Check Subframe'], de: ['Verzinkter Aufbau', 'Achsträger prüfen'], ru: ['Оцинковка кузова', 'Осмотр подрамника'] } },
           electronicsReliability: { score: 6.7, badges: { en: ['Watch FRM Module', 'CIC Beats CCC'], de: ['FRM-Modul prüfen', 'CIC top'], ru: ['Проверь FRM', 'CIC лучше CCC'] } },
@@ -3319,9 +3243,8 @@ registerAutoDuelVehicle({
           interiorBootSpace: { score: 6.4, badges: { en: ['460L Sedan Boot', 'Fold Seat Opt.'], de: ['460L Kofferraum', 'Klappbank optional'], ru: ['Багажник 460 л', 'Спинка опция'] } },
           payloadTowing: { score: 7.7, badges: { en: ['1,600 kg Braked', '75 kg Roof Load'], de: ['1.600 kg Zuglast', '75 kg Dachlast'], ru: ['Прицеп 1 600 кг', 'Крыша 75 кг'] } },
           accelerationOvertaking: { score: 6.8, badges: { en: ['9.1s 0–100 km/h', '210 km/h Vmax'], de: ['9,1s 0–100 km/h', '210 km/h Vmax'], ru: ['9,1с до 100 км/ч', '210 км/ч'] } },
-          midRangeTorquePassing: { score: 7.9, badges: { en: ['320 Nm @ 1,750', 'Strong Cruise'], de: ['320 Nm ab 1.750', 'Kräftiger Zug'], ru: ['320 Н·м с 1 750', 'Уверенная тяга'] } },
           handlingAgility: { score: 8.9, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 8.3, badges: { en: ['4.9–5.7 L/100km', '1,150 km Range'], de: ['4,9–5,7 L/100km', '1.150 km Reichweite'], ru: ['4,9–5,7 л/100 км', 'Запас 1 150 км'] } },
           taxInsuranceNorm: { score: 7.1, badges: { en: ['Euro 5 Diesel', 'Modest Tax/Ins.'], de: ['Euro-5-Diesel', 'Faire Kosten'], ru: ['Euro 5 Дизель', 'Умеренный налог'] } },
           maintenanceRepairCosts: {
@@ -3537,7 +3460,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 7.6, badges: { en: ['8.3s 0–100 km/h', '225 km/h Vmax'], de: ['8,3s 0–100 km/h', '225 km/h Vmax'], ru: ['8,3с до 100 км/ч', '225 км/ч'] } },
           midRangeTorquePassing: { score: 8.2, badges: { en: ['340 Nm @ 2,000', 'Strong Pull'], de: ['340 Nm ab 2.000', 'Kräftiger Schub'], ru: ['340 Н·м с 2 000', 'Уверенная тяга'] } },
           handlingAgility: { score: 8.8, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 7.6, badges: { en: ['5.6–6.4 L/100km', '1,010 km Range'], de: ['5,6–6,4 L/100km', '1.010 km Reichweite'], ru: ['5,6–6,4 л/100 км', 'Запас 1 010 км'] } },
           taxInsuranceNorm: { score: 6.3, badges: { en: ['Euro 4 Diesel', 'Higher Tax Tier'], de: ['Euro-4-Diesel', 'Höhere Steuer'], ru: ['Euro 4 Дизель', 'Выше налог'] } },
           maintenanceRepairCosts: {
@@ -3724,7 +3647,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 7.7, badges: { en: ['8.0s 0–100 km/h', '228 km/h Vmax'], de: ['8,0s 0–100 km/h', '228 km/h Vmax'], ru: ['8,0с до 100 км/ч', '228 км/ч'] } },
           midRangeTorquePassing: { score: 8.9, badges: { en: ['380 Nm @ 1,900', 'Highway Glider'], de: ['380 Nm ab 1.900', 'Autobahn-Gleiter'], ru: ['380 Н·м @ 1 900', 'Для автобана'] } },
           handlingAgility: { score: 8.9, badges: { en: ['-15 mm Stance', '50:50 Balance'], de: ['-15 mm tiefer', '50:50-Balance'], ru: ['-15 мм клиренс', 'Баланс 50:50'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Linear Pedal'], de: ['4× Scheiben · ~35,5m', 'Feines Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 8.7, badges: { en: ['4.5–5.3 L/100km', '1,240 km Range'], de: ['4,5–5,3 L/100km', '1.240 km Reichweite'], ru: ['4,5–5,3 л/100 км', 'Запас 1 240 км'] } },
           taxInsuranceNorm: { score: 7.4, badges: { en: ['Euro 5 · Low CO2', 'Low Diesel Tax'], de: ['Euro 5 · wenig CO2', 'Niedrige Steuer'], ru: ['Euro 5 · Мало CO2', 'Низкий налог'] } },
           maintenanceRepairCosts: {
@@ -3922,7 +3845,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 7.8, badges: { en: ['7.9s 0–100 km/h', '230 km/h Vmax'], de: ['7,9s 0–100 km/h', '230 km/h Vmax'], ru: ['7,9с до 100 км/ч', '230 км/ч'] } },
           midRangeTorquePassing: { score: 8.4, badges: { en: ['350 Nm @ 1,750', 'Strong Highway'], de: ['350 Nm ab 1.750', 'Kräftiger Zug'], ru: ['350 Н·м с 1 750', 'Мощный обгон'] } },
           handlingAgility: { score: 8.9, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Firm Pedal Feel'], de: ['4× Scheiben · ~35,5m', 'Direktes Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Firm Pedal Feel'], de: ['4× Scheiben · ~35,5m', 'Direktes Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 8.0, badges: { en: ['5.2–6.0 L/100km', '1,090 km Range'], de: ['5,2–6,0 L/100km', '1.090 km Reichweite'], ru: ['5,2–6,0 л/100 км', 'Запас 1 090 км'] } },
           taxInsuranceNorm: { score: 6.8, badges: { en: ['Euro 5 Diesel', 'Mod–High Ins.'], de: ['Euro-5-Diesel', 'Steuer/Vers. mittel'], ru: ['Euro 5 Дизель', 'Налог средний'] } },
           maintenanceRepairCosts: {
@@ -4043,7 +3966,7 @@ registerAutoDuelVehicle({
           payloadTowing: { score: 7.7, badges: { en: ['1,600 kg Braked', '75 kg Roof Load'], de: ['1.600 kg Zuglast', '75 kg Dachlast'], ru: ['Прицеп 1 600 кг', 'Крыша 75 кг'] } },
           accelerationOvertaking: { score: 8.1, badges: { en: ['7.5s 0–100 km/h', '235 km/h Vmax'], de: ['7,5s 0–100 km/h', '235 km/h Vmax'], ru: ['7,5с до 100 км/ч', '235 км/ч'] } },
           handlingAgility: { score: 8.9, badges: { en: ['50:50 Balance', 'Hydraulic Steering'], de: ['50:50-Balance', 'Hydraulik-Lenkung'], ru: ['Баланс 50:50', 'Гидроусилитель'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['4× Discs · ~35.5m', 'Firm Pedal Feel'], de: ['4× Scheiben · ~35,5m', 'Direktes Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['4× Discs · ~35.5m', 'Firm Pedal Feel'], de: ['4× Scheiben · ~35,5m', 'Direktes Pedal'], ru: ['4× диски · ~35,5м', 'Чёткая педаль'] } },
           efficiencyFuel: { score: 8.2, badges: { en: ['5.0–5.8 L/100km', '1,120 km Range'], de: ['5,0–5,8 L/100km', '1.120 km Reichweite'], ru: ['5,0–5,8 л/100 км', 'Запас 1 120 км'] } },
           taxInsuranceNorm: { score: 6.8, badges: { en: ['Euro 5 Diesel', 'Mod–High Ins.'], de: ['Euro-5-Diesel', 'Steuer/Vers. mittel'], ru: ['Euro 5 Дизель', 'Налог средний'] } },
           maintenanceRepairCosts: {
@@ -4241,7 +4164,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 8.2, badges: { en: ['7.4s 0–100 km/h', '235 km/h Vmax'], de: ['7,4s 0–100 km/h', '235 km/h Vmax'], ru: ['7,4с до 100 км/ч', '235 км/ч'] } },
           midRangeTorquePassing: { score: 9.2, badges: { en: ['400 Nm @ 1,300', 'Effortless I6'], de: ['400 Nm ab 1.300', 'Souveräner R6'], ru: ['400 Н·м с 1 300', 'Бархатный R6'] } },
           handlingAgility: { score: 8.6, badges: { en: ['Balanced Chassis', 'Slightly Heavier Nose'], de: ['Stabile Balance', 'Schwerere Front'], ru: ['Баланс шасси', 'Тяжелее передок'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['Larger 325d Discs', '~35.5m 100–0'], de: ['Größere 325d-Bremse', '~35,5m 100–0'], ru: ['Усиленные диски', '~35,5м 100–0'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['Larger 325d Discs', '~35.5m 100–0'], de: ['Größere 325d-Bremse', '~35,5m 100–0'], ru: ['Усиленные диски', '~35,5м 100–0'] } },
           efficiencyFuel: { score: 6.9, badges: { en: ['6.2–7.2 L/100km', '910 km Range'], de: ['6,2–7,2 L/100km', '910 km Reichweite'], ru: ['6,2–7,2 л/100 км', 'Запас 910 км'] } },
           taxInsuranceNorm: { score: 4.5, badges: { en: ['Euro 4 · 3.0L Tax', 'Higher Ins.'], de: ['Euro 4 · 3,0L Steuer', 'Hohe Vers.'], ru: ['Euro 4 · 3.0L налог', 'Выше страховка'] } },
           maintenanceRepairCosts: {
@@ -4439,7 +4362,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 8.5, badges: { en: ['7.0s 0–100 km/h', '242 km/h Vmax'], de: ['7,0s 0–100 km/h', '242 km/h Vmax'], ru: ['7,0с до 100 км/ч', '242 км/ч'] } },
           midRangeTorquePassing: { score: 9.7, badges: { en: ['430 Nm @ 1,750', 'Autobahn Pull'], de: ['430 Nm ab 1.750', 'Starker Durchzug'], ru: ['430 Н·м с 1 750', 'Мощный обгон'] } },
           handlingAgility: { score: 8.6, badges: { en: ['Balanced Chassis', 'Slightly Heavier Nose'], de: ['Stabile Balance', 'Schwerere Front'], ru: ['Баланс шасси', 'Тяжелее передок'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['Larger 325d Discs', '~35.5m 100–0'], de: ['Größere 325d-Bremse', '~35,5m 100–0'], ru: ['Усиленные диски', '~35,5м 100–0'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['Larger 325d Discs', '~35.5m 100–0'], de: ['Größere 325d-Bremse', '~35,5m 100–0'], ru: ['Усиленные диски', '~35,5м 100–0'] } },
           efficiencyFuel: { score: 7.3, badges: { en: ['5.8–6.8 L/100km', '965 km Range'], de: ['5,8–6,8 L/100km', '965 km Reichweite'], ru: ['5,8–6,8 л/100 км', 'Запас 965 км'] } },
           taxInsuranceNorm: { score: 4.9, badges: { en: ['Euro 5 · 3.0L Tax', 'High Insurance'], de: ['Euro 5 · 3,0L Steuer', 'Hohe Vers.'], ru: ['Euro 5 · 3.0L налог', 'Высокая страх.'] } },
           maintenanceRepairCosts: {
@@ -4637,7 +4560,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 8.9, badges: { en: ['6.7s 0–100 km/h', '250 km/h Vmax'], de: ['6,7s 0–100 km/h', '250 km/h Vmax'], ru: ['6,7с до 100 км/ч', '250 км/ч'] } },
           midRangeTorquePassing: { score: 9.9, badges: { en: ['500 Nm @ 1,750', 'M57 Freight Train'], de: ['500 Nm ab 1.750', 'M57-Wucht'], ru: ['500 Н·м с 1 750', 'Локомотив M57'] } },
           handlingAgility: { score: 8.5, badges: { en: ['Balanced Chassis', 'Slightly Heavier Nose'], de: ['Stabile Balance', 'Schwerere Front'], ru: ['Баланс шасси', 'Тяжелее передок'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['Larger 330d Discs', '~35.5m 100–0'], de: ['Größere 330d-Bremse', '~35,5m 100–0'], ru: ['Усиленные диски', '~35,5м 100–0'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['Larger 330d Discs', '~35.5m 100–0'], de: ['Größere 330d-Bremse', '~35,5m 100–0'], ru: ['Усиленные диски', '~35,5м 100–0'] } },
           efficiencyFuel: { score: 6.6, badges: { en: ['6.5–7.5 L/100km', '870 km Range'], de: ['6,5–7,5 L/100km', '870 km Reichweite'], ru: ['6,5–7,5 л/100 км', 'Запас 870 км'] } },
           taxInsuranceNorm: { score: 4.3, badges: { en: ['Euro 4 · 3.0L Tax', 'High Insurance'], de: ['Euro 4 · 3,0L Steuer', 'Hohe Vers.'], ru: ['Euro 4 · 3.0L налог', 'Высокая страх.'] } },
           maintenanceRepairCosts: {
@@ -4856,7 +4779,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 9.3, badges: { en: ['6.1s 0–100 km/h', '250 km/h Vmax'], de: ['6,1s 0–100 km/h', '250 km/h Vmax'], ru: ['6,1с до 100 км/ч', '250 км/ч'] } },
           midRangeTorquePassing: { score: 9.9, badges: { en: ['520 Nm @ 1,750', 'Autobahn Beast'], de: ['520 Nm ab 1.750', 'Autobahn-Tier'], ru: ['520 Н·м с 1 750', 'Ураганная тяга'] } },
           handlingAgility: { score: 8.5, badges: { en: ['Balanced Chassis', 'Slightly Heavier Nose'], de: ['Stabile Balance', 'Schwerere Front'], ru: ['Баланс шасси', 'Тяжелее передок'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['Larger 330d Discs', '~35.5m 100–0'], de: ['Größere 330d-Bremse', '~35,5m 100–0'], ru: ['Усиленные диски', '~35,5м 100–0'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['Larger 330d Discs', '~35.5m 100–0'], de: ['Größere 330d-Bremse', '~35,5m 100–0'], ru: ['Усиленные диски', '~35,5м 100–0'] } },
           efficiencyFuel: { score: 6.9, badges: { en: ['6.2–7.2 L/100km', '910 km Range'], de: ['6,2–7,2 L/100km', '910 km Reichweite'], ru: ['6,2–7,2 л/100 км', 'Запас 910 км'] } },
           taxInsuranceNorm: { score: 4.5, badges: { en: ['Euro 5 · 3.0L Tax', 'High Insurance'], de: ['Euro 5 · 3,0L Steuer', 'Hohe Versicherung'], ru: ['Euro 5 · 3.0L налог', 'Дорогая страховка'] } },
           maintenanceRepairCosts: {
@@ -5051,7 +4974,7 @@ registerAutoDuelVehicle({
           accelerationOvertaking: { score: 9.3, badges: { en: ['6.0s 0–100 km/h', '250 km/h Vmax'], de: ['6,0s 0–100 km/h', '250 km/h Vmax'], ru: ['6,0с до 100 км/ч', '250 км/ч'] } },
           midRangeTorquePassing: { score: 9.9, badges: { en: ['580 Nm @ 1,750', 'Autobahn King'], de: ['580 Nm ab 1.750', 'Autobahn-König'], ru: ['580 Н·м с 1 750', 'Король трассы'] } },
           handlingAgility: { score: 8.4, badges: { en: ['Balanced Chassis', 'Heavy Front End'], de: ['Stabile Balance', 'Schwerere Front'], ru: ['Баланс шасси', 'Тяжелее передок'] } },
-          brakingPerformance: { score: 8.1, badges: { en: ['348 mm 335d Discs', '~34.8m 100–0'], de: ['348-mm-335d-Bremse', '~34,8m 100–0'], ru: ['Диски 348 мм', '~34,8м 100–0'] } },
+          brakingPerformance: { score: 8.0, badges: { en: ['348 mm 335d Discs', '~34.8m 100–0'], de: ['348-mm-335d-Bremse', '~34,8m 100–0'], ru: ['Диски 348 мм', '~34,8м 100–0'] } },
           efficiencyFuel: { score: 5.8, badges: { en: ['7.2–8.4 L/100km', '780 km Range'], de: ['7,2–8,4 L/100km', '780 km Reichweite'], ru: ['7,2–8,4 л/100 км', 'Запас 780 км'] } },
           taxInsuranceNorm: { score: 4.1, badges: { en: ['Euro 4/5 · 3.0L', 'High Insurance'], de: ['Euro 4/5 · 3,0L', 'Hohe Vers.'], ru: ['Euro 4/5 · 3.0L', 'Высокая страх.'] } },
           maintenanceRepairCosts: {

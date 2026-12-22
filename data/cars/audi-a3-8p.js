@@ -3825,6 +3825,7 @@ registerAutoDuelVehicle({
       },
       {
         id: '1.8-tfsi',
+        engineRef: 'vag-1.8-tsi-ea888-160',
         defaultGearboxId: 'mq250-6mt-dmf',
         gearboxes: [
           { id: 'mq250-6mt-dmf', isDefault: true },
@@ -3926,238 +3927,12 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '1.8L I4 TFSI (EA888 Chain)', de: '1.8L Reihenvierzylinder TFSI (EA888)', ru: '1.8L R4 TFSI (Цепь EA888)' },
-          forcedInduction: '@turbo', injection: '@direct', timingDrive: '@chain',
           gearbox: '@manual6',
           clutchDmf: '@clutchDmf', towingBraked: '1,400 kg',
-          sprint0100: '7.7 s', topSpeed: '222 km/h', peakTorque: '250 Nm @ 1,500 rpm',
-          passingPunch: { en: 'Instant 250 Nm Surge', de: 'Sofortiger 250-Nm-Schub', ru: 'Мгновенный подхват 250 Н·м' },
+          sprint0100: '7.7 s', topSpeed: '222 km/h',
           realWorldFuel: '7.4–8.2 L/100km', tankRange: '55 L (~705 km)', euroNorm: 'Euro 5 (Petrol)', taxInsurance: '@tierMod', serviceWear: '@tierHigh'
         },
         subStats: {
-          powertrainDurability: {
-            score: 2.6,
-            badges: {
-              en: ['Piston Ring Oil Consumption Risk', 'Verify Rebuild Invoice Before Buying'],
-              de: ['Kolbenring-Ölverbrauch-Risiko', 'Nur mit überholten Kolben kaufen'],
-              ru: ['Риск масложора (кольца поршней)', 'Брать только после замены поршневой']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'CDAA / BZB (EA888) · 1,798 cc' }, { k: 'architecture', v: { en: 'Inline-4 Cast-Iron Block · Turbo + Chain (Oil-Ring Watchout)', de: 'Reihenvierzylinder Grauguss · Turbo + Kette (Kolbenring-Risiko)', ru: 'Рядный 4-цил. чугунный блок · Турбо + цепь (риск масложора)' } }], note: { en: 'Quick, refined warm hatch, but 2009–2011 CDAA engines are infamous for clogged oil-control rings burning 1L/1,000 km and jumping chain tensioners.', de: 'Flott und kultiviert, aber 2009–2011er CDAA-Motoren sind berüchtigt für Ölverbrauch (Kolbenringe) und überspringende Kettenspanner.', ru: 'Быстрый и тихий, но моторы CDAA 2009–2011 печально известны масложором (кольца) и перескоком цепи ГРМ.' } },
-              forcedInduction: '@turboPetrol', injection: '@directInjPetrol', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'Fast and Refined, but Infamous for Severe Oil Burning & Chain Tensioner Failure',
-                lowScoreReasons: [
-                  'Defective Piston Oil Rings (2008–2011 EA888 Gen 2): Factory 1.5 mm oil scraper rings clog with carbon, causing extreme oil consumption of 1L every 300–800 km. Permanent repair requires modified pistons and connecting rods (€2,500–€3,800).',
-                  'Ratchet Timing Chain Tensioner Failure: Early hydraulic tensioner locking teeth can slip on a cold start, letting the chain jump timing and bend the intake valves (€2,000–€3,500+ engine damage).'
-                ],
-                strengths: [
-                  'Strong 250 Nm low-end turbo pull and refined 4-cylinder delivery.',
-                  'Can reach 200,000–240,000+ km only once upgraded pistons and the revised chain tensioner are fitted.'
-                ],
-                watchouts: [
-                  'Plastic water pump and thermostat housing mounted on the block are prone to cracking and leaking coolant.',
-                  'Direct-injection intake valves build up carbon deposits past 100,000 km, causing rough cold idle.'
-                ],
-                beforeYouBuy: [
-                  'Demand workshop invoices proving the piston & connecting-rod oil-consumption rebuild was completed.',
-                  'Verify the revised timing chain & tensioner kit was installed and listen to a dead-cold start for rattle.',
-                  'Wipe inside the tailpipe — thick, greasy black soot warns that the engine is actively burning oil.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50,000 km / 3–4 yrs',
-                    action: 'Strict 10,000–12,000 km full-synthetic oil changes & spark plugs',
-                    cost: '€150–€230',
-                    ifIgnored: 'Extended oil intervals accelerate timing chain and turbo wear',
-                    damageCost: '€1,300–€2,400'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '60,000–90,000 km / 5–7 yrs',
-                    action: 'Inspect plastic coolant pump housing, hoses & PCV valve diaphragm',
-                    cost: '€280–€480',
-                    ifIgnored: 'Cracked plastic cooling parts cause sudden overheating',
-                    damageCost: '€1,000–€2,000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '80,000–120,000 km / 6–9 yrs',
-                    action: 'Timing chain tensioner & piston ring failure — full timing chain & guide rail kit',
-                    cost: '€850–€1,450',
-                    ifIgnored: 'Jumped timing chain bends valves and wrecks top end',
-                    damageCost: '€2,800–€4,800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '120,000–160,000 km / 8–10 yrs',
-                    action: 'Intake valve walnut blasting (direct injection) & turbo wastegate check',
-                    cost: '€380–€750',
-                    ifIgnored: 'Carbon buildup causes misfires; seized wastegate cuts boost',
-                    damageCost: '€1,100–€1,900'
-                  },
-                  {
-                    tier: 'red',
-                    km: '160,000–200,000 km / 10–12 yrs',
-                    action: 'Replace clutch / DSG mechatronic service & piston ring / oil seal check',
-                    cost: '€800–€1,600',
-                    ifIgnored: 'Heavy oil consumption destroys catalytic converter',
-                    damageCost: '€2,200–€3,800'
-                  },
-                  {
-                    tier: 'red',
-                    km: '200,000–250,000 km / 12+ yrs',
-                    action: 'Refresh suspension wishbones, dampers, wheel bearings & engine mounts',
-                    cost: '€800–€1,400',
-                    ifIgnored: 'Clunking front axle and uneven tire wear',
-                    damageCost: '€1,400–€2,200'
-                  }
-                ]
-              },
-              de: {
-                headline: 'Spritzig & kultiviert, aber berüchtigt für extremen Ölverbrauch & Kettenspanner-Schäden',
-                lowScoreReasons: [
-                  'Fehlerhafte Kolbenringe (2008–2011 EA888 Gen 2): Zu kleine Ölabstreifbohrungen verkoken und führen zu massivem Ölverbrauch von bis zu 1 Liter auf 300–800 km. Dauerhafte Abhilfe schaffen nur geänderte Kolben & Pleuel (2.500–3.800 €).',
-                  'Versagender Steuerkettenspanner: Der frühe Ratschen-Kettenspanner kann beim Kaltstart überspringen und zu einem kapitalen Motorschaden durch krumme Ventile führen (2.000–3.500 €+).'
-                ],
-                strengths: [
-                  'Kräftige 250 Nm schon ab niedriger Drehzahl und sehr kultivierter Motorlauf.',
-                  'Erreicht 200.000–240.000+ km erst dann zuverlässig, wenn geänderte Kolben und der neue Kettenspanner verbaut wurden.'
-                ],
-                watchouts: [
-                  'Das am Block montierte Kunststoff-Wasserpumpen- und Thermostatgehäuse neigt zu Rissen und Kühlmittelverlust.',
-                  'Direkteinspritzung führt ab ca. 100.000 km zu verkokten Einlassventilen und unruhigem Kaltleerlauf.'
-                ],
-                beforeYouBuy: [
-                  'Unbedingt Werkstattrechnungen über eine vollständige Kolben-/Pleuel-Überholung gegen Ölverbrauch verlangen.',
-                  'Nachweis für den geänderten Steuerketten- & Spannersatz prüfen und beim Kaltstart genau auf Rasseln achten.',
-                  'Auspuffendrohr innen auswischen — dicker, öliger Ruß verrät akuten Ölverbrauch.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50.000 km / 3–4 J.',
-                    action: 'Strikter 10.000–12.000 km Ölwechsel & Zündkerzen-Service',
-                    cost: '150–230 €',
-                    ifIgnored: 'Lange Intervalle beschleunigen Ketten- & Turboverschleiß',
-                    damageCost: '1.300–2.400 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '60.000–90.000 km / 5–7 J.',
-                    action: 'Kunststoff-Wasserpumpe, Schläuche & Kurbelgehäuseentlüftung prüfen',
-                    cost: '280–480 €',
-                    ifIgnored: 'Spröde Kunststoffteile führen zu plötzlichem Kühlmittelverlust',
-                    damageCost: '1.000–2.000 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '80.000–120.000 km / 6–9 J.',
-                    action: 'Kettenspanner- & Kolbenring-Versagen — Steuerkettensatz inkl. Spanner & Schienen',
-                    cost: '850–1.450 €',
-                    ifIgnored: 'Übersprungene Kette verursacht kapitalen Motorschaden',
-                    damageCost: '2.800–4.800 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '120.000–160.000 km / 8–10 J.',
-                    action: 'Einlassventile reinigen (Verkokung) & Turbolader-Gestänge prüfen',
-                    cost: '380–750 €',
-                    ifIgnored: 'Zündaussetzer durch Ruß; klemmendes Gestänge kostet Ladedruck',
-                    damageCost: '1.100–1.900 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '160.000–200.000 km / 10–12 J.',
-                    action: 'Kupplung / DSG-Service & Kolbenringe / Dichtungen auf Ölverbrauch prüfen',
-                    cost: '800–1.600 €',
-                    ifIgnored: 'Hoher Ölverbrauch ruiniert den Katalysator',
-                    damageCost: '2.200–3.800 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '200.000–250.000 km / 12+ J.',
-                    action: 'Querlenker, Stoßdämpfer, Radlager & Motorlager überholen',
-                    cost: '800–1.400 €',
-                    ifIgnored: 'Polternde Vorderachse & TÜV-Durchfall',
-                    damageCost: '1.400–2.200 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'Быстрый и тихий, но печально известен масложором и перескоком цепи',
-                lowScoreReasons: [
-                  'Дефектные маслосъёмные кольца (2008–2011 EA888 Gen 2): Узкие дренажные отверстия закоксовываются и вызывают расход масла до 1 л на 300–800 км. Надёжно лечится только заменой поршневой (€2 500–3 800).',
-                  'Отказ натяжителя цепи ГРМ: Фиксатор старого гидронатяжителя срывается при холодном пуске, что ведёт к перескоку цепи и загибу клапанов (ремонт от €2 000–3 500+).'
-                ],
-                strengths: [
-                  'Уверенная тяга 250 Н·м с низов и тихая, благородная работа двигателя.',
-                  'Способен пройти 200 000–240 000+ км только после замены поршневой группы и обновлённого натяжителя цепи.'
-                ],
-                watchouts: [
-                  'Пластиковый корпус помпы и термостата на блоке часто трескается и подтекает антифризом.',
-                  'Прямой впрыск после 100 000 км даёт нагар на впускных клапанах и неровный холостой ход.'
-                ],
-                beforeYouBuy: [
-                  'Требовать заказ-наряды на капремонт с заменой поршней и шатунов под толстые кольца.',
-                  'Проверить документы о замене цепи с новым натяжителем и послушать пуск на полностью холодном моторе.',
-                  'Провести пальцем внутри выхлопной трубы — жирный чёрный нагар говорит о сильном угаре масла.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–50 000 км / 3–4 года',
-                    action: 'Строгая замена масла каждые 10–12 тыс. км и свечей зажигания',
-                    cost: '€150–€230',
-                    ifIgnored: 'Редкие ТО ускоряют износ цепи ГРМ и турбины',
-                    damageCost: '€1 300–€2 400'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '60 000–90 000 км / 5–7 лет',
-                    action: 'Проверка пластиковой помпы, патрубков и мембраны ВКГ',
-                    cost: '€280–€480',
-                    ifIgnored: 'Трещины пластика вызывают утечку антифриза и перегрев',
-                    damageCost: '€1 000–€2 000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '80 000–120 000 km / 6–9 лет',
-                    action: 'Отказ натяжителя цепи и залегание колец — замена комплекта цепи и натяжителя',
-                    cost: '€850–€1 450',
-                    ifIgnored: 'Перескок цепи ведёт к встрече клапанов с поршнями',
-                    damageCost: '€2 800–€4 800'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '120 000–160 000 км / 8–10 лет',
-                    action: 'Чистка впускных клапанов от нагара и проверка актуатора турбины',
-                    cost: '€380–€750',
-                    ifIgnored: 'Пропуски зажигания и потеря наддува',
-                    damageCost: '€1 100–€1 900'
-                  },
-                  {
-                    tier: 'red',
-                    km: '160 000–200 000 км / 10–12 лет',
-                    action: 'Замена сцепления / сервис DSG и контроль масложора (кольца/сальники)',
-                    cost: '€800–€1 600',
-                    ifIgnored: 'Высокий расход масла выводит из строя катализатор',
-                    damageCost: '€2 200–€3 800'
-                  },
-                  {
-                    tier: 'red',
-                    km: '200 000–250 000 км / 12+ лет',
-                    action: 'Обновление рычагов подвески, амортизаторов, ступиц и опор мотора',
-                    cost: '€800–€1 400',
-                    ifIgnored: 'Стуки в подвеске и неравномерный износ шин',
-                    damageCost: '€1 400–€2 200'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 4.8,
             badges: {
@@ -4244,14 +4019,6 @@ registerAutoDuelVehicle({
               en: ['0–100 km/h: 7.7 s • 222 km/h', 'Quick Mid-Size Hatch'],
               de: ['0–100 km/h: 7,7 s • 222 km/h', 'Flotter Kompakter'],
               ru: ['0–100 км/ч: 7,7 с • 222 км/ч', 'Быстрый хэтчбек']
-            }
-          },
-          midRangeTorquePassing: {
-            score: 6.7,
-            badges: {
-              en: ['250 Nm @ 1,500 rpm', 'Instant Mid-Range Surge'],
-              de: ['250 Nm ab 1.500 U/min', 'Kräftiger Durchzug'],
-              ru: ['250 Н·м с 1500 об/мин', 'Мощный подхват с низов']
             }
           },
           handlingAgility: {
@@ -6763,6 +6530,7 @@ registerAutoDuelVehicle({
       },
       {
         id: '2.0-tdi-140',
+        engineRef: 'vag-2.0-tdi-ea189-140',
         defaultGearboxId: 'mq350-6mt-dmf',
         gearboxes: [
           { id: 'mq350-6mt-dmf', isDefault: true },
@@ -6868,226 +6636,11 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '2.0L I4 TDI 140 CR (Belt)', de: '2.0L Reihenvierzylinder CR (Riemen)', ru: '2.0L R4 TDI 140 CR (Ремень)' },
-          forcedInduction: '@turbo', injection: '@commonRail', timingDrive: '@belt',
           gearbox: '@manual6',
           clutchDmf: '@clutchDmf', towingBraked: '1,600 kg',
-          sprint0100: '9.1 s', topSpeed: '209 km/h', peakTorque: '320 Nm @ 1,750 rpm',
-          passingPunch: { en: 'Effortless 6th-Gear Passing', de: 'Souverän im 6. Gang', ru: 'Лёгкий обгон на 6-й передаче' },
-          realWorldFuel: '5.0–5.8 L/100km', tankRange: '55 L (~1,020 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierMod', serviceWear: '@tierMod'
+          sprint0100: '9.1 s', topSpeed: '209 km/h', realWorldFuel: '5.0–5.8 L/100km', tankRange: '55 L (~1,020 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierMod', serviceWear: '@tierMod'
         },
         subStats: {
-          powertrainDurability: {
-            score: 8.7,
-            badges: {
-              en: ['Facelift CR Fixes Early PD Issues', 'Easy 300,000+ km Highway Runner'],
-              de: ['Facelift-CR behebt PD-Schwächen', '300.000+ km Langstreckenläufer'],
-              ru: ['Рестайлинг CR избавлен от болячек PD', 'Ресурс 300 000+ км на трассе']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'CBAB / CFFB (EA189) · 1,968 cc' }, { k: 'architecture', v: { en: 'Inline-4 Cast-Iron Common-Rail · 210k Timing Belt', de: 'Reihenvierzylinder Common-Rail · 210-Tkm-Zahnriemen', ru: 'Рядный 4-цил. Common-Rail · Ремень на 210 тыс. км' } }], note: { en: 'The #1 all-round engine in the A3 8P: quiet, refined Common-Rail, 1,000+ km range, tough wet 6-DSG option, and far more reliable than early PD or TSI units.', de: 'Der beste Allrounder im A3 8P: leiser Common-Rail, über 1.000 km Reichweite, robustes nasses 6-DSG und viel standfester als frühe PD/TSI.', ru: 'Лучший универсальный мотор A3 8P: тихий Common-Rail, 1 000+ км на баке, крепкий мокрый 6-DSG и высокий ресурс.' } },
-              forcedInduction: '@turboDiesel', injection: '@commonRailDi', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'The pick of the A3 8P range— quiet, punchy, and far more reliable than the early PD.',
-                strengths: [
-                  'Common-Rail injection eliminates early 2.0 PD cylinder-head cracks.',
-                  'Capable of 240,000–280,000+ km with timely 10,000–15,000 km oil changes.'
-                ],
-                watchouts: [
-                  'EGR valve / DPF clogging if used only for short city hops.',
-                  'Keep oil changes under 15,000 km and take regular highway runs to protect the DPF and turbo.'
-                ],
-                beforeYouBuy: [
-                  'Check DPF ash load / highway usage history.',
-                  'Inspect timing belt & water pump replacement date.',
-                  'Start the engine cold and verify smooth idle with no injector knock or blue-grey smoke.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–60,000 km / 4 yrs',
-                    action: 'Annual 15,000 km oil & filter service plus brake fluid every 2 yrs',
-                    cost: '€160–€240',
-                    ifIgnored: 'Long-life 30,000 km intervals carbonize turbo oil feed lines',
-                    damageCost: '€1,100–€1,800'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '80,000–120,000 km / 6–8 yrs',
-                    action: 'Replace coolant thermostat, glow plugs & inspect rubber boost hoses',
-                    cost: '€250–€450',
-                    ifIgnored: 'Cracked hoses or stuck thermostat block DPF regeneration',
-                    damageCost: '€900–€1,600'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '130,000–170,000 km / 8–10 yrs',
-                    action: 'Dual-mass flywheel, clutch & EGR cooler / valve clean or replace',
-                    cost: '€950–€1,550',
-                    ifIgnored: 'Failing flywheel damages gearbox input bearing; clogged EGR stalls car',
-                    damageCost: '€2,000–€3,000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '180,000–210,000 km / 7–10 yrs',
-                    action: 'Full timing belt, water pump & auxiliary belt kit replacement',
-                    cost: '€650–€950',
-                    ifIgnored: 'Belt snap bends valves and destroys cylinder head',
-                    damageCost: '€3,000–€5,000'
-                  },
-                  {
-                    tier: 'red',
-                    km: '180,000–230,000 km / 10+ yrs',
-                    action: 'Professional DPF cleaning/replacement & injector seal / high-pressure pump check',
-                    cost: '€600–€1,400',
-                    ifIgnored: 'Fuel dilution in oil ruins turbocharger and main bearings',
-                    damageCost: '€2,500–€4,500'
-                  },
-                  {
-                    tier: 'red',
-                    km: '210,000–250,000 km / 12+ yrs',
-                    action: 'Overhaul front/rear suspension bushings, dampers & engine mounts',
-                    cost: '€850–€1,450',
-                    ifIgnored: 'Worn bushings ruin tires and cause MOT failure',
-                    damageCost: '€1,500–€2,400'
-                  }
-                ]
-              },
-              de: {
-                headline: 'Die beste Wahl im A3 8P— leise, kräftig und viel zuverlässiger als der alte PD.',
-                strengths: [
-                  'Common-Rail vermeidet die alten Zylinderkopf-Risse.',
-                  'Erreicht bei Ölwechseln alle 10.000–15.000 km rund 240.000–280.000+ km.'
-                ],
-                watchouts: [
-                  'AGR & DPF bei reinem Kurzstreckenbetrieb.',
-                  'Ölwechsel unter 15.000 km einhalten und regelmäßig Autobahn fahren, um DPF und Turbo zu schonen.'
-                ],
-                beforeYouBuy: [
-                  'Fahrprofil prüfen (Langstrecke besser als Kurzstrecke).',
-                  'Zahnriemen- & Wasserpumpen-Datum checken.',
-                  'Kalten Motor starten und auf ruhigen Leerlauf ohne Injektor-Nageln oder blauen Rauch achten.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–60.000 km / 4 J.',
-                    action: 'Jährlicher Öl- & Filterwechsel (max. 15.000 km) + Bremsflüssigkeit alle 2 J.',
-                    cost: '160–240 €',
-                    ifIgnored: 'Longlife-30.000-km-Intervalle verkoken Turbo-Ölleitungen',
-                    damageCost: '1.100–1.800 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '80.000–120.000 km / 6–8 J.',
-                    action: 'Thermostat, Glühkerzen & alternde Ladedruckschläuche prüfen/tauschen',
-                    cost: '250–450 €',
-                    ifIgnored: 'Offenes Thermostat verhindert DPF-Regeneration',
-                    damageCost: '900–1.600 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '130.000–170.000 km / 8–10 J.',
-                    action: 'Zweimassenschwungrad, Kupplung sowie AGR-Ventil/Kühler erneuern',
-                    cost: '950–1.550 €',
-                    ifIgnored: 'Defektes ZMS schädigt Getriebelager; verstopftes AGR legt Motor lahm',
-                    damageCost: '2.000–3.000 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '180.000–210.000 km / 7–10 J.',
-                    action: 'Zahnriemen-Satz inkl. Wasserpumpe & Keilrippenriemen wechseln',
-                    cost: '650–950 €',
-                    ifIgnored: 'Riemenriss führt zum kapitalen Motorschaden',
-                    damageCost: '3.000–5.000 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '180.000–230.000 km / 10+ J.',
-                    action: 'DPF-Reinigung/-Tausch, Injektor-Dichtungen & Hochdruckpumpe prüfen',
-                    cost: '600–1.400 €',
-                    ifIgnored: 'Ölverdünnung zerstört Turbolader und Kurbelwellenlager',
-                    damageCost: '2.500–4.500 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '210.000–250.000 km / 12+ J.',
-                    action: 'Fahrwerkslager, Stoßdämpfer & Motorlager komplett überholen',
-                    cost: '850–1.450 €',
-                    ifIgnored: 'Ausgeschlagene Achsen, ungleicher Reifenabrieb & TÜV-Mängel',
-                    damageCost: '1.500–2.400 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'Лучший мотор в линейке A3 8P— тихий, тяговитый и намного надёжнее старого PD.',
-                strengths: [
-                  'Система Common-Rail решила проблему трещин ГБЦ.',
-                  'Способен пройти 240 000–280 000+ км при замене масла каждые 10 000–15 000 км.'
-                ],
-                watchouts: [
-                  'Загрязнение EGR и DPF при чисто городской езде.',
-                  'Меняйте масло чаще 15 000 км и регулярно выезжайте на трассу для защиты DPF и турбины.'
-                ],
-                beforeYouBuy: [
-                  'Убедиться, что авто ездило по трассе (для DPF).',
-                  'Проверить дату замены ремня ГРМ и помпы.',
-                  'Запустить дизель на холодную— работа должна быть ровной без стука форсунок и дыма.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–60 000 км / 4 года',
-                    action: 'Ежегодная замена масла (раз в 10–15 тыс. км) и тормозной жидкости раз в 2 года',
-                    cost: '€160–€240',
-                    ifIgnored: 'Интервалы 30 тыс. км закоксовывают маслоподачу турбины',
-                    damageCost: '€1 100–€1 800'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '80 000–120 000 км / 6–8 лет',
-                    action: 'Замена термостата, свечей накала и проверка резиновых патрубков наддува',
-                    cost: '€250–€450',
-                    ifIgnored: 'Недогрев двигателя срывает прожиг сажевого фильтра',
-                    damageCost: '€900–€1 600'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '130 000–170 000 км / 8–10 лет',
-                    action: 'Замена двухмассового маховика, сцепления и чистка/замена клапана EGR',
-                    cost: '€950–€1 550',
-                    ifIgnored: 'Разбитый маховик губит подшипник КПП; клин EGR душит мотор',
-                    damageCost: '€2 000–€3 000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '180 000–210 000 km / 7–10 лет',
-                    action: 'Замена комплекта ремня ГРМ, помпы и приводного ремня',
-                    cost: '€650–€950',
-                    ifIgnored: 'Обрыв ремня загибает клапаны и ломает ГБЦ',
-                    damageCost: '€3 000–€5 000'
-                  },
-                  {
-                    tier: 'red',
-                    km: '180 000–230 000 km / 10+ лет',
-                    action: 'Промывка/замена DPF, проверка форсунок и ТНВД на стружку',
-                    cost: '€600–€1 400',
-                    ifIgnored: 'Разжижение масла топливом или стружка убивают мотор',
-                    damageCost: '€2 500–€4 500'
-                  },
-                  {
-                    tier: 'red',
-                    km: '210 000–250 000 км / 12+ лет',
-                    action: 'Переборка сайлентблоков подвески, амортизаторов и опор двигателя',
-                    cost: '€850–€1 450',
-                    ifIgnored: 'Люфты в шасси, жор резины и непрохождение ТО',
-                    damageCost: '€1 500–€2 400'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 8.3,
             badges: {
@@ -7176,14 +6729,6 @@ registerAutoDuelVehicle({
               ru: ['0–100 км/ч: 9,1 с • 209 км/ч', 'Бодрый разгон']
             }
           },
-          midRangeTorquePassing: {
-            score: 7.9,
-            badges: {
-              en: ['320 Nm @ 1,750 rpm', 'Effortless 6th-Gear Passing'],
-              de: ['320 Nm ab 1.750 U/min', 'Müheloses Überholen im 6. Gang'],
-              ru: ['320 Н·м с 1750 об/мин', 'Уверенный обгон на 6-й передаче']
-            }
-          },
           handlingAgility: {
             score: 7.4,
             badges: {
@@ -7217,7 +6762,7 @@ registerAutoDuelVehicle({
             }
           },
           maintenanceRepairCosts: {
-            score: 7.9,
+            score: 7.8,
             repairGuide: {
               routine: [
                 { when: { en: 'Every 180,000–210,000 km / 8 yrs', de: 'Alle 180.000–210.000 km / 8 J.', ru: 'Каждые 180–210 тыс. км / 8 лет' }, action: { en: 'Replace timing belt kit, tensioners & water pump', de: 'Zahnriemensatz, Spannrollen & Wasserpumpe wechseln', ru: 'Замена комплекта ремня ГРМ, роликов и помпы' }, cost: '€580–850' },
@@ -7745,6 +7290,7 @@ registerAutoDuelVehicle({
       },
       {
         id: '2.0-tdi-170-cr',
+        engineRef: 'vag-2.0-tdi-ea189-170',
         defaultGearboxId: 'mq350-6mt-dmf',
         gearboxes: [
           { id: 'mq350-6mt-dmf', isDefault: true },
@@ -7850,229 +7396,11 @@ registerAutoDuelVehicle({
         },
         specOverrides: {
           engineName: { en: '2.0L I4 TDI 170 CR (Belt)', de: '2.0L Reihenvierzylinder 170 CR', ru: '2.0L R4 TDI 170 CR (Ремень)' },
-          forcedInduction: '@turbo', injection: '@commonRail', timingDrive: '@belt',
           gearbox: '@manual6',
           clutchDmf: '@clutchDmf', towingBraked: '1,600 kg',
-          sprint0100: '8.2 s', topSpeed: '224 km/h', peakTorque: '350 Nm @ 1,750 rpm',
-          passingPunch: { en: 'GTI-Rivaling 350 Nm Pull', de: 'GTI-ähnlicher 350-Nm-Durchzug', ru: 'Мощная тяга 350 Н·м' },
-          realWorldFuel: '5.3–6.1 L/100km', tankRange: '55 L (~965 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierModHigh', serviceWear: '@tierMod'
+          sprint0100: '8.2 s', topSpeed: '224 km/h', realWorldFuel: '5.3–6.1 L/100km', tankRange: '55 L (~965 km)', euroNorm: 'Euro 5 (Diesel)', taxInsurance: '@tierModHigh', serviceWear: '@tierMod'
         },
         subStats: {
-          powertrainDurability: {
-            score: 8.3,
-            badges: {
-              en: ['Proven Facelift Common-Rail', '180–210k km Belt • Watch EGR'],
-              de: ['Bewährter Facelift-Common-Rail', '180–210 Tkm Riemen • AGR prüfen'],
-              ru: ['Надёжный рестайлинг Common-Rail', 'Ремень 180–210 тыс. • Контроль EGR']
-            },
-            specBreakdown: {
-              engineName: { specs: [{ k: 'engineCode', v: 'CBBB / CFGB (EA189) · 1,968 cc' }, { k: 'architecture', v: { en: 'Inline-4 Cast-Iron Common-Rail · 170 HP / 350 Nm', de: 'Reihenvierzylinder Common-Rail · 170 PS / 350 Nm', ru: 'Рядный 4-цил. Common-Rail · 170 л.с. / 350 Н·м' } }], note: { en: 'Effortless Autobahn express: fixes the old BMN piezo-injector headaches, delivers 224 km/h cruise, and pairs cleanly with wet 6-DSG or Quattro.', de: 'Souveräner Autobahn-Express: behebt die alten BMN-Schwächen, läuft 224 km/h und harmoniert top mit nassem 6-DSG oder Quattro.', ru: 'Отличный скоростной дизель: избавлен от проблем старого BMN, едет 224 км/ч и отлично сочетается с 6-DSG или Quattro.' } },
-              forcedInduction: '@turboDiesel', injection: '@commonRailDi', timingDrive: '@timingDynamic'
-            },
-            dossier: {
-              en: {
-                headline: 'All the punch of the 170 PD without the Siemens injector headaches— a rapid, frugal mile-eater.',
-                strengths: [
-                  'Smooth Common-Rail replaces fragile PD piezo injectors.',
-                  '350 Nm torque and 5.5 L/100km highway economy.',
-                  'Capable of 240,000–280,000+ km with timely 10,000–15,000 km oil changes.'
-                ],
-                watchouts: [
-                  'EGR cooler leaks and intake swirl-flap actuator wear.',
-                  'Keep oil changes under 15,000 km and take regular highway runs to protect the DPF and turbo.'
-                ],
-                beforeYouBuy: [
-                  'Check coolant level & EGR cooler for leaks.',
-                  'Confirm timing belt service history.',
-                  'Start the engine cold and verify smooth idle with no injector knock or blue-grey smoke.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–60,000 km / 4 yrs',
-                    action: 'Annual 15,000 km oil & filter service plus brake fluid every 2 yrs',
-                    cost: '€160–€240',
-                    ifIgnored: 'Long-life 30,000 km intervals carbonize turbo oil feed lines',
-                    damageCost: '€1,100–€1,800'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '80,000–120,000 km / 6–8 yrs',
-                    action: 'Replace coolant thermostat, glow plugs & inspect rubber boost hoses',
-                    cost: '€250–€450',
-                    ifIgnored: 'Cracked hoses or stuck thermostat block DPF regeneration',
-                    damageCost: '€900–€1,600'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '130,000–170,000 km / 8–10 yrs',
-                    action: 'Dual-mass flywheel, clutch & EGR cooler / valve clean or replace',
-                    cost: '€950–€1,550',
-                    ifIgnored: 'Failing flywheel damages gearbox input bearing; clogged EGR stalls car',
-                    damageCost: '€2,000–€3,000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '180,000–210,000 km / 7–10 yrs',
-                    action: 'Full timing belt, water pump & auxiliary belt kit replacement',
-                    cost: '€650–€950',
-                    ifIgnored: 'Belt snap bends valves and destroys cylinder head',
-                    damageCost: '€3,000–€5,000'
-                  },
-                  {
-                    tier: 'red',
-                    km: '180,000–230,000 km / 10+ yrs',
-                    action: 'Professional DPF cleaning/replacement & injector seal / high-pressure pump check',
-                    cost: '€600–€1,400',
-                    ifIgnored: 'Fuel dilution in oil ruins turbocharger and main bearings',
-                    damageCost: '€2,500–€4,500'
-                  },
-                  {
-                    tier: 'red',
-                    km: '210,000–250,000 km / 12+ yrs',
-                    action: 'Overhaul front/rear suspension bushings, dampers & engine mounts',
-                    cost: '€850–€1,450',
-                    ifIgnored: 'Worn bushings ruin tires and cause MOT failure',
-                    damageCost: '€1,500–€2,400'
-                  }
-                ]
-              },
-              de: {
-                headline: 'Die volle Kraft des 170er ohne Piezo-Sorgen— schneller, sparsamer Kilometerfresser.',
-                strengths: [
-                  'Common-Rail ersetzt anfällige Piezo-PD-Elemente.',
-                  '350 Nm bei nur 5,5 L/100km.',
-                  'Erreicht bei Ölwechseln alle 10.000–15.000 km rund 240.000–280.000+ km.'
-                ],
-                watchouts: [
-                  'AGR-Kühler & Saugrohrklappen im Alter.',
-                  'Ölwechsel unter 15.000 km einhalten und regelmäßig Autobahn fahren, um DPF und Turbo zu schonen.'
-                ],
-                beforeYouBuy: [
-                  'Kühlmittel & AGR-Kühler kontrollieren.',
-                  'Zahnriemen-Nachweis einsehen.',
-                  'Kalten Motor starten und auf ruhigen Leerlauf ohne Injektor-Nageln oder blauen Rauch achten.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–60.000 km / 4 J.',
-                    action: 'Jährlicher Öl- & Filterwechsel (max. 15.000 km) + Bremsflüssigkeit alle 2 J.',
-                    cost: '160–240 €',
-                    ifIgnored: 'Longlife-30.000-km-Intervalle verkoken Turbo-Ölleitungen',
-                    damageCost: '1.100–1.800 €'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '80.000–120.000 km / 6–8 J.',
-                    action: 'Thermostat, Glühkerzen & alternde Ladedruckschläuche prüfen/tauschen',
-                    cost: '250–450 €',
-                    ifIgnored: 'Offenes Thermostat verhindert DPF-Regeneration',
-                    damageCost: '900–1.600 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '130.000–170.000 km / 8–10 J.',
-                    action: 'Zweimassenschwungrad, Kupplung sowie AGR-Ventil/Kühler erneuern',
-                    cost: '950–1.550 €',
-                    ifIgnored: 'Defektes ZMS schädigt Getriebelager; verstopftes AGR legt Motor lahm',
-                    damageCost: '2.000–3.000 €'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '180.000–210.000 km / 7–10 J.',
-                    action: 'Zahnriemen-Satz inkl. Wasserpumpe & Keilrippenriemen wechseln',
-                    cost: '650–950 €',
-                    ifIgnored: 'Riemenriss führt zum kapitalen Motorschaden',
-                    damageCost: '3.000–5.000 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '180.000–230.000 km / 10+ J.',
-                    action: 'DPF-Reinigung/-Tausch, Injektor-Dichtungen & Hochdruckpumpe prüfen',
-                    cost: '600–1.400 €',
-                    ifIgnored: 'Ölverdünnung zerstört Turbolader und Kurbelwellenlager',
-                    damageCost: '2.500–4.500 €'
-                  },
-                  {
-                    tier: 'red',
-                    km: '210.000–250.000 km / 12+ J.',
-                    action: 'Fahrwerkslager, Stoßdämpfer & Motorlager komplett überholen',
-                    cost: '850–1.450 €',
-                    ifIgnored: 'Ausgeschlagene Achsen, ungleicher Reifenabrieb & TÜV-Mängel',
-                    damageCost: '1.500–2.400 €'
-                  }
-                ]
-              },
-              ru: {
-                headline: 'Вся мощь 170-сильного дизеля без проблем с пьезофорсунками— быстрый и экономичный.',
-                strengths: [
-                  'Надёжный Common-Rail вместо проблемных НФ Siemens.',
-                  '350 Н·м при расходе ~5,5 л/100 км.',
-                  'Способен пройти 240 000–280 000+ км при замене масла каждые 10 000–15 000 км.'
-                ],
-                watchouts: [
-                  'Подтекания охладителя EGR и привод заслонок.',
-                  'Меняйте масло чаще 15 000 км и регулярно выезжайте на трассу для защиты DPF и турбины.'
-                ],
-                beforeYouBuy: [
-                  'Проверить уровень антифриза и EGR.',
-                  'Проверить историю замены ГРМ.',
-                  'Запустить дизель на холодную— работа должна быть ровной без стука форсунок и дыма.'
-                ],
-                highMileage: [
-                  {
-                    tier: 'yellow',
-                    km: '0–60 000 км / 4 года',
-                    action: 'Ежегодная замена масла (раз в 10–15 тыс. км) и тормозной жидкости раз в 2 года',
-                    cost: '€160–€240',
-                    ifIgnored: 'Интервалы 30 тыс. км закоксовывают маслоподачу турбины',
-                    damageCost: '€1 100–€1 800'
-                  },
-                  {
-                    tier: 'yellow',
-                    km: '80 000–120 000 км / 6–8 лет',
-                    action: 'Замена термостата, свечей накала и проверка резиновых патрубков наддува',
-                    cost: '€250–€450',
-                    ifIgnored: 'Недогрев двигателя срывает прожиг сажевого фильтра',
-                    damageCost: '€900–€1 600'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '130 000–170 000 км / 8–10 лет',
-                    action: 'Замена двухмассового маховика, сцепления и чистка/замена клапана EGR',
-                    cost: '€950–€1 550',
-                    ifIgnored: 'Разбитый маховик губит подшипник КПП; клин EGR душит мотор',
-                    damageCost: '€2 000–€3 000'
-                  },
-                  {
-                    tier: 'orange',
-                    km: '180 000–210 000 km / 7–10 лет',
-                    action: 'Замена комплекта ремня ГРМ, помпы и приводного ремня',
-                    cost: '€650–€950',
-                    ifIgnored: 'Обрыв ремня загибает клапаны и ломает ГБЦ',
-                    damageCost: '€3 000–€5 000'
-                  },
-                  {
-                    tier: 'red',
-                    km: '180 000–230 000 km / 10+ лет',
-                    action: 'Промывка/замена DPF, проверка форсунок и ТНВД на стружку',
-                    cost: '€600–€1 400',
-                    ifIgnored: 'Разжижение масла топливом или стружка убивают мотор',
-                    damageCost: '€2 500–€4 500'
-                  },
-                  {
-                    tier: 'red',
-                    km: '210 000–250 000 км / 12+ лет',
-                    action: 'Переборка сайлентблоков подвески, амортизаторов и опор двигателя',
-                    cost: '€850–€1 450',
-                    ifIgnored: 'Люфты в шасси, жор резины и непрохождение ТО',
-                    damageCost: '€1 500–€2 400'
-                  }
-                ]
-              }
-            }
-          },
           transmissionDriveline: {
             score: 8.1,
             badges: {
@@ -8161,14 +7489,6 @@ registerAutoDuelVehicle({
               ru: ['0–100 км/ч: 8,2 с • 224 км/ч', 'Уверенный трассовый боец']
             }
           },
-          midRangeTorquePassing: {
-            score: 8.4,
-            badges: {
-              en: ['350 Nm @ 1,750 rpm', 'GTI-Rivaling Mid-Range'],
-              de: ['350 Nm ab 1.750 U/min', 'Durchzug auf GTI-Niveau'],
-              ru: ['350 Н·м с 1750 об/мин', 'Тяга на уровне хот-хэтча']
-            }
-          },
           handlingAgility: {
             score: 7.4,
             badges: {
@@ -8202,7 +7522,7 @@ registerAutoDuelVehicle({
             }
           },
           maintenanceRepairCosts: {
-            score: 7.7,
+            score: 7.6,
             repairGuide: {
               routine: [
                 { when: { en: 'Every 180,000–210,000 km / 8 yrs', de: 'Alle 180.000–210.000 km / 8 J.', ru: 'Каждые 180–210 тыс. км / 8 лет' }, action: { en: 'Replace timing belt kit, tensioners & water pump', de: 'Zahnriemensatz, Spannrollen & Wasserpumpe wechseln', ru: 'Замена комплекта ремня ГРМ, роликов и помпы' }, cost: '€580–850' },

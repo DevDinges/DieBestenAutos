@@ -98,6 +98,7 @@ UI_TRANSLATIONS.de = {
   carTypeHotHatch: 'Hot-Hatch',
   carTypeSedan: 'Limousine (Kombi)',
   carTypeSuv: 'SUV',
+  carTypeMpv: 'Van',
   dossierStrengths: 'Stärken & Vorteile',
   dossierWatchouts: 'Schwachstellen & Hinweise',
   dossierBeforeYouBuy: 'Vor dem Kauf prüfen:',
@@ -562,6 +563,7 @@ VEHICLE_TABS_I18N.de = {
     'hot-hatch': 'vs. Kompaktsportler-Schnitt',
     sedan: 'vs. Mittelklasse-Schnitt',
     suv: 'vs. Kompakt-SUV-Klassenschnitt',
+    mpv: 'vs. Van-Klassenschnitt',
     roadster: 'vs. Roadster-Klassenschnitt',
     coupe: 'vs. Coupé-Klassenschnitt'
   },

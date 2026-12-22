@@ -8,13 +8,15 @@ function localizeCarDisplayTitle(rawTitle) {
   const str = String(rawTitle || '');
   if (currentLang === 'de') {
     return str
-      .replace(/\b3 SERIES\b/g, '3ER')
-      .replace(/\b3 Series\b/g, '3er')
-      .replace(/\bC-CLASS\b/g, 'C-KLASSE')
-      .replace(/\bC-Class\b/g, 'C-Klasse');
+      .replace(/\b([1-8])\s+SERIES\b/g, '$1ER')
+      .replace(/\b([1-8])\s+Series\b/g, '$1er')
+      .replace(/\b([ABCEGMRSVX])-CLASS\b/g, '$1-KLASSE')
+      .replace(/\b([ABCEGMRSVX])-Class\b/g, '$1-Klasse');
   }
   if (currentLang === 'ru') {
-    return str.replace(/\b3 SERIES\b/g, '3 СЕРИИ').replace(/\b3 Series\b/g, '3 серии');
+    return str
+      .replace(/\b([1-8])\s+SERIES\b/g, '$1 СЕРИИ')
+      .replace(/\b([1-8])\s+Series\b/g, '$1 серии');
   }
   return str;
 }
@@ -46,6 +48,7 @@ function getCarTypeLabel(typeKey) {
     'hot-hatch': ui.carTypeHotHatch,
     sedan: ui.carTypeSedan,
     suv: ui.carTypeSuv,
+    mpv: ui.carTypeMpv || 'MPV / Van',
     roadster: ui.carTypeRoadster || 'Roadster',
     coupe: ui.carTypeCoupe || 'Coupé',
     'sports-sedan': ui.carTypeSportsSedan || 'Sports Sedan'
@@ -373,7 +376,7 @@ function renderSearchHelpPopover() {
 }
 
 const ENGINE_BRAND_STRIP_RE =
-  /\b(?:bmw|volvo|psa|renault|mercedes(?:-benz)?|audi|toyota|honda|ford|peugeot|citro[eë]n|mazda|kia|hyundai|vw|volkswagen|skoda|škoda|seat|opel|vauxhall|nissan|subaru|suzuki|fiat|alfa(?:\s+romeo)?|porsche|lexus|mini|mitsubishi|chrysler|chevrolet|jaguar|land\s+rover|saab|dacia|\d*-?seater)\b/gi;
+  /\b(?:bmw|volvo|psa|renault|mercedes(?:-benz)?|audi|toyota|honda|ford|peugeot|citro[eë]n|mazda|kia|hyundai|vw|volkswagen|skoda|škoda|seat|opel|vauxhall|nissan|subaru|suzuki|fiat|abarth|alfa(?:\s+romeo)?|porsche|lexus|mini|mitsubishi|chrysler|chevrolet|jaguar|land\s+rover|saab|dacia|\d*-?seater)\b/gi;
 
 function escapeSearchRegex(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -519,6 +522,9 @@ function matchesCatalogToken(tok, ctx) {
       /(\b[5-6]-?mt\b|manual|schaltgetriebe|schalter|мкпп)/i.test(eng.hay)
     );
     return true;
+  }
+  if (tok === 'benz') {
+    return matchesSearchWordStart(ctx.carHay, 'mercedes');
   }
   if (matchesSearchWordStart(ctx.carHay, tok)) return true;
   ctx.engineMatchers.push((eng) => matchesSearchWordStart(eng.hay, tok));

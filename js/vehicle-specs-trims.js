@@ -251,18 +251,28 @@ function getTrimTierClass(index, total, explicitTierClass) {
 function resolveTrimCabinNote(td, car, cat, cabinKey) {
   const map = td.cabinByPowertrain;
   if (!map) return null;
+  if (typeof map.en === 'string' || typeof map.de === 'string' || typeof map.ru === 'string') {
+    return map;
+  }
   return map[car.selectedEngineId] || map[cat] || map[cabinKey] || map.default || null;
+}
+
+function normalizeTrimListField(field, lang) {
+  if (!field) return [];
+  const raw = field[lang] || field.en;
+  if (Array.isArray(raw)) return raw;
+  return typeof raw === 'string' && raw.trim() ? [raw] : [];
 }
 
 function buildTrimsInteriorGridHtml(td, cabinNoteObj, cabinKey, lang, vt) {
   const pick = pickLocalizedInDepthValue;
-  const interiorList = (td.interiorNotes[lang] || td.interiorNotes.en)
+  const interiorList = normalizeTrimListField(td.interiorNotes, lang)
     .map(
       (note) =>
         `<li><span class="v-interior-icon" aria-hidden="true">◆</span><span>${note}</span></li>`
     )
     .join('');
-  const faceliftList = (td.faceliftUpgrades[lang] || td.faceliftUpgrades.en)
+  const faceliftList = normalizeTrimListField(td.faceliftUpgrades, lang)
     .map(
       (up) => `<li><span class="v-interior-icon" aria-hidden="true">✦</span><span>${up}</span></li>`
     )
@@ -336,7 +346,7 @@ function buildTrimMatrixCardHtml(td, totalTrims, vt) {
   const matrixRowsHtml = td.matrix
     .map(
       (row) =>
-        `<tr><td>${pick(row.feature)}</td>${row.vals.map((v) => `<td>${cellHtml(v)}</td>`).join('')}</tr>`
+        `<tr><td>${pick(row.feature || row.label)}</td>${row.vals.map((v) => `<td>${cellHtml(v)}</td>`).join('')}</tr>`
     )
     .join('');
   const thHtml = td.trims

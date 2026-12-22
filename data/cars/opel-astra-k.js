@@ -5,9 +5,9 @@ registerAutoDuelVehicle({
     number: '39',
     carType: 'sedan',
     gridOrder: 39,
-    gridLabel: 'Opel Astra K Sports Tourer',
+    gridLabel: 'Opel Astra (K)',
     yearMake: '2015-2021 OPEL',
-    shortTitle: 'ASTRA K ST',
+    shortTitle: 'ASTRA (K)',
     fullName: '2015-2021 Opel Astra K Sports Tourer',
     rarityClass: 'rarity-common',
     rarityLabel: { en: 'ALL-ROUNDER', de: 'ALLROUNDER', ru: 'УНИВЕРСАЛ' },
@@ -1443,7 +1443,7 @@ registerAutoDuelVehicle({
         },
         remarkablePositives: {
           en: [
-            'Strong low fuel bills near 5.6 L/100 km real world',
+            'Strong low fuel bills near 5.6 L/100 km in daily driving',
             'Light nose makes steering agile in city streets',
             'Practical 540–1,630 L flat Sports Tourer boot',
             'Balanced ride comfort with optional AGR seating',
@@ -2332,7 +2332,7 @@ registerAutoDuelVehicle({
         notableNegatives: {
           en: [
             'M32 manual bearings need listening on 5th/6th gear',
-            'Fuel consumption climbs near 7.3 L/100 km real world',
+            'Fuel consumption climbs near 7.3 L/100 km in daily driving',
             'Higher insurance and tax class than 1.4 Turbo',
             '48 L fuel tank limits fast autobahn range',
             'Firm suspension on 18" wheels over rough streets'
@@ -3944,7 +3944,7 @@ registerAutoDuelVehicle({
         remarkablePositives: {
           en: [
             'Lively 145 hp with 220 km/h autobahn cruising speed',
-            'Strong fuel economy around 5.6 L/100 km real world',
+            'Strong fuel economy around 5.6 L/100 km in daily driving',
             'Refined Facelift cabin insulation and lighting',
             'Huge 540–1,630 L flat Sports Tourer luggage bay',
             'Low annual tax thanks to compact 1.2L displacement'
@@ -4605,7 +4605,7 @@ registerAutoDuelVehicle({
               en: {
                 headline: 'Ultra-Frugal Euro 6d Commuter Diesel — Mind AdBlue & Rear Chain',
                 strengths: [
-                  'Exceptional ~4.3 L/100 km real-world economy and 1,100+ km tank range.',
+                  'Exceptional ~4.3 L/100 km economy and 1,100+ km tank range.',
                   'Modern Euro 6d AdBlue emissions compliance for European cities.'
                 ],
                 watchouts: [
@@ -4768,7 +4768,7 @@ registerAutoDuelVehicle({
         },
         remarkablePositives: {
           en: [
-            'Strong 300 Nm torque with ~4.5 L/100 km real burn',
+            'Strong 300 Nm torque with ~4.5 L/100 km fuel burn',
             'Optional silky GM 9T50 9-speed torque converter',
             'Euro 6d AdBlue clears modern city emission zones',
             '1,050+ km motorway range on a single 48 L tank',
@@ -5161,7 +5161,7 @@ registerAutoDuelVehicle({
           ]
         },
         savingsNote: {
-          en: 'Combines minimal road tax with sub-6 L/100 km real-world petrol consumption.',
+          en: 'Combines minimal road tax with sub-6 L/100 km petrol consumption.',
           de: 'Kombiniert minimale Kfz-Steuer mit unter 6 L/100 km Praxisverbrauch.',
           ru: 'Сочетает минимальный налог с реальным расходом менее 6 л/100 км.'
         },
