@@ -223,16 +223,31 @@ test('searching "ea888" in showroom matches all VAG EA888 models', async ({ page
   const ids = await page
     .locator('#smash-car-grid .smash-car-tile')
     .evaluateAll((els) => els.map((el) => el.getAttribute('data-smash-car-id')).sort());
-  expect(ids).toEqual([
-    'audi-a3-8p',
-    'audi-a3-8v',
-    'cupra-leon-kl',
-    'seat-leon-5f',
-    'skoda-octavia-nx',
-    'skoda-superb-3y',
-    'vw-golf-gti-5g',
-    'vw-passat-b8'
-  ]);
+  const expectedIds = await page.evaluate(() =>
+    CAR_ROSTER.filter((c) =>
+      c.engines.some((e) =>
+        [
+          e.engineCodeSearch || '',
+          e.engineBadge || '',
+          e.fullName || '',
+          typeof e.engineSubLabel === 'object'
+            ? Object.values(e.engineSubLabel || {}).join(' ')
+            : e.engineSubLabel || ''
+        ]
+          .join(' ')
+          .toLowerCase()
+          .includes('ea888')
+      )
+    )
+      .map((c) => c.id)
+      .sort()
+  );
+  expect(expectedIds.length).toBeGreaterThanOrEqual(8);
+  expect(ids).toEqual(expectedIds);
+  expect(ids).toContain('audi-a3-8v');
+  expect(ids).toContain('vw-golf-gti-5g');
+  expect(ids).toContain('audi-q2-ga');
+  expect(ids).toContain('audi-sq2-ga');
   expect(errors).toEqual([]);
 });
 

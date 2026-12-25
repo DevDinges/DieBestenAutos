@@ -504,4 +504,4 @@ const TUNING_STAGE_ORDER = [
 
 // Reusable Trilingual Spec Tokens (@token) for DRY cars-data.js entries
 
-const ENTHUSIAST_CAR_TYPE_ORDER = ['hot-hatch', 'roadster', 'coupe', 'sports-sedan'];
+const ENTHUSIAST_CAR_TYPE_ORDER = ['hot-hatch', 'roadster', 'coupe', 'sports-sedan', 'suv'];

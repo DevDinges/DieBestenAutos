@@ -681,6 +681,7 @@ html[data-theme='light'] .engine-trigger-warn.is-risky {
 /* Beat 3: Staggered Duel Arena Reveal (FLIP cars + Top-Rollout Sidebars) */
 .duel-stage.is-duel-entering {
   transition: none;
+  overflow-x: clip;
 }
 
 .versus-arena.is-duel-entering .car-image-wrapper {
